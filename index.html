@@ -29,22 +29,66 @@
   </header>
   <main id="main">
     <section id="home" class="story" aria-label="創作工作台互動序章">
-      <div class="museum-exhibition">
-        <div class="museum-mast">
-          <div><p class="museum-supra" lang="en">Sion Ng <i>/</i> Permanent Collection</p><h1>Sion 創作博物館</h1></div>
-          <div class="museum-actions"><button type="button" data-museum="immersive" aria-expanded="false">放大展館　⛶</button><label class="museum-index"><span>展區目錄</span><select data-museum="index" aria-label="選擇展區"></select></label></div>
+      <div class="museum-exhibition" data-mode="loading">
+        <div class="museum-view" data-museum="view" tabindex="0" role="group" aria-label="第一身博物館。拖曳或用方向鍵環顧，停站時用 WASD 步行，Home 鍵望返 RAI。">
+          <video class="museum-film" data-museum="film" playsinline muted preload="none" aria-hidden="true"></video>
+          <div class="museum-fallback"><img data-museum="image" alt=""></div>
         </div>
-        <div class="museum-view" data-museum="view" tabindex="0" role="group" aria-label="第一身博物館。拖曳或方向鍵環顧，停站時用 WASD 步行，Home 鍵回到導賞位置。">
-          <div class="museum-fallback" aria-hidden="true"><div class="museum-mount"><img data-museum="image" alt=""></div><img class="museum-guide" data-museum="rai" alt=""></div>
-          <div class="museum-plate"><span>展品</span><b data-museum="caption"></b><small data-museum="credit"></small></div>
-          <div class="museum-position" data-museum="status" role="status">展館入口</div>
-          <div class="museum-navigation"><details data-museum="pad"><summary>自由步行</summary><div class="museum-pad" role="group" aria-label="步行方向"><button type="button" data-stride="KeyW" aria-label="向前行">↑</button><button type="button" data-stride="KeyA" aria-label="向左行">←</button><button type="button" data-stride="KeyS" aria-label="向後行">↓</button><button type="button" data-stride="KeyD" aria-label="向右行">→</button></div></details><button type="button" data-museum="centre">望返 RAI</button></div>
+        <div class="museum-intro">
+          <p class="museum-location" lang="en"><span aria-hidden="true">✦</span> Hong Kong <i></i> After Hours</p>
+          <h1><span lang="en">Sion <em>Ng</em></span>創作博物館</h1>
+          <p class="museum-invitation">跟住 RAI，從一張相行入 Sion 嘅創作世界。</p>
+        </div>
+        <div class="museum-mast">
+          <div class="museum-heading">
+            <span data-museum="page"></span>
+            <div><h2 data-museum="title"></h2><span lang="en" data-museum="en"></span></div>
+          </div>
+          <div class="museum-actions">
+            <label class="museum-index">
+              <span>展區目錄</span>
+              <select data-museum="index" aria-label="選擇展區"></select>
+            </label>
+            <button class="museum-icon" type="button" data-museum="immersive" aria-expanded="false" aria-label="放大展館" title="放大展館"></button>
+          </div>
+        </div>
+        <div class="museum-navigation">
+          <details data-museum="pad">
+            <summary aria-label="自由步行" title="自由步行" data-museum="steps"></summary>
+            <div class="museum-pad" role="group" aria-label="步行方向">
+              <button type="button" data-stride="KeyW" aria-label="向前行">↑</button>
+              <button type="button" data-stride="KeyA" aria-label="向左行">←</button>
+              <button type="button" data-stride="KeyS" aria-label="向後行">↓</button>
+              <button type="button" data-stride="KeyD" aria-label="向右行">→</button>
+            </div>
+          </details>
+          <button class="museum-icon" type="button" data-museum="centre" aria-label="望返 RAI" title="望返 RAI"></button>
         </div>
         <div class="museum-desk">
-          <div class="museum-room"><span class="museum-folio" data-museum="page"></span><h2 data-museum="title"></h2><i data-museum="en" lang="en"></i><a data-museum="link"></a></div>
-          <div class="museum-transcript"><div class="museum-byline"><strong>RAI</strong><span>展覽導賞員</span></div><p data-museum="words" aria-live="polite"></p><div class="museum-controls"><button type="button" data-museum="listen" aria-pressed="false">▷　聽廣東話導賞</button><div><button type="button" data-museum="prev" aria-label="上一展區">←</button><button type="button" data-museum="next">下一展區　→</button></div></div><small data-museum="notice" role="status"></small></div>
+          <div class="museum-speech">
+            <div class="museum-byline"><strong>RAI</strong><span data-museum="status" role="status">展館入口</span></div>
+            <p data-museum="words"></p>
+          </div>
+          <div class="museum-controls">
+            <button type="button" data-museum="prev" aria-label="上一展區" title="上一展區"></button>
+            <button type="button" data-museum="listen" aria-pressed="false">準備展館中…</button>
+            <button type="button" data-museum="next" aria-label="下一展區" title="下一展區"></button>
+            <button type="button" data-museum="sound" aria-pressed="false" aria-label="靜音" title="靜音"></button>
+            <span class="museum-language">廣東話導賞</span>
+          </div>
+          <div class="museum-info">
+            <button type="button" data-museum="read" aria-expanded="false">導賞全文</button>
+            <a data-museum="link"></a>
+          </div>
+          <small data-museum="notice" role="status"></small>
         </div>
-        <p class="museum-colophon">角色 RAI <span>/</span> SION　 ·　廣東話合成語音　 ·　拖曳環顧，停站時可用 WASD 步行</p>
+        <div class="museum-transcript" data-museum="transcript" hidden>
+          <button type="button" aria-label="關閉導賞詞" data-museum="dismiss"></button>
+          <strong data-museum="caption"></strong><small data-museum="credit"></small><p data-museum="full"></p>
+        </div>
+        <nav class="museum-route" aria-label="展區捷徑" data-museum="route"></nav>
+        <div class="museum-progress" aria-hidden="true"></div>
+        <div class="museum-footnote"><span>RAI <i>by</i> SION</span><span data-museum="format"></span></div>
       </div>
       <div class="bauhaus-hero section-shell">
         <div class="bauhaus-copy">

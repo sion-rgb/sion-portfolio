@@ -1,3 +1,4 @@
+import { dressGuide } from './museum-costume.js';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { VRMLoaderPlugin } from '@pixiv/three-vrm';
@@ -14,6 +15,7 @@ export async function loadGuide(parent, onProgress) {
     bones[name] = vrm.humanoid.getNormalizedBoneNode(name);
   }
   const rotate = (name, x, y, z) => bones[name]?.rotation.set(x, y, z);
+  dressGuide(vrm);
   const head = bones.head.getWorldPosition(new T.Vector3());
   vrm.scene.scale.setScalar(1.49 / head.y);
   vrm.scene.traverse((m) => {
@@ -34,58 +36,96 @@ export async function loadGuide(parent, onProgress) {
   }
   vrm.springBoneManager?.reset();
   const hips = bones.hips.position.clone();
+  const upper = bones.leftLowerLeg.position.length();
+  const lower = bones.leftFoot.position.length();
+  const stride = 1.18;
   let phase = 0,
     clock = 0,
     walk = 0,
     gesture = 0,
     opening = 0,
-    wave = 0;
+    wave = 0.8;
   return function animate({ dt, meters, walking, index, audio, welcome, turnToArt, reduced }) {
     clock += dt;
-    phase += (meters * Math.PI * 2) / 1.27;
+    phase = (phase + meters / stride) % 1;
     walk = T.MathUtils.damp(walk, walking ? 1 : 0, 12, dt);
     const speaking = !audio.paused && !audio.ended;
     const point = speaking ? 0.6 + 0.4 * Math.sin(Math.min(audio.currentTime, 20) * 0.88) : 0.34;
     gesture = T.MathUtils.damp(gesture, walking || welcome ? 0 : point, 4, dt);
-    wave = T.MathUtils.damp(wave, welcome ? 1 : 0, 4, dt);
-    const swing = Math.sin(phase) * walk;
+    const greeting = welcome && !reduced && clock % 9 < 4.2;
+    wave = T.MathUtils.damp(wave, greeting ? 1 : 0, 3.6, dt);
+    const swing = Math.cos(phase * 2 * Math.PI) * walk;
+    const drop = (0.014 + 0.027 * swing * swing) * walk;
+    // Two-link sagittal leg solve. During stance the ankle travels back by
+    // precisely the forward distance of the root. A bent knee clears the floor on return.
+    function placeFoot(side, step) {
+      const t = step < 0.5 ? step * 2 : (step - 0.5) * 2;
+      const lift = step < 0.5 ? 0 : Math.sin(t * Math.PI);
+      const forward =
+        (((step < 0.5 ? 0.5 - t : t * t * (3 - 2 * t) - 0.5) * stride * 0.5) / vrm.scene.scale.x) * walk;
+      const down = upper + lower - drop - lift * 0.063 * walk;
+      const d = Math.min(upper + lower, Math.hypot(forward, down));
+      const flex = Math.acos(
+        T.MathUtils.clamp((d * d - upper * upper - lower * lower) / (2 * upper * lower), -1, 1)
+      );
+      const hip =
+        -Math.atan2(forward, down) - Math.atan2(lower * Math.sin(flex), upper + lower * Math.cos(flex));
+      rotate(side + 'UpperLeg', hip, 0, 0);
+      rotate(side + 'LowerLeg', flex, 0, 0);
+      rotate(side + 'Foot', -hip - flex + lift * 0.23 * walk, 0, 0);
+    }
     for (const [side, dir] of [
       ['left', 1],
       ['right', -1]
     ]) {
       const step = swing * dir;
-      const knee = Math.max(0, Math.cos(phase) * dir) * 0.68 * walk;
-      rotate(side + 'UpperLeg', -0.49 * step, 0, 0);
-      rotate(side + 'LowerLeg', knee, 0, 0);
-      rotate(side + 'Foot', 0.24 * step - 0.5 * knee, 0, 0);
+      placeFoot(side, (phase + (dir === 1 ? 0 : 0.5)) % 1);
       const present = dir === Math.sign(turnToArt) ? gesture : 0;
       const greet = side === 'right' ? wave : 0;
       rotate(
         side + 'UpperArm',
-        0.36 * step - 0.2 * present,
+        0.35 * step - 0.24 * present - 0.24 * greet,
         dir * 0.06,
-        -dir * (1.26 - 0.86 * present - 0.57 * greet)
+        -dir * (1.33 - 0.94 * present - 0.59 * greet)
       );
       rotate(
         side + 'LowerArm',
         -0.06 - 0.25 * present,
-        dir * (-0.17 - 0.32 * present),
-        dir * (0.07 + 0.35 * present + 1.83 * greet)
+        dir * (-0.22 - 0.32 * present - 0.18 * greet),
+        dir * (0.07 + 0.35 * present + (1.89 + 0.11 * Math.sin(5.4 * clock)) * greet)
       );
-      rotate(side + 'Hand', 0, dir * 0.12, dir * (present * 0.18 + greet * Math.sin(clock * 5) * 0.16));
+      rotate(
+        side + 'Hand',
+        -1.3 * greet + dir * 0.68 * present,
+        dir * 0.12,
+        dir * (present * 0.18 + greet * Math.sin(clock * 5) * 0.16)
+      );
     }
     const breathe = reduced ? 0 : Math.sin(clock * 1.85);
-    bones.hips.position.set(hips.x + 0.016 * swing, hips.y + 0.028 * Math.abs(swing), hips.z);
-    rotate('hips', 0.045 * walk, 0.105 * swing, 0.034 * swing);
+    bones.hips.position.set(hips.x + 0.016 * swing, hips.y - drop, hips.z);
+    rotate('hips', 0.02 * walk, 0.044 * swing, 0.024 * swing);
     rotate('chest', -0.04 * walk + 0.008 * breathe, -0.12 * swing, 0.014 * breathe);
-    rotate('head', 0.018 * breathe, turnToArt * 0.24 * gesture, 0.025 * breathe);
+    const glance = walking && !reduced ? Math.max(0, Math.sin(clock * 1.46)) ** 5 : 0;
+    rotate('upperChest', 0.014 * breathe, -0.16 * glance, 0.013 * breathe);
+    rotate('neck', 0.012 * breathe, -0.18 * glance, 0.026 * wave);
+    rotate(
+      'head',
+      -0.05 + 0.024 * breathe,
+      turnToArt * 0.1 * gesture - 0.42 * glance,
+      0.035 * breathe - 0.05 * wave
+    );
+    for (const digit of ['Index', 'Middle', 'Ring', 'Little']) {
+      const fan = { Index: -0.13, Middle: -0.025, Ring: 0.07, Little: 0.2 }[digit];
+      rotate('right' + digit + 'Proximal', 0, fan * wave, -0.045 - 0.19 * (1 - wave));
+      rotate('left' + digit + 'Proximal', 0, 0, 0.05 + 0.11 * (1 - gesture));
+    }
     const cues = walking ? walkLines[index].mouth : mouthCues[index];
     const mouth = speaking && cues?.[Math.floor(audio.currentTime * 16)] === '1' ? 0.54 : 0;
     opening = T.MathUtils.damp(opening, mouth, 24, dt);
     const blink = clock % 4.56;
     vrm.expressionManager.setValue('aa', opening);
     vrm.expressionManager.setValue('blink', reduced ? 0 : Math.max(0, 1 - Math.abs(blink - 0.15) / 0.11));
-    vrm.expressionManager.setValue('happy', welcome ? 0.19 : 0.11);
+    vrm.expressionManager.setValue('happy', welcome ? 0.16 : 0.085);
     parent.updateWorldMatrix(true, false);
     vrm.update(Math.min(dt, 0.05));
   };

@@ -15,24 +15,30 @@ function stopPose(i) {
   const side = sideOf(i),
     z = -i * gap;
   return {
-    guide: vector(side * 2.48, 0, z + 1.77),
-    visitor: vector(-side * 0.72, eye, z + 2.19),
+    guide: vector(side * 2.32, 0, z + 1.77),
+    visitor: vector(-side * 0.58, eye, z + 2.46),
     art: vector(side * 4.21, 1.86, z),
-    attention: vector(side * 3.22, 1.39, z + 0.84)
+    attention: vector(side * 3.22, 1.22, z + 0.99)
   };
 }
 
-export async function createMuseumScene(host, audio, onArrive, onStatus, onUnavailable, onRestore) {
+export async function createMuseumScene(
+  host,
+  audio,
+  onArrive,
+  onStatus,
+  onUnavailable,
+  onRestore,
+  context
+) {
   const renderer = new T.WebGLRenderer({
-    antialias: true,
-    alpha: false,
-    powerPreference: 'high-performance'
+    canvas: context.canvas,
+    context
   });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.55));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
+
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.03;
+  renderer.toneMappingExposure = 1;
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
   host.prepend(canvas);
@@ -57,9 +63,10 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = 0.009;
   guide.add(shadow);
-  guide.position.set(-0.42, 0, 3.76);
-  camera.position.set(0, eye, 6.25);
-  let attention = vector(-0.22, 1.26, 3.3);
+  const entry = vector(-2.04, 1.47, 7.78);
+  guide.position.set(-1.16, 0, 6.39);
+  camera.position.copy(entry);
+  const attention = vector(-1.5, 1.23, 6.08);
   camera.lookAt(attention);
   let viewYaw = camera.rotation.y,
     viewPitch = camera.rotation.x;
@@ -82,12 +89,13 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
     if (ready && active && visible && !document.hidden && !lost && !frame)
       frame = requestAnimationFrame(draw);
   }
-  buildHall(scene, renderer, schedule);
+  const animateHall = buildHall(scene, renderer, schedule);
   const observer = new ResizeObserver(() => {
     if (host.clientWidth && host.clientHeight) {
       renderer.setSize(host.clientWidth, host.clientHeight, false);
       camera.aspect = host.clientWidth / host.clientHeight;
-      camera.fov = camera.aspect < 1.1 ? 69 : 53;
+      frameCamera();
+      if (!route && !entered) recenter();
       camera.updateProjectionMatrix();
       schedule();
     }
@@ -121,6 +129,7 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
     index = i;
     entered = true;
     route = null;
+    frameCamera();
     const end = stopPose(i);
     guide.position.copy(end.guide);
     camera.position.copy(end.visitor);
@@ -169,6 +178,13 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
     if (reduced.matches || length < 0.035) finish(i);
     schedule();
   }
+  function tourFov() {
+    return camera.aspect < 1 ? Math.min(92, (2 * Math.atan(0.56 / camera.aspect) * 180) / Math.PI) : 52;
+  }
+  function frameCamera() {
+    camera.fov = !entered && !route ? (camera.aspect < 1 ? 54 : 43) : tourFov();
+    camera.updateProjectionMatrix();
+  }
   function recenter() {
     yawOffset = pitchOffset = 0;
     if (!route) {
@@ -177,8 +193,9 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
         camera.position.copy(dest.visitor);
         attention.copy(dest.attention);
       } else {
-        camera.position.set(0, eye, 6.25);
-        attention.set(-0.22, 1.26, 3.3);
+        camera.position.copy(entry);
+        const portrait = camera.aspect < 1;
+        attention.set(portrait ? -1.15 : -1.49, portrait ? 1.21 : 1.285, 6.08);
       }
       lookAt(attention, 0, true);
     }
@@ -188,8 +205,10 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
     const r = route,
       old = guide.position.clone();
     r.progress = Math.min(1, r.progress + dt / r.duration);
-    const p = r.progress,
-      loc = r.path.getPointAt(p),
+    const p = r.progress * r.progress * (3 - 2 * r.progress) * 0.35 + 0.65 * r.progress;
+    camera.fov = T.MathUtils.damp(camera.fov, tourFov(), 3.5, dt);
+    camera.updateProjectionMatrix();
+    const loc = r.path.getPointAt(p),
       direction = r.path.getTangentAt(p);
     guide.position.copy(loc);
     guide.rotation.y = turn(
@@ -201,10 +220,10 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
       trail = r.path.getPointAt(Math.max(0, p - 2.25 / r.length));
     trail.y = eye;
     camera.position.copy(r.origin).lerp(trail, ease(Math.min(1, distance / 2.25)));
-    const arrival = ease(T.MathUtils.clamp((distance - r.length + 2.6) / Math.min(r.length, 2.6), 0, 1));
+    const arrival = ease(1 - Math.min(1, (r.length - distance) / Math.min(r.length, 2.8)));
     camera.position.lerp(r.dest.visitor, arrival);
     attention.copy(loc).addScaledVector(direction, 0.29);
-    attention.y = 1.39;
+    attention.y = 1.18;
     attention.lerp(r.dest.attention, arrival);
     const meters = old.distanceTo(loc);
     if (p >= 1) finish(index);
@@ -259,11 +278,15 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
     const end = stopPose(index);
     const toArt = bearing(guide.position, end.art),
       toVisitor = bearing(guide.position, camera.position);
-    const side = Math.sin(toArt - guide.rotation.y) >= 0 ? 1 : -1;
+    const side = Math.sin(toArt - toVisitor) >= 0 ? 1 : -1;
     if (!route && !paused) {
       const target = entered
-        ? turn(toVisitor, toArt, audio.paused ? 0.09 : 0.17 + 0.12 * Math.sin(audio.currentTime * 0.89))
-        : toVisitor;
+        ? turn(
+            toVisitor,
+            toArt,
+            audio.paused ? 0.045 : 0.03 + 0.2 * Math.max(0, Math.sin(audio.currentTime * 0.84 - 0.95)) ** 3
+          )
+        : toVisitor + 0.1;
       guide.rotation.y = turn(guide.rotation.y, target, reduced.matches ? 1 : 1 - Math.exp(-4.9 * dt));
     }
     lookAt(attention, dt, false);
@@ -277,6 +300,7 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
       turnToArt: side,
       reduced: reduced.matches
     });
+    animateHall(reduced.matches ? 0 : now * 0.001);
     renderer.render(scene, camera);
     // These coordinates also make physical travel inspectable without a debug overlay.
     host.dataset.guidePosition = guide.position
@@ -352,7 +376,8 @@ export async function createMuseumScene(host, audio, onArrive, onStatus, onUnava
     onRestore();
     schedule();
   });
-  guide.rotation.y = bearing(guide.position, camera.position);
+  guide.rotation.y = bearing(guide.position, camera.position) + 0.1;
+  recenter();
   host.classList.add('museum-ready');
   host.dataset.tourState = 'entrance';
   ready = true;

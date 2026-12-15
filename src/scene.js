@@ -102,7 +102,12 @@ function createWabiGarden(onTextureReady=()=>{}){
 
 export function initScene(host,onReady){
   let renderer;
-  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});}
+  try {
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('webgl2', {antialias:true,alpha:true,powerPreference:'low-power'});
+    if (!context) throw new Error('WebGL2 unavailable');
+    renderer = new THREE.WebGLRenderer({canvas, context, alpha:true});
+  }
   catch(error){host.dataset.renderer='css-depth';host.dataset.rendererError='webgl-unavailable';return null;}
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
   renderer.domElement.setAttribute('aria-hidden','true');host.appendChild(renderer.domElement);
