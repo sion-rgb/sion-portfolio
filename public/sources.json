@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-10-21",
+  "checked_at": "2026-12-17",
   "assets": [
     {
       "asset": "wabi-stone-moss.png",
@@ -60,68 +60,120 @@
       "asset": "auralis-android-full.png",
       "label": "Auralis Android Full public README screenshot",
       "source": "https://github.com/sion-rgb/auralis-android/blob/main/docs/screenshots/android-full.png"
+    },
+    {
+      "asset": "meilin-hello.gif",
+      "source": "https://github.com/sion-rgb/meilin-desktop-pet/blob/main/assets/hello.gif",
+      "label": "Original Meilin Desktop Pet animation"
+    },
+    {
+      "asset": "meilin-still.webp",
+      "source": "https://github.com/sion-rgb/meilin-desktop-pet/blob/main/assets/hello.gif",
+      "label": "Still frame from Meilin animation for reduced-motion preference"
     }
   ],
   "github_repositories": [
     {
-      "name": "8bit-life-simulator",
-      "url": "https://github.com/sion-rgb/8bit-life-simulator",
-      "updated_at": "2026-08-24T18:14:33Z"
-    },
-    {
-      "name": "bencao-neijing-tiaoyang",
-      "url": "https://github.com/sion-rgb/bencao-neijing-tiaoyang",
-      "updated_at": "2026-07-19T19:23:53Z"
-    },
-    {
-      "name": "daily-bible-app",
-      "url": "https://github.com/sion-rgb/daily-bible-app",
-      "updated_at": "2026-06-19T04:14:24Z"
-    },
-    {
-      "name": "picopals-8bit",
-      "url": "https://github.com/sion-rgb/picopals-8bit",
-      "updated_at": "2026-07-28T18:45:11Z"
-    },
-    {
-      "name": "pixel-quickcut",
-      "url": "https://github.com/sion-rgb/pixel-quickcut",
-      "updated_at": "2026-08-30T17:52:58Z"
-    },
-    {
-      "name": "sakura-sprint",
-      "url": "https://github.com/sion-rgb/sakura-sprint",
-      "updated_at": "2026-09-26T07:56:36Z"
+      "name": "auralis-windows",
+      "url": "https://github.com/sion-rgb/auralis-windows",
+      "updated_at": "2026-12-16T23:32:40Z",
+      "pushed_at": "2026-12-16T23:33:23Z"
     },
     {
       "name": "sakura-walk",
       "url": "https://github.com/sion-rgb/sakura-walk",
-      "updated_at": "2026-10-08T18:33:44Z"
+      "updated_at": "2026-10-08T18:33:44Z",
+      "pushed_at": "2026-12-15T12:30:55Z"
     },
     {
-      "name": "starlight-arena-prototype",
-      "url": "https://github.com/sion-rgb/starlight-arena-prototype",
-      "updated_at": "2026-07-10T10:12:27Z"
-    },
-    {
-      "name": "tactical-slash",
-      "url": "https://github.com/sion-rgb/tactical-slash",
-      "updated_at": "2026-10-05T12:56:36Z"
-    },
-    {
-      "url": "https://github.com/sion-rgb/auralis-android",
-      "name": "auralis-android",
-      "updated_at": "2026-10-13T15:02:01Z"
+      "name": "meilin-desktop-pet",
+      "url": "https://github.com/sion-rgb/meilin-desktop-pet",
+      "updated_at": "2026-11-26T17:23:38Z",
+      "pushed_at": "2026-11-27T17:06:33Z"
     },
     {
       "name": "tidal-odyssey",
       "url": "https://github.com/sion-rgb/tidal-odyssey",
-      "updated_at": "2026-10-19T13:39:03Z"
+      "updated_at": "2026-10-19T13:39:03Z",
+      "pushed_at": "2026-10-19T13:38:59Z"
     },
     {
       "name": "roadster-rocket-lab",
       "url": "https://github.com/sion-rgb/roadster-rocket-lab",
-      "updated_at": "2026-10-19T12:20:11Z"
+      "updated_at": "2026-10-19T12:20:11Z",
+      "pushed_at": "2026-10-19T12:20:06Z"
+    },
+    {
+      "name": "auralis-android",
+      "url": "https://github.com/sion-rgb/auralis-android",
+      "updated_at": "2026-10-14T17:41:24Z",
+      "pushed_at": "2026-10-14T18:02:47Z"
+    },
+    {
+      "name": "auto-publisher",
+      "url": "https://github.com/sion-rgb/auto-publisher",
+      "updated_at": "2026-12-16T23:29:48Z",
+      "pushed_at": "2026-10-12T00:27:57Z"
+    },
+    {
+      "name": "canto-suite",
+      "url": "https://github.com/sion-rgb/canto-suite",
+      "updated_at": "2026-12-16T23:29:46Z",
+      "pushed_at": "2026-10-11T19:25:01Z"
+    },
+    {
+      "name": "pixel-media-toolbox",
+      "url": "https://github.com/sion-rgb/pixel-media-toolbox",
+      "updated_at": "2026-12-16T23:29:44Z",
+      "pushed_at": "2026-10-11T19:13:28Z"
+    },
+    {
+      "name": "sakura-sprint",
+      "url": "https://github.com/sion-rgb/sakura-sprint",
+      "updated_at": "2026-09-26T07:56:36Z",
+      "pushed_at": "2026-09-26T07:56:32Z"
+    },
+    {
+      "name": "pixel-quickcut",
+      "url": "https://github.com/sion-rgb/pixel-quickcut",
+      "updated_at": "2026-08-30T17:52:58Z",
+      "pushed_at": "2026-08-30T17:52:39Z"
+    },
+    {
+      "name": "8bit-life-simulator",
+      "url": "https://github.com/sion-rgb/8bit-life-simulator",
+      "updated_at": "2026-08-24T18:14:33Z",
+      "pushed_at": "2026-08-24T18:12:20Z"
+    },
+    {
+      "name": "picopals-8bit",
+      "url": "https://github.com/sion-rgb/picopals-8bit",
+      "updated_at": "2026-07-28T18:45:11Z",
+      "pushed_at": "2026-07-28T18:45:03Z"
+    },
+    {
+      "name": "bencao-neijing-tiaoyang",
+      "url": "https://github.com/sion-rgb/bencao-neijing-tiaoyang",
+      "updated_at": "2026-07-19T19:23:53Z",
+      "pushed_at": "2026-07-19T19:23:52Z"
+    },
+    {
+      "name": "tactical-slash",
+      "url": "https://github.com/sion-rgb/tactical-slash",
+      "updated_at": "2026-10-05T12:56:36Z",
+      "pushed_at": "2026-07-13T19:12:03Z"
+    },
+    {
+      "name": "starlight-arena-prototype",
+      "url": "https://github.com/sion-rgb/starlight-arena-prototype",
+      "updated_at": "2026-07-10T10:12:27Z",
+      "pushed_at": "2026-07-10T10:12:18Z"
+    },
+    {
+      "name": "daily-bible-app",
+      "url": "https://github.com/sion-rgb/daily-bible-app",
+      "updated_at": "2026-06-19T04:14:24Z",
+      "pushed_at": "2026-06-19T04:14:19Z"
     }
   ]
 }

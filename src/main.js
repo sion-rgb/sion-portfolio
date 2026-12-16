@@ -26,16 +26,17 @@ creativeGrid.innerHTML = creativeWorks.map((work, i) => `
   </article>`).join('');
 
 const categories = {games:'遊戲與互動',tools:'影音與工具',content:'內容與生活'};
+const additionalProjectLinks = (project) => (project.links ?? []).map(link => `<a href="${escape(link.url)}" target="_blank" rel="noopener">${escape(link.label)} <span aria-hidden="true">↗</span></a>`).join('');
 const projectGrid = document.querySelector('#project-grid');
 projectGrid.innerHTML = projects.map((project,i) => {
   const repository = project.repositoryUrl ?? (project.storeStatus ? null : `https://github.com/sion-rgb/${project.id}`);
   const projectLink = repository ? `<a href="${repository}" target="_blank" rel="noopener">${escape(project.repositoryLabel ?? 'GitHub')} <span aria-hidden="true">↗</span></a>` : '';
-  const image=project.image?`<img src="${asset(`assets/${project.image}`)}" alt="${escape(project.title)} — ${escape(project.imageSource)}" loading="lazy">`:'';
+  const image=project.image?`${project.stillImage?`<picture><source media="(prefers-reduced-motion: reduce)" srcset="${asset(`assets/${project.stillImage}`)}">`:''}<img src="${asset(`assets/${project.image}`)}" alt="${escape(project.alt ?? `${project.title} — ${project.imageSource}`)}" loading="lazy">${project.stillImage?'</picture>':''}`:'';
   return `<details class="project-row" data-id="${project.id}" data-category="${project.category}">
     <summary><span class="project-number">${String(i+1).padStart(2,'0')}</span><h3>${escape(project.title)}</h3><span class="project-category">${categories[project.category]}</span><span class="project-plus" aria-hidden="true">＋</span></summary>
     <div class="project-detail">${image}<div><p class="project-subtitle">${escape(project.subtitle)}</p><p class="project-description">${escape(project.description)}</p>${project.image?`<p class="project-image-source">${escape(project.imageSource)}</p>`:''}
     <div class="project-tags">${project.tags.map(tag=>`<span>${escape(tag)}</span>`).join('')}</div>
-    ${project.storeStatus?`<p class="project-store-status">${escape(project.storeStatus)}</p>`:''}<div class="project-card-links">${projectLink}${project.demo?`<a href="${project.demo}" target="_blank" rel="noopener">開啟體驗 <span aria-hidden="true">↗</span></a>`:''}</div>
+    ${project.storeStatus?`<p class="project-store-status">${escape(project.storeStatus)}</p>`:''}<div class="project-card-links">${projectLink}${project.demo?`<a href="${project.demo}" target="_blank" rel="noopener">開啟體驗 <span aria-hidden="true">↗</span></a>`:''}${additionalProjectLinks(project)}</div>
     </div></div></details>`;
 }).join('');
 
@@ -45,7 +46,7 @@ function showFeature(id){
   const project=projects.find(item=>item.id===id);
   featureButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.feature===id)));
   const repository=project.repositoryUrl ?? `https://github.com/sion-rgb/${project.id}`;
-  featureHost.innerHTML=`<article class="feature-layout"><div class="feature-image${project.id==='auralis-player'?' feature-image-player':''}"><img src="${asset(`assets/${project.image}`)}" alt="${escape(project.alt ?? `${project.title} — ${project.imageSource}`)}" width="800" height="485" loading="lazy"><span>${escape(project.imageSource)}</span></div><div class="feature-copy"><p class="eyebrow">${categories[project.category]} / FEATURED EXPERIMENT</p><h3>${escape(project.title)}</h3><p>${escape(project.subtitle)}<br>${escape(project.description)}</p><div class="project-tags">${project.tags.map(tag=>`<span>${escape(tag)}</span>`).join('')}</div><div class="feature-links"><a href="${repository}" target="_blank" rel="noopener">${escape(project.repositoryLabel ?? 'GitHub')} ↗</a>${project.demo?`<a href="${project.demo}" target="_blank" rel="noopener">開啟體驗 ↗</a>`:''}</div></div></article>`;
+  featureHost.innerHTML=`<article class="feature-layout"><div class="feature-image${project.id==='auralis-player'?' feature-image-player':''}"><img src="${asset(`assets/${project.image}`)}" alt="${escape(project.alt ?? `${project.title} — ${project.imageSource}`)}" width="800" height="485" loading="lazy"><span>${escape(project.imageSource)}</span></div><div class="feature-copy"><p class="eyebrow">${categories[project.category]} / FEATURED EXPERIMENT</p><h3>${escape(project.title)}</h3><p>${escape(project.subtitle)}<br>${escape(project.description)}</p><div class="project-tags">${project.tags.map(tag=>`<span>${escape(tag)}</span>`).join('')}</div><div class="feature-links"><a href="${repository}" target="_blank" rel="noopener">${escape(project.repositoryLabel ?? 'GitHub')} ↗</a>${project.demo?`<a href="${project.demo}" target="_blank" rel="noopener">開啟體驗 ↗</a>`:''}${additionalProjectLinks(project)}</div></div></article>`;
 }
 featureButtons.forEach(button=>button.addEventListener('click',()=>showFeature(button.dataset.feature)));
 showFeature('sakura-walk');
