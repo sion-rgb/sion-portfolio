@@ -87,6 +87,7 @@
 .atlas-nodes button:hover,.atlas-nodes button:focus-visible{border-color:#e99155;background:#284336}
 .atlas-nodes button:hover > i{animation:studio-spin 5s linear infinite}
 .project-detail>picture img{width:100%;max-height:280px;object-fit:contain;background:#172a21}
+@media(min-width:781px){.project-detail:has(>picture){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .atlas-note{font-size:10px;line-height:1.7;color:#b6c5ab;margin:28px 0 0}
 .feature-image:after{content:'';position:absolute;left:0;right:0;top:calc(var(--scan-position,0%)*1);height:1px;background:#f4ebd869;box-shadow:0 -20px 35px #d7e6bc16;pointer-events:none;opacity:.5}
 .timeline-current:before{animation:timeline-pulse 2.5s ease-in-out infinite}
