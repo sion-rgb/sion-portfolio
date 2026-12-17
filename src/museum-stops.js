@@ -1,4 +1,5 @@
 // The guide's Cantonese script also serves as the visible transcript.
+export const museumMediaRevision = '20261217-minimax-happy';
 export const museumStops = [
   {
     title: '相遇，在香港',

@@ -1,4 +1,4 @@
-import { museumStops } from './museum-stops.js';
+import { museumMediaRevision, museumStops } from './museum-stops.js';
 import { icon } from './museum-icons.js';
 import { createFilm } from './museum-film.js';
 import walkLines from './museum-walk-lines.json';
@@ -200,7 +200,7 @@ export function initMuseum() {
     mode = 'exhibit';
     paused = false;
     content(i);
-    audio.src = assets + 'museum/stop-' + i + '.mp3';
+    audio.src = assets + 'museum/stop-' + i + '.mp3?v=' + museumMediaRevision;
     if (format === 'film') film.show('room', i);
     status('已抵達　' + museumStops[i].title);
     exhibit.style.setProperty('--spoken', '0');
@@ -228,7 +228,7 @@ export function initMuseum() {
       return;
     }
     if (withVoice && !reduced.matches) {
-      audio.src = assets + 'museum/walk-' + i + '.mp3';
+      audio.src = assets + 'museum/walk-' + i + '.mp3?v=' + museumMediaRevision;
       audio.play().catch(() => {});
     }
     if (format === 'film') film.show('route', i);

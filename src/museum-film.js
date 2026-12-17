@@ -1,5 +1,6 @@
 // Recorded with the same camera, rig, speech timeline and walking paths as the
 // WebGL tour. Load one muted clip at a time. Both players share the narration.
+import { museumMediaRevision } from './museum-stops.js';
 const root = import.meta.env.BASE_URL + 'assets/museum/';
 
 export function createFilm(video, onArrival, onError) {
@@ -19,7 +20,7 @@ export function createFilm(video, onArrival, onError) {
         ? 'foyer'
         : 'still-' + (scene === 'route' ? station - 1 : station);
     video.poster = root + prefix + poster + '.webp';
-    video.src = root + prefix + clip + '.mp4';
+    video.src = root + prefix + clip + '.mp4' + (scene === 'foyer' ? '' : '?v=' + museumMediaRevision);
     if (time > 0) video.currentTime = time;
     sync();
   }
