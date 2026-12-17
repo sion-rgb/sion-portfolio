@@ -70,7 +70,7 @@ export const museumStops = [
     target: 'projects',
     link: '睇播放器與開發作品',
     words:
-      '呢件展品係 Auralis，Sion 做嘅影音播放器。Android 預覽版可以揀字幕、音軌同播放速度。Windows 版同 Pixel Media Toolbox、Canto Suite、AI Content Publisher 都有收錄喺作品集，現時列為 Microsoft Store 草稿。你可以睇介紹，已公開嘅版本先有下載連結。'
+      '呢件展品係 Auralis，Sion 做嘅影音播放器。Windows 同 Android 版本都可以喺 GitHub 下載。Pixel Media Toolbox、Canto Suite 同 AI Content Publisher 嘅專案同版本亦已經公開。仲有莓鈴桌面寵物，佢識揮手、跳舞，同你講日文。'
   },
   {
     title: '從剪接枱到展廳',

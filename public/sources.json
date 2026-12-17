@@ -175,5 +175,15 @@
       "updated_at": "2026-06-19T04:14:24Z",
       "pushed_at": "2026-06-19T04:14:19Z"
     }
-  ]
+  ],
+  "museum_narration": {
+    "provider": "MiniMax Audio",
+    "voice": "Crisp News Anchor",
+    "language": "Cantonese",
+    "emotion": "Happy",
+    "model": "speech-2.8-hd",
+    "generated_at": "2026-12-17",
+    "files": "assets/museum/{walk,stop}-0..7.mp3",
+    "url": "https://www.minimax.io/audio/text-to-speech"
+  }
 }
