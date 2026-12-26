@@ -1,5 +1,5 @@
 // The guide's Cantonese script also serves as the visible transcript.
-export const museumMediaRevision = 'harbour-hanami';
+export const museumMediaRevision = 'harbour-voice';
 export const museumStops = [
   {
     title: '相遇，在香港',
@@ -67,7 +67,6 @@ export const museumStops = [
     image: 'harbour-walk-night.webp',
     caption: '維港漫步・星光大道夜景',
     credit: 'Sion Ng・互動畫面。地圖與夜景照片來源見作品頁。',
-    narrated: false,
     pose: 'reflect',
     url: 'https://sion-rgb.github.io/victoria-harbour-walk/?time=night&stop=9',
     link: '去星光大道夜遊',

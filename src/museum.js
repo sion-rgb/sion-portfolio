@@ -109,16 +109,12 @@ export function initMuseum() {
   function status(message) {
     find('status').textContent = message;
   }
-  function hasNarration(i) {
-    return museumStops[i].narrated !== false;
-  }
   function controls() {
     const loading = mode === 'loading',
       intro = mode === 'entrance' || loading,
       walking = mode === 'walking';
     const playing = walking ? !paused : !audio.paused;
     listen.disabled = select.disabled = loading;
-    listen.hidden = mode === 'exhibit' && !hasNarration(current);
     prev.disabled = intro || current === 0;
     next.disabled = loading;
     next.hidden = prev.hidden = intro;
@@ -207,23 +203,14 @@ export function initMuseum() {
     mode = 'exhibit';
     paused = false;
     content(i);
-    const narrated = hasNarration(i);
-    if (narrated) {
-      audio.src = assets + 'museum/stop-' + i + '.mp3?v=' + museumMediaRevision;
-    } else {
-      continuous = false;
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-    }
+    audio.src = assets + 'museum/stop-' + i + '.mp3?v=' + museumMediaRevision;
     if (format === 'film') film.show('room', i);
     status('已抵達　' + museumStops[i].title);
     exhibit.style.setProperty('--spoken', '0');
-    if (narrated) subtitle(0);
-    else find('words').textContent = museumStops[i].caption;
+    subtitle(0);
     controls();
     if (continuous && active) play();
-    else if (narrated) film?.setPlaying(false);
+    else film?.setPlaying(false);
   }
   function go(i, withVoice = true) {
     if (mode === 'loading') return;
@@ -243,7 +230,7 @@ export function initMuseum() {
       arrive(i);
       return;
     }
-    const playWalk = withVoice && hasNarration(i) && !reduced.matches;
+    const playWalk = withVoice && !reduced.matches;
     if (playWalk) {
       audio.src = assets + 'museum/walk-' + i + '.mp3?v=' + museumMediaRevision;
       audio.play().catch(() => {});
@@ -390,7 +377,7 @@ export function initMuseum() {
     else silence();
   });
   audio.addEventListener('error', () => {
-    if (mode === 'walking' || !hasNarration(current)) return;
+    if (mode === 'walking') return;
     silence();
     find('notice').textContent = '未能載入旁白，可以閱讀導賞全文。';
   });

@@ -201,8 +201,14 @@
     "emotion": "Happy",
     "model": "speech-2.8-hd",
     "generated_at": "2026-12-17",
-    "files": "assets/museum/{walk,stop}-{0,1,2,3,4,6,7}.mp3",
-    "text_only_stations": ["維港漫步"],
+    "files": "assets/museum/{walk,stop}-0..7.mp3",
+    "updates": [
+      {
+        "exhibit": "維港漫步",
+        "generated_at": "2026-12-26",
+        "files": ["assets/museum/walk-5.mp3", "assets/museum/stop-5.mp3"]
+      }
+    ],
     "url": "https://www.minimax.io/audio/text-to-speech"
   }
 }

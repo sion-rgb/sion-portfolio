@@ -43,7 +43,7 @@ The portfolio draws on the following sources:
 - Public `sion-rgb` GitHub READMEs: project summaries and repository screenshots, including the recently added Tidal Odyssey and Roadster / Rocket Lab.
 - Public Auralis Android README and preview release, and Auralis Windows 1.0 binary release: features and download links. Windows application source is not yet included in the public release.
 - Meilin Desktop Pet repository: project description and original animated image.
-- Owner-provided Sakura Walk and Victoria Harbour Walk screenshots appear in both the project showcase and the RAI Museum. Victoria Harbour Walk currently offers a Cantonese transcript.
+- Owner-provided Sakura Walk and Victoria Harbour Walk screenshots appear in both the project showcase and the RAI Museum.
 
 The PDF documents and portfolio photographs were supplied by the portfolio owner for publication. Brand names and third-party materials belong to their respective owners. `public/sources.json` records image sources and repository URLs.
 
