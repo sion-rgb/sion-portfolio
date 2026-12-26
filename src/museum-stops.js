@@ -1,5 +1,5 @@
 // The guide's Cantonese script also serves as the visible transcript.
-export const museumMediaRevision = '20261217-minimax-happy';
+export const museumMediaRevision = 'harbour-hanami';
 export const museumStops = [
   {
     title: '相遇，在香港',
@@ -52,9 +52,9 @@ export const museumStops = [
   {
     title: '行入自己做嘅世界',
     english: 'A playable garden',
-    image: 'sakura-walk.jpg',
-    caption: 'Sakura Walk・即時場景',
-    credit: 'Sion Ng・GitHub 專案畫面',
+    image: 'sakura-hanami-night.webp',
+    caption: 'Sakura Walk 花見篇・月夜開場',
+    credit: 'Sion Ng・遊戲畫面',
     pose: 'present',
     target: 'projects',
     link: '探索互動作品',
@@ -62,16 +62,17 @@ export const museumStops = [
       '你面前呢條櫻花小路，係 Sion 用 Three.js 做嘅 Sakura Walk。你可以轉視點、睇日夜變化，自己決定行幾快。由一段剪好嘅影片，到一個由你控制節奏嘅世界，呢個就係佢探索互動開發嘅方向。'
   },
   {
-    title: '一部隨身放映機',
-    english: 'The listening room',
-    image: 'auralis-android-full.png',
-    caption: 'Auralis 影音播放器',
-    credit: 'Sion Ng・Android 預覽版介面',
+    title: '維港漫步',
+    english: 'Victoria Harbour',
+    image: 'harbour-walk-night.webp',
+    caption: '維港漫步・星光大道夜景',
+    credit: 'Sion Ng・互動畫面。地圖與夜景照片來源見作品頁。',
+    narrated: false,
     pose: 'reflect',
-    target: 'projects',
-    link: '睇播放器與開發作品',
+    url: 'https://sion-rgb.github.io/victoria-harbour-walk/?time=night&stop=9',
+    link: '去星光大道夜遊',
     words:
-      '呢件展品係 Auralis，Sion 做嘅影音播放器。Windows 同 Android 版本都可以喺 GitHub 下載。Pixel Media Toolbox、Canto Suite 同 AI Content Publisher 嘅專案同版本亦已經公開。仲有莓鈴桌面寵物，佢識揮手、跳舞，同你講日文。'
+      '你睇，呢度係星光大道，係 Sion 做嘅《維港漫步》。你可以由尖東沿住海旁行，經過文化中心同鐘樓，去到天星碼頭。想慢慢睇，就撳自動漫步。日頭、黃昏同夜晚都可以轉。撳下面個連結，就可以喺星光大道開始夜遊。'
   },
   {
     title: '從剪接枱到展廳',

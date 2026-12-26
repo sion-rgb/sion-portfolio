@@ -37,9 +37,21 @@
       "page": 9
     },
     {
-      "asset": "sakura-walk.jpg",
-      "source": "https://raw.githubusercontent.com/sion-rgb/sakura-walk/main/docs/v1.3-third-person.png",
-      "label": "GitHub README image"
+      "asset": "sakura-hanami-night.webp",
+      "source": "User-provided Sakura Walk screenshot",
+      "label": "Sakura Walk Hanami moonlit welcome screen",
+      "project": "https://sion-rgb.github.io/sakura-walk/"
+    },
+    {
+      "asset": "harbour-walk-night.webp",
+      "source": "User-provided Victoria Harbour Walk screenshot",
+      "label": "Avenue of Stars at night",
+      "project": "https://sion-rgb.github.io/victoria-harbour-walk/?time=night&stop=9",
+      "building_data": "© Lands Department, Hong Kong SAR Government",
+      "night_panorama_credit": "Abdul Baqi",
+      "night_panorama_source": "https://commons.wikimedia.org/wiki/File:Night_view_of_HongKong.jpg",
+      "night_panorama_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credits": "https://github.com/sion-rgb/victoria-harbour-walk#圖片材質及授權"
     },
     {
       "asset": "picopals.jpg",
@@ -73,6 +85,12 @@
     }
   ],
   "github_repositories": [
+    {
+      "name": "victoria-harbour-walk",
+      "url": "https://github.com/sion-rgb/victoria-harbour-walk",
+      "updated_at": "2026-12-21T11:59:23Z",
+      "pushed_at": "2026-12-24T01:07:13Z"
+    },
     {
       "name": "auralis-windows",
       "url": "https://github.com/sion-rgb/auralis-windows",
@@ -183,7 +201,8 @@
     "emotion": "Happy",
     "model": "speech-2.8-hd",
     "generated_at": "2026-12-17",
-    "files": "assets/museum/{walk,stop}-0..7.mp3",
+    "files": "assets/museum/{walk,stop}-{0,1,2,3,4,6,7}.mp3",
+    "text_only_stations": ["維港漫步"],
     "url": "https://www.minimax.io/audio/text-to-speech"
   }
 }

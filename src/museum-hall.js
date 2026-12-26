@@ -229,7 +229,7 @@ export function buildHall(scene, renderer, refresh) {
       String(i + 1).padStart(2, '0') + '   /   ' + stop.title,
       '#fff1ce',
       0,
-      3.38,
+      i === 5 ? 3.25 : 3.38,
       0.105,
       3.14
     );
@@ -244,8 +244,8 @@ export function buildHall(scene, renderer, refresh) {
     box(bay, linen, -1.9, 0.66, 0.877, 0.46, 0.19, 0.028);
     label(
       bay,
-      'Plate ' + String(i + 1).padStart(2, '0'),
-      'SION NG   /   HONG KONG',
+      i === 5 ? 'Harbour Ferry' : 'Plate ' + String(i + 1).padStart(2, '0'),
+      i === 5 ? '維 港   /   渡 輪 模 型' : 'SION NG   /   HONG KONG',
       '#433d30',
       -1.9,
       0.66,

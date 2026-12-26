@@ -6,7 +6,7 @@ import cues from './museum-cues.json';
 
 const assets = import.meta.env.BASE_URL + 'assets/';
 const number = (i) => String(i + 1).padStart(2, '0');
-const chapters = ['序 · 香港', '攝影', '空間', '介面', '遊戲', '影音', '經歷', '下一站'];
+const chapters = ['序 · 香港', '攝影', '空間', '介面', '遊戲', '維港', '經歷', '下一站'];
 
 export function initMuseum() {
   const exhibit = document.querySelector('.museum-exhibition');
@@ -109,12 +109,16 @@ export function initMuseum() {
   function status(message) {
     find('status').textContent = message;
   }
+  function hasNarration(i) {
+    return museumStops[i].narrated !== false;
+  }
   function controls() {
     const loading = mode === 'loading',
       intro = mode === 'entrance' || loading,
       walking = mode === 'walking';
     const playing = walking ? !paused : !audio.paused;
     listen.disabled = select.disabled = loading;
+    listen.hidden = mode === 'exhibit' && !hasNarration(current);
     prev.disabled = intro || current === 0;
     next.disabled = loading;
     next.hidden = prev.hidden = intro;
@@ -162,8 +166,11 @@ export function initMuseum() {
     find('caption').textContent = stop.caption;
     find('credit').textContent = stop.credit;
     find('full').textContent = stop.words;
-    find('link').href = '#' + stop.target;
-    find('link').innerHTML = stop.link + icon('arrow');
+    const link = find('link');
+    link.href = stop.url ?? '#' + stop.target;
+    link.target = stop.url ? '_blank' : '_self';
+    link.rel = stop.url ? 'noopener' : '';
+    link.innerHTML = stop.link + icon('arrow');
     if (format === 'still') {
       find('image').src =
         assets +
@@ -171,7 +178,7 @@ export function initMuseum() {
         (matchMedia('(orientation:portrait)').matches ? 'mobile-' : '') +
         'still-' +
         i +
-        '.webp';
+        '.webp?v=' + museumMediaRevision;
       find('image').alt = stop.caption;
     }
   }
@@ -200,14 +207,23 @@ export function initMuseum() {
     mode = 'exhibit';
     paused = false;
     content(i);
-    audio.src = assets + 'museum/stop-' + i + '.mp3?v=' + museumMediaRevision;
+    const narrated = hasNarration(i);
+    if (narrated) {
+      audio.src = assets + 'museum/stop-' + i + '.mp3?v=' + museumMediaRevision;
+    } else {
+      continuous = false;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
     if (format === 'film') film.show('room', i);
     status('已抵達　' + museumStops[i].title);
     exhibit.style.setProperty('--spoken', '0');
-    subtitle(0);
+    if (narrated) subtitle(0);
+    else find('words').textContent = museumStops[i].caption;
     controls();
     if (continuous && active) play();
-    else film?.setPlaying(false);
+    else if (narrated) film?.setPlaying(false);
   }
   function go(i, withVoice = true) {
     if (mode === 'loading') return;
@@ -227,14 +243,15 @@ export function initMuseum() {
       arrive(i);
       return;
     }
-    if (withVoice && !reduced.matches) {
+    const playWalk = withVoice && hasNarration(i) && !reduced.matches;
+    if (playWalk) {
       audio.src = assets + 'museum/walk-' + i + '.mp3?v=' + museumMediaRevision;
       audio.play().catch(() => {});
     }
     if (format === 'film') film.show('route', i);
     else {
       scene.setPaused(false);
-      scene.travel(i, withVoice ? walkLines[i].mouth.length / 16 : 0);
+      scene.travel(i, playWalk ? walkLines[i].mouth.length / 16 : 0);
     }
   }
   function pauseWalk() {
@@ -373,7 +390,7 @@ export function initMuseum() {
     else silence();
   });
   audio.addEventListener('error', () => {
-    if (mode === 'walking') return;
+    if (mode === 'walking' || !hasNarration(current)) return;
     silence();
     find('notice').textContent = '未能載入旁白，可以閱讀導賞全文。';
   });

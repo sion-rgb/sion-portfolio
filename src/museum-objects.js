@@ -11,7 +11,6 @@ export function makeStudies({ solid, box, brass, dark, lightStrip, glass, orbit,
     metalness: 0.55
   });
   const bronze = new T.TorusGeometry(1, 0.09, 12, 48);
-  const arch = new T.TorusGeometry(0.219, 0.021, 10, 40, Math.PI);
   return function study(bay, index) {
     const obj = new T.Group();
     obj.position.set(-1.9, 0.94, 0.54);
@@ -97,11 +96,41 @@ export function makeStudies({ solid, box, brass, dark, lightStrip, glass, orbit,
         break;
       }
       case 5: {
-        ring(arch, brass, 0, 0.23, 0, 1);
-        for (const side of [-1, 1]) {
-          box(obj, brass, side * 0.22, 0.194, 0, 0.039, 0.1, 0.04);
-          solid(obj, cylinder, dark, side * 0.19, 0.123, 0, 0.122, 0.084, 0.122, Math.PI / 2);
-          solid(obj, cylinder, enamel, side * 0.243, 0.123, 0, 0.082, 0.035, 0.082, Math.PI / 2);
+        const ivory = new T.MeshStandardMaterial({ color: 0xf2e5c7, roughness: 0.42 });
+        box(obj, lens, 0, 0.026, 0, 0.6, 0.052, 0.49);
+        const hull = new T.Shape();
+        hull.moveTo(-0.17, -0.081);
+        hull.lineTo(0.17, -0.081);
+        hull.quadraticCurveTo(0.235, -0.078, 0.257, 0);
+        hull.quadraticCurveTo(0.235, 0.078, 0.17, 0.081);
+        hull.lineTo(-0.17, 0.081);
+        hull.quadraticCurveTo(-0.235, 0.078, -0.257, 0);
+        hull.quadraticCurveTo(-0.235, -0.078, -0.17, -0.081);
+        const hullGeometry = new T.ExtrudeGeometry(hull, {
+          depth: 0.055,
+          bevelSize: 0.008,
+          bevelThickness: 0.009,
+          bevelSegments: 2,
+          curveSegments: 8
+        });
+        solid(obj, hullGeometry, enamel, 0, 0.065, 0, 1, 1, 1).rotation.x = -Math.PI * 0.5;
+
+        for (const deck of [0.162, 0.23]) {
+          box(obj, ivory, 0, deck, 0, 0.356, 0.059, 0.137);
+          box(obj, ivory, 0, deck + 0.033, 0, 0.421, 0.014, 0.156);
+          for (const side of [-1, 1]) {
+            for (let window = -3; window <= 3; window++) {
+              box(obj, dark, window * 0.046, deck + 0.005, side * 0.07, 0.030, 0.027, 0.004);
+            }
+            box(obj, brass, side * 0.189, deck - 0.027, 0, 0.063, 0.006, 0.151);
+          }
+        }
+        box(obj, ivory, 0.056, 0.281, 0, 0.095, 0.043, 0.081);
+        box(obj, dark, 0.105, 0.287, 0, 0.004, 0.021, 0.067);
+        solid(obj, cylinder, enamel, -0.062, 0.291, 0, 0.014, 0.057, 0.014);
+        solid(obj, cylinder, dark, -0.062, 0.32, 0, 0.017, 0.009, 0.017);
+        for (const [x, z, width] of [[-0.19, 0.137, 0.14], [0.17, 0.168, 0.16], [-0.074, -0.156, 0.18], [0.185, -0.131, 0.12]]) {
+          box(obj, brass, x, 0.055, z, width, 0.002, 0.006);
         }
         break;
       }

@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { projects, creativeWorks, experience } from '../src/data.js';
 import { museumStops } from '../src/museum-stops.js';
-assert.equal(projects.length,16);
-assert.equal(new Set(projects.map(p=>p.id)).size,16);
+assert.equal(projects.length,17);
+assert.equal(new Set(projects.map(p=>p.id)).size,projects.length);
 for(const p of projects){assert.ok(['games','tools','content'].includes(p.category));for(const image of [p.image,p.stillImage].filter(Boolean))assert.ok(existsSync(`public/assets/${image}`),`Missing ${image}`);for(const link of p.links??[])assert.equal(new URL(link.url).protocol,'https:');}
 for(const work of creativeWorks){assert.ok(existsSync(`public/assets/${work.image}`));assert.ok(new URL(work.link).protocol==='https:');}
 assert.equal(experience.length,6);
@@ -29,9 +29,12 @@ const mouths=JSON.parse(readFileSync('src/museum-mouth.json','utf8'));
 const walks=JSON.parse(readFileSync('src/museum-walk-lines.json','utf8'));
 assert.equal(museumStops.length,8);assert.equal(cues.length,8);assert.equal(mouths.length,8);assert.equal(walks.length,8);
 for(let i=0;i<8;i++){
-  for(const type of ['stop','walk'])assert.ok(existsSync(`public/assets/museum/${type}-${i}.mp3`));
+  assert.ok(existsSync(`public/assets/${museumStops[i].image}`));
+  if (museumStops[i].narrated !== false) {
+    for(const type of ['stop','walk'])assert.ok(existsSync(`public/assets/museum/${type}-${i}.mp3`));
+  }
   assert.ok(/^[01]+$/.test(mouths[i])&&/^[01]+$/.test(walks[i].mouth));
   assert.deepEqual(cues[i][0],[0,0]);
   for(let j=1;j<cues[i].length;j++)assert.ok(cues[i][j][0]>cues[i][j-1][0]&&cues[i][j][0]<museumStops[i].words.length&&cues[i][j][1]>cues[i][j-1][1]);
 }
-console.log('PASS: 16 portfolio projects, 4 creative works, 6 experience entries, all local assets and source qualifications.');
+console.log('PASS: 17 portfolio projects, 4 creative works, 6 experience entries, all local assets and source qualifications.');

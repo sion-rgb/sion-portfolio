@@ -58,7 +58,6 @@ html.wabi-theme{--paper:#ebe3d4;--ink:#383b33;--orange:#86694e;--line:rgba(56,59
 :is(.wabi-theme,.bauhaus-theme,.museum-theme) .feature-layout{height:auto;min-height:0;transform:none;box-shadow:none;animation:none;align-items:center}
 :is(.wabi-theme,.bauhaus-theme,.museum-theme) .feature-image img{height:auto;min-height:0;max-height:none;aspect-ratio:1.55;object-fit:contain;transform:none;animation:none}
 .wabi-theme .feature-image span{color:#f0e9da}
-:is(.wabi-theme,.bauhaus-theme,.museum-theme) .feature-image-player img{width:auto;max-width:100%;height:auto;max-height:440px;aspect-ratio:auto;margin:auto}
 .wabi-theme .feature-copy p{font-size:14px;line-height:1.8}
 .wabi-theme .feature-copy .eyebrow{color:#62675a}
 .wabi-theme .project-tags span{border-color:#62695980}

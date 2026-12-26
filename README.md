@@ -9,13 +9,13 @@ A public Traditional Chinese portfolio combining Sion Ng's CV, commercial multim
 - Full-screen creative workbench with an original machined optical assembly, aperture blades, engraved dial, brushed metal and studio lighting.
 - A continuous scroll journey from the four introductory scenes through commercial work, impact, creative process, experiments, portrait, career, contact and the closing ribbon. The same optical object travels between all chapters using one shared animation clock.
 - A four-step creative process with scroll and manual controls: FRAME, DESIGN, MOVE and PLAY. Original perforated film, fanning design cards and sculpted code brackets float around the lens and respond to the selected step.
-- A clickable constellation connects 16 projects to their expandable details, including public repositories and releases for Pixel Media Toolbox, Canto Suite, AI Content Publisher and Meilin Desktop Pet.
+- A clickable constellation connects 17 projects to their expandable details, including Victoria Harbour Walk, Pixel Media Toolbox, Canto Suite, AI Content Publisher and Meilin Desktop Pet.
 - The header theme picker offers Creative Workbench, Wabi-Sabi Garden (generated stone-and-moss skin, Poly Haven CC0 HDR lighting and water reflections), Bauhaus Industrial (a mechanical assembly with an exploded view), and the RAI Museum (a first-person guided exhibition). The selection persists in the browser. Link directly with `?theme=workbench`, `?theme=wabi`, `?theme=bauhaus` or `?theme=museum`.
 - The RAI Museum (`?theme=museum`) is a continuous visitor-eye-level walk through eight exhibits. Start at the entrance to follow the rigged VRM guide along the gallery, through the arches and up to each original work. RAI gives Cantonese directions while walking and describes the work on arrival. Narration uses MiniMax's Crisp News Anchor voice, generated in Cantonese with Happy emotion; captions and real-time 3D mouth movement follow the new recordings. Drag or use the arrows to look around, use WASD or the touch pad at a stop, and press Home to face the guide. Escape exits the enlarged tour. Reduced motion moves directly to a stop. If WebGL or the avatar fails to load, the same walk plays as pre-rendered clips in portrait or landscape with Cantonese narration. Interactive movement is available in live 3D. Use the transcript control to read the full text.
 - RAI.vrm is credited to SION. The rights holder authorised this portfolio to serve the original file publicly. The VRM metadata and original file are preserved. The after-hours gallery uses generated harbour scenery, stone and wood textures with Three.js geometry, gallery lighting and floor reflections. RAI's outfit and accessories are rendered at runtime. The recorded clips and stills are captured from that scene.
 - Animated CSS/SVG depth layers preserve the scroll story and interaction when WebGL is unavailable or its context is lost. GPU environment maps rebuild when the context returns.
 - A pinned film reel of four real commercial case studies, with scroll-driven transitions, floating photographs, manual navigation and accessible native dialogs.
-- Three pinned experiment screens change with scrolling or manual tabs, followed by an expandable index of 16 projects with category filters.
+- Three pinned experiment screens show Sakura Walk, Victoria Harbour Walk and PicoPals, followed by an expandable index of 17 projects with category filters.
 - Historical CV figures count up once, the portrait opens through an aperture, a career line follows reading position, and kinetic contact typography leads into a running closing ribbon.
 - Original CV and visual portfolio PDF downloads.
 - A fixed full-page pause control, responsive layouts and reduced-motion support. Reduced motion presents every commercial work and intro chapter in normal reading order. Paused and reduced-motion modes keep newly opened project details visible. Rendering stops while the document is hidden; offscreen decorative CSS loops pause.
@@ -36,13 +36,14 @@ Local URLs use `/sion-portfolio/`, matching the GitHub Pages deployment base pat
 
 ## Content and attribution
 
-GitHub project data was reviewed on **17 December 2026**; CV and commercial-work content remains based on the supplied documents:
+The portfolio draws on the following sources:
 
 - `Sion_Ng_Premium_Executive_CV.pdf`: experience, education, contact information and reported YouTube metrics.
 - User-provided Visual Portfolio PDF: portrait, commercial work images and role descriptions.
 - Public `sion-rgb` GitHub READMEs: project summaries and repository screenshots, including the recently added Tidal Odyssey and Roadster / Rocket Lab.
 - Public Auralis Android README and preview release, and Auralis Windows 1.0 binary release: features and download links. Windows application source is not yet included in the public release.
 - Meilin Desktop Pet repository: project description and original animated image.
+- Owner-provided Sakura Walk and Victoria Harbour Walk screenshots appear in both the project showcase and the RAI Museum. Victoria Harbour Walk currently offers a Cantonese transcript.
 
 The PDF documents and portfolio photographs were supplied by the portfolio owner for publication. Brand names and third-party materials belong to their respective owners. `public/sources.json` records image sources and repository URLs.
 
