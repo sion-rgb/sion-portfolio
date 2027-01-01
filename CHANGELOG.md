@@ -1,5 +1,23 @@
 # Changelog
 
+## 2027.1.2 — visual regression fix (local)
+
+- Rebuilt optical interaction as a compact independent SVG stage for every theme; no empty WebGL-dependent sections. Each step changes the actual diagram, with drag and keyboard rotation.
+- Kept rendered stone-garden imagery as WebGL/reduced-motion fallback. Reframed narrow and portrait garden layouts. Removed Bauhaus viewport-height blank space.
+
+## 2027.1.2 — single-page revision (local)
+
+- Combined the homepage, both case studies, works index, profile and interactive exhibits into one scrollable document with anchor navigation.
+- Default to Creative Workbench unless a theme is explicitly set in the URL. Keep Wabi, Bauhaus and RAI on the same shared content.
+- Restore theme-aware layout and bounded header/exhibition geometry on desktop and mobile. Old paths are lightweight redirects; no additional content pages or deployment.
+
+## 2027.1.2
+
+- Shortened the homepage to the introduction, four featured projects, CV and contact links. The featured projects use a two-column layout on phones.
+- Moved the portfolio index, Mochi Stage and Union cases, profile and interactive workbench to their own URLs.
+- Kept each case's full details in one place. Moved the Mochi technical explanation to the signal diagram and kept the version history and screenshots folded by default.
+- Combined the workbench reel, constellation and previews into one exhibition area. Shortened the nine Cantonese room recordings and updated their captions, mouth cues and both fallback film orientations. Older portfolio links reach the corresponding pages.
+
 ## 2027.1.1
 
 - Combined homepage highlights into one presentation and linked the Mochi Stage and Union entries directly to their case studies.

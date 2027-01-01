@@ -1,13 +1,18 @@
 {
   "checked_at": "2027-01-01",
-  "portfolio_release": "2027.1.1",
+  "portfolio_release": "2027.1.2",
   "case_studies": {
     "mochi_stage": {
       "version": "3.0.4",
       "status": "In development; public demo",
       "video": "https://youtu.be/7AokYQL1gW0",
       "published_date": "2027-01-01",
-      "evidence": ["Owner-provided changelog", "3.0.4 acceptance report", "3.0.4 user guide", "Seven-venue demonstration and product stills"],
+      "evidence": [
+        "Owner-provided changelog",
+        "3.0.4 acceptance report",
+        "3.0.4 user guide",
+        "Seven-venue demonstration and product stills"
+      ],
       "scope": "14 screen-state checks and project reopening belong to 3.0.4. Alpha WebM and the 30-minute 720p test belong to earlier 3.0 validation."
     },
     "union_youtube": {
@@ -155,6 +160,16 @@
       "asset": "meilin-still.webp",
       "source": "https://github.com/sion-rgb/meilin-desktop-pet/blob/main/assets/hello.gif",
       "label": "Still frame from Meilin animation for reduced-motion preference"
+    },
+    {
+      "asset": "wabi-garden-wide.webp",
+      "source": "Original Sion Portfolio Wabi Garden, Three.js scene rendered locally",
+      "label": "Original portfolio artwork; WebGL fallback preview."
+    },
+    {
+      "asset": "wabi-garden-compact.webp",
+      "source": "Original Sion Portfolio Wabi Garden, Three.js scene rendered locally",
+      "label": "Original portfolio artwork; WebGL fallback preview."
     }
   ],
   "github_repositories": [
@@ -279,7 +294,10 @@
       {
         "exhibit": "維港漫步",
         "generated_at": "2026-12-26",
-        "files": ["assets/museum/walk-5.mp3", "assets/museum/stop-5.mp3"]
+        "files": [
+          "assets/museum/walk-5.mp3",
+          "assets/museum/stop-5.mp3"
+        ]
       },
       {
         "exhibit": "Mochi Stage",
@@ -288,10 +306,19 @@
         "provider": "Microsoft Windows Speech",
         "voice": "Microsoft Tracy",
         "language": "Cantonese (zh-HK)",
-        "files": ["assets/museum/walk-7.mp3", "assets/museum/stop-7.mp3"],
+        "files": [
+          "assets/museum/walk-7.mp3",
+          "assets/museum/stop-7.mp3"
+        ],
         "video": "Portfolio Three.js scene with original BOB stage. Landscape and portrait route and room clips."
       }
     ],
+    "room_edit": {
+      "release": "2027.1.2",
+      "source": "Existing Cantonese room recordings, edited into exhibit excerpts",
+      "files": "assets/museum/stop-{0–8}.mp3",
+      "fallback": "Portrait and landscape room films trimmed to match."
+    },
     "url": "https://www.minimax.io/audio/text-to-speech"
   }
 }

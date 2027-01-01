@@ -70,11 +70,11 @@ html.bauhaus-theme{
 .bauhaus-theme .process-controls button{background:var(--paper);border:2px solid var(--ink);color:var(--ink)}
 .bauhaus-theme .process-controls button[aria-pressed=true]{background:var(--bh-blue);color:#fff}
 .bauhaus-theme .project-atlas{background:var(--bh-blue);border:0}
-.bauhaus-theme :is(.atlas-heading h3,.atlas-heading > span,.atlas-note,.atlas-nodes button small){color:#fff}
-.bauhaus-theme .atlas-nodes button{background:var(--ink);border:0}
-.bauhaus-theme .atlas-nodes button:hover{background:#343747}
-.bauhaus-theme .atlas-nodes button > i{color:var(--bh-yellow)}
-.bauhaus-theme .atlas-nodes button:before{display:none}
+.bauhaus-theme :is(.atlas-heading h3,.atlas-heading > span,.atlas-note,.atlas-nodes a small){color:#fff}
+.bauhaus-theme .atlas-nodes a{background:var(--ink);border:0}
+.bauhaus-theme .atlas-nodes a:hover{background:#343747}
+.bauhaus-theme .atlas-nodes a > i{color:var(--bh-yellow)}
+.bauhaus-theme .atlas-nodes a:before{display:none}
 .bauhaus-theme .feature-layout{background:var(--paper);color:var(--ink)}
 .bauhaus-theme .feature-copy p{font-size:15px;line-height:1.7}
 .bauhaus-theme .feature-copy .eyebrow{color:var(--bh-red)}
@@ -102,7 +102,7 @@ html.bauhaus-theme{
   .bauhaus-theme .feature-copy{padding:22px}
   .bauhaus-theme .project-intro p{font-size:15px}
   .bauhaus-theme .atlas-heading h3{font-size:11px}
-  .bauhaus-theme .atlas-nodes button b{font-size:13px}
+  .bauhaus-theme .atlas-nodes a b{font-size:13px}
 }
 @media(max-width:420px){
   .bauhaus-copy h1{font-size:clamp(57px,17vw,74px)}

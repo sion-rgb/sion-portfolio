@@ -1,6 +1,8 @@
 import { museumMediaRevision, museumStops } from './museum-stops.js';
 import { icon } from './museum-icons.js';
 import { createFilm } from './museum-film.js';
+import { projectById } from './data.js';
+import { anchorPath, projectPath } from './routes.js';
 import walkLines from './museum-walk-lines.json';
 import cues from './museum-cues.json';
 
@@ -78,7 +80,6 @@ export function initMuseum() {
   find('skip').addEventListener('click', () => {
     if (theatre.open) leave();
     else stop();
-    requestAnimationFrame(() => document.getElementById('select-title').focus({preventScroll:true}));
   });
   expand.addEventListener('click', () => (theatre.open ? leave() : enlarge()));
   theatre.addEventListener('cancel', (event) => {
@@ -167,7 +168,8 @@ export function initMuseum() {
     find('credit').textContent = stop.credit;
     find('full').textContent = stop.words;
     const link = find('link');
-    link.href = stop.url ?? '#' + stop.target;
+    const detailPath = stop.project ? projectPath(projectById(stop.project)) : anchorPath(stop.target);
+    link.href = stop.url ?? detailPath;
     link.target = stop.url ? '_blank' : '_self';
     link.rel = stop.url ? 'noopener' : '';
     link.innerHTML = stop.link + icon('arrow');

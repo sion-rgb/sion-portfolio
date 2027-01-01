@@ -7,50 +7,62 @@
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <!-- portfolio:meta -->
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="site-header">
     <a class="wordmark" href="#landing" aria-label="Sion Ng 首頁">SION<span class="brand-symbol" aria-hidden="true">✳</span></a>
     <span class="header-note">CREATIVE WORKBENCH<br>HONG KONG / 2027</span>
-    <nav class="desktop-nav" aria-label="主要導覽"><a href="#selected">精選作品</a><a href="#projects">分類</a><a href="#about">關於</a><a href="#home">工作台</a></nav>
+    <nav class="desktop-nav" aria-label="主要導覽"><a href="#selected">精選作品</a><a href="#projects">全部作品</a><a href="#about">關於與履歷</a><a href="#home">互動展館</a><a href="#contact">聯絡</a></nav>
     <label class="theme-picker"><span>主題</span><select id="theme-toggle" aria-label="選擇作品集主題"><option value="workbench">創作工作台</option><option value="wabi">侘寂石庭</option><option value="bauhaus">包浩斯工業</option><option value="museum">RAI 創作博物館</option></select></label>
-    <a class="header-contact" href="#contact">聯絡 / Contact</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="開啟導覽選單"><span></span><span></span></button>
-    <nav id="mobile-nav" class="mobile-nav" aria-label="手機導覽" hidden><a href="#selected">精選作品</a><a href="#mochi">Mochi Stage</a><a href="#projects">作品分類</a><a href="#about">關於 Sion</a><a href="#home">互動工作台</a><a href="#contact">聯絡 / Contact</a></nav>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="手機導覽" hidden><a href="#selected">精選作品</a><a href="#projects">全部作品</a><a href="#about">關於與履歷</a><a href="#home">互動展館</a><a href="#contact">聯絡</a></nav>
   </header>
-  <main id="main">
-    <section id="landing" class="brand-landing section-shell" aria-label="Sion Ng 個人品牌與精選作品">
+  <main id="main" tabindex="-1">
+    <section id="landing" class="folio-intro" aria-label="Sion Ng 個人定位">
       <!-- portfolio:hero -->
     </section>
+    <section id="selected" class="folio-works" aria-labelledby="select-title">
+      <div class="folio-shell">
+        <header class="folio-section-head">
+          <h2 id="select-title" tabindex="-1">精選作品</h2>
+          <a href="#projects">全部 <!-- portfolio:count --> 件作品 <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="folio-grid"><!-- portfolio:highlights --></div>
+      </div>
+    </section>
+
     <section id="mochi" class="flagship section-shell" aria-labelledby="mochi-title"><!-- portfolio:caseStudy --></section>
 
     <section id="impact" class="impact-section section-shell" aria-labelledby="impact-title">
-      <p class="eyebrow" lang="en">DIGITAL GROWTH / UNION DESIGN HK</p>
-      <h2 id="impact-title">用內容累積品牌曝光。</h2>
-      <p class="impact-intro">負責 YouTube 頻道內容、室內設計訪談剪接、SEO 文章及 WordPress 網站內容。用同一個品牌故事，連接影片與搜尋入口。</p>
+      <p class="eyebrow" lang="en">DIGITAL GROWTH / CASE STUDY</p>
+      <h2 id="impact-title"><!-- portfolio:unionTitle --></h2>
+      <p class="impact-intro"><!-- portfolio:unionIntro --></p>
       <p class="impact-history">頻道歷史紀錄 / Historical channel record</p>
       <div class="impact-main"><!-- portfolio:metricTop --><span class="impact-arrow" aria-hidden="true">↗</span></div>
       <div class="impact-bottom"><!-- portfolio:metricNext --><p class="metrics-source"><!-- portfolio:metricSource --></p></div>
-      <div class="growth-evidence"><a href="https://youtu.be/V0gkfnuA3HE" target="_blank" rel="noopener">查看實際訪談 ↗</a><a href="#project-figma">SEO、廣告與網站相關經歷 ↗</a></div>
+      <div class="growth-evidence"><!-- portfolio:unionVideo --><a href="#project-figma">其他數碼增長作品 ↗</a></div>
     </section>
 
     <section id="projects" class="projects-section section-shell">
-      <header class="brand-section-heading"><div><p class="eyebrow" lang="en">PROJECT INDEX</p><h2>作品分類</h2></div><div class="project-index-links"><a href="#lab">開發筆記與星圖 ↗</a><a href="https://github.com/sion-rgb" target="_blank" rel="noopener">GitHub ↗</a></div></header>
-      <div class="project-toolbar"><div class="filters" role="group" aria-label="篩選作品"><button data-filter="all" aria-pressed="true">全部 <small lang="en">All</small></button><!-- portfolio:filters --></div><span id="project-count" aria-live="polite"><!-- portfolio:count --> 件作品</span></div>
+      <header class="brand-section-heading"><h2>作品索引</h2><div class="project-index-links"><a href="#lab">展品星圖 ↗</a></div></header>
+      <div class="project-toolbar" hidden><div class="filters" role="group" aria-label="篩選作品"><button type="button" data-filter="all" aria-pressed="true">全部 <small lang="en">All</small></button><!-- portfolio:filters --></div><span id="project-count" aria-live="polite"><!-- portfolio:count --> 件作品</span></div>
       <div id="project-grid" class="project-index"><!-- portfolio:index --></div>
-      <p class="source-note">各項目列出可瀏覽的示範或已發佈版本。商業作品資料來自履歷與原作品集。</p>
+      <a class="text-link project-sources" href="<!-- portfolio:sourcesPath -->">資料來源 ↗</a>
     </section>
 
     <section id="about" class="about-section section-shell">
-      <header class="brand-section-heading"><div><p class="eyebrow" lang="en">ABOUT SION</p><h2>關於 Sion</h2></div><span lang="en">HONG KONG SAR</span></header>
+      <header class="brand-section-heading"><h2>關於與履歷</h2></header>
       <div class="about-layout"><div class="about-photo"><img src="/assets/sion-portrait.jpg" alt="Sion Ng 的個人肖像，擷取自本人提供的作品集" loading="lazy" width="640" height="800"><span>SION NG / NG KWOK WAH</span></div>
-      <div class="about-copy"><!-- portfolio:bio --><p>廣東話 · 普通話 · 英語</p><a class="round-link" href="<!-- portfolio:cv -->" download><span>下載履歷 / Download CV</span><i aria-hidden="true">↘</i></a></div></div>
+      <div class="about-copy"><!-- portfolio:bio --><h2>專長</h2><ul class="profile-strengths"><!-- portfolio:strengths --></ul><p>語言 · <!-- portfolio:languages --></p>
+        <div class="profile-downloads"><a class="round-link" href="<!-- portfolio:cv -->" download><span>下載履歷 / CV</span><i aria-hidden="true">↘</i></a><a class="text-link" href="<!-- portfolio:portfolio -->" target="_blank" rel="noopener">原始作品集 PDF ↗</a></div>
+      </div></div>
     </section>
     <section id="experience" class="experience-section section-shell">
-      <header class="brand-section-heading"><div><p class="eyebrow" lang="en">EXPERIENCE &amp; EDUCATION</p><h2>工作經歷與學歷</h2></div></header>
+      <header class="brand-section-heading"><h2>工作經歷</h2></header>
       <div class="timeline" id="timeline"><!-- portfolio:timeline --></div>
-      <div class="education education-summary"><h3>學歷 / Education</h3><p><strong>Birmingham City University</strong><br>BA (Hons), Visual Communication (Photography) · 2016–2017</p><p><strong>Hong Kong Design Institute</strong><br>Higher Diploma, Visual Communication (Photography) · 2012–2014</p></div>
+      <section class="education education-summary" aria-labelledby="education-title"><h2 id="education-title">學歷</h2><!-- portfolio:education --></section>
     </section>
+
     <section id="home" class="story" aria-label="創作工作台互動序章">
       <div class="museum-exhibition" data-mode="loading">
         <div class="museum-view" data-museum="view" tabindex="0" role="group" aria-label="第一身博物館。拖曳或用方向鍵環顧，停站時用 WASD 步行，Home 鍵望返 RAI。">
@@ -58,9 +70,8 @@
           <div class="museum-fallback"><img data-museum="image" alt=""></div>
         </div>
         <div class="museum-intro">
-          <p class="museum-location" lang="en"><span aria-hidden="true">✦</span> Hong Kong <i></i> After Hours</p>
-          <h1><span lang="en">Sion <em>Ng</em></span>創作博物館</h1>
-          <p class="museum-invitation">跟住 RAI 由攝影、品牌內容行到 AI 虛擬舞台。</p>
+          <h1 role="heading" aria-level="2"><span lang="en">RAI</span>創作博物館</h1>
+          <p class="museum-invitation">跟 RAI 入館，或選擇展區開始。</p>
         </div>
         <div class="museum-mast">
           <div class="museum-heading">
@@ -109,17 +120,16 @@
           <button type="button" aria-label="關閉導賞詞" data-museum="dismiss"></button>
           <strong data-museum="caption"></strong><small data-museum="credit"></small><p data-museum="full"></p>
         </div>
-        <a class="museum-skip" href="#selected" data-museum="skip">跳過導賞 · 快速瀏覽作品 <span lang="en">Skip to work ↗</span></a>
+        <a class="museum-skip" href="<!-- portfolio:selectedPath -->" data-museum="skip">跳過導賞 · 快速瀏覽作品 <span lang="en">Skip to work ↗</span></a>
         <nav class="museum-route" aria-label="展區捷徑" data-museum="route"></nav>
         <div class="museum-progress" aria-hidden="true"></div>
         <div class="museum-footnote"><span>RAI <i>by</i> SION</span><span data-museum="format"></span></div>
       </div>
       <div class="bauhaus-hero section-shell">
         <div class="bauhaus-copy">
-          <p class="bauhaus-index">SION NG　/　香港　/　作品集</p>
-          <h1 aria-label="Sion Ng">SION<br> NG<span>.</span></h1>
-          <p class="bauhaus-intro">影像、設計與互動。<br>從一個想法，到一件作品。</p>
-          <div class="bauhaus-actions"><a href="#selected">探索作品 <span aria-hidden="true">↓</span></a><a href="./documents/Sion_Ng_CV.pdf" target="_blank" rel="noopener">履歷 PDF <span aria-hidden="true">↗</span></a></div>
+          <h1 role="heading" aria-level="2" aria-label="包浩斯工業">BAU<br> HAUS<span>.</span></h1>
+          <p class="bauhaus-intro">拆開構件，觀察各部件如何扣合。</p>
+          <div class="bauhaus-actions"><a href="#projects">瀏覽作品 <span aria-hidden="true">↓</span></a></div>
         </div>
         <figure class="bauhaus-figure">
           <div class="bauhaus-art">
@@ -139,48 +149,50 @@
       <div class="story-sticky">
         <div class="workbench" aria-hidden="true"><div class="cutting-mat"></div><div class="bench-pencil"></div><div class="bench-ruler"></div><div class="bench-film"></div><div class="bench-print"><img src="/assets/studio-film.jpg" alt=""><span>SION / FRAME 001</span></div></div>
         <div id="scene-host" class="scene-host" tabindex="0" role="img" aria-label="創作鏡頭。拖曳或使用方向鍵旋轉，向下捲動可拆解鏡頭。">
+          <picture class="garden-fallback" aria-hidden="true"><source media="(max-width:960px), (max-aspect-ratio:1/1)" srcset="/assets/wabi-garden-compact.webp"><img src="/assets/wabi-garden-wide.webp" alt="" width="1440" height="832" loading="lazy" decoding="async"></picture>
           <div class="scene-fallback" aria-hidden="true"><div class="lens-object">
             <div class="lens-layer lens-rear"></div><div class="lens-layer lens-barrel"></div><div class="lens-layer lens-ring"></div>
-            <div class="lens-layer lens-face"><svg viewBox="0 0 500 500"><defs><radialGradient id="glass"><stop stop-color="#090f10"/><stop offset=".6" stop-color="#173a35"/><stop offset=".83" stop-color="#1e2432"/><stop offset="1" stop-color="#070b0b"/></radialGradient></defs><circle cx="250" cy="250" r="189" fill="#171d1b"/><circle cx="250" cy="250" r="154" fill="url(#glass)"/><g id="aperture-blades"></g><circle cx="250" cy="250" r="77" fill="#0b1514"/><ellipse cx="213" cy="191" rx="66" ry="16" transform="rotate(-38 213 191)" fill="#cbd9c8" opacity=".17"/><circle cx="250" cy="250" r="164" fill="none" stroke="#789489" stroke-width="2" opacity=".35"/><g id="lens-ticks"></g><path id="dial-text" d="M 82,250 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0" fill="none"/><text fill="#f8ead6" font-size="12" letter-spacing="3"><textPath href="#dial-text" startOffset="9%">SION NG · CREATIVE OPTICS · 13+ YEARS · FRAME / MAKE / PLAY</textPath></text></svg></div>
+            <div class="lens-layer lens-face"><svg viewBox="0 0 500 500"><defs><radialGradient id="glass"><stop stop-color="#090f10"/><stop offset=".6" stop-color="#173a35"/><stop offset=".83" stop-color="#1e2432"/><stop offset="1" stop-color="#070b0b"/></radialGradient></defs><circle cx="250" cy="250" r="189" fill="#171d1b"/><circle cx="250" cy="250" r="154" fill="url(#glass)"/><g id="aperture-blades"></g><circle cx="250" cy="250" r="77" fill="#0b1514"/><ellipse cx="213" cy="191" rx="66" ry="16" transform="rotate(-38 213 191)" fill="#cbd9c8" opacity=".17"/><circle cx="250" cy="250" r="164" fill="none" stroke="#789489" stroke-width="2" opacity=".35"/><g id="lens-ticks"></g><path id="dial-text" d="M 82,250 a168,168 0 1,1 336,0 a168,168 0 1,1 -336,0" fill="none"/><text fill="#f8ead6" font-size="12" letter-spacing="3"><textPath href="#dial-text" startOffset="9%">SION NG · CREATIVE OPTICS · FRAME / MAKE / PLAY</textPath></text></svg></div>
           </div></div>
         </div>
         <div class="story-panels">
           <article class="story-panel active" data-chapter="0">
-            <div class="hero-heading"><p class="eyebrow">THE CREATIVE WORKBENCH</p><h1 aria-label="Sion Ng">SION<span class="hero-asterisk" aria-hidden="true">✳</span></h1><p class="hero-signature">INTERACTIVE EDITION</p></div>
-            <div class="hero-copy"><p class="hero-copy-original">拆開鏡頭，<br>看看<span>光圈</span>。</p><small class="hero-copy-original">從鏡筒、刻度到葉片，逐層查看組件。</small><p class="hero-copy-wabi">不完美之中，<br>留一點<span>呼吸</span>。</p><small class="hero-copy-wabi">一座以 Three.js 造出的石庭。<br>慢慢看，慢慢走。</small></div>
+            <div class="hero-heading"><p class="eyebrow">THE CREATIVE WORKBENCH</p><h1 role="heading" aria-level="2" aria-label="Sion 創作工作台">SION<span class="hero-asterisk" aria-hidden="true">✳</span></h1></div>
+            <div class="hero-copy"><p class="hero-copy-original">拆開鏡頭，<br>查看<span>光圈</span>。</p><p class="hero-copy-wabi">沿住水面，<br>看石庭<span>倒影</span>。</p></div>
           </article>
-          <article id="intro" class="story-panel" data-chapter="1"><div class="chapter-heading"><span class="eyebrow">01 / FRAME THE STORY</span><h2>先看見<br>可能。</h2></div><div class="chapter-copy"><span class="chapter-icon" aria-hidden="true">↗</span><h3>好作品，<br>從好問題開始。</h3><p>誰會看見它？想傳達甚麼？<br>從品牌故事、內容策略到視覺設計，<br>先對準方向，再打開創作的焦距。</p><span class="chapter-foot">STRATEGY / DESIGN / STORYTELLING</span></div></article>
-          <article class="story-panel" data-chapter="2"><div class="chapter-heading"><span class="eyebrow">02 / MAKE IT MOVE</span><h2>讓想法<br>動起來。</h2></div><div class="chapter-copy"><span class="chapter-icon" aria-hidden="true">✳</span><h3>把策略，<br>拍成動人的畫面。</h3><p>攝影、剪輯、動態設計。<br>將資訊變成容易理解的故事，<br>為不同平台找到合適的表達。</p><span class="chapter-foot">PHOTOGRAPHY / FILM / MOTION</span></div></article>
-          <article class="story-panel" data-chapter="3"><div class="chapter-heading"><span class="eyebrow">03 / PLAY WITH IDEAS</span><h2>再走進<br>新世界。</h2></div><div class="chapter-copy"><span class="chapter-icon" aria-hidden="true">⌘</span><h3>從觀看，<br>到親身參與。</h3><p>在互動作品中，觀眾可以親自改變視角、節奏和路線。</p><a class="text-link" href="#lab">進入開發實驗室 ↗</a><span class="chapter-foot">THREE.JS / INTERACTION / AI COLLABORATION</span></div></article>
+          <article id="intro" class="story-panel" data-chapter="1"><div class="chapter-heading"><h2>構件</h2></div><div class="chapter-copy"><p>拖曳鏡頭，從側面觀察鏡筒。</p></div></article>
+          <article class="story-panel" data-chapter="2"><div class="chapter-heading"><h2>拆解</h2></div><div class="chapter-copy"><p>沿鏡軸拆開葉片與鏡組。</p></div></article>
+          <article class="story-panel" data-chapter="3"><div class="chapter-heading"><h2>展品</h2></div><div class="chapter-copy"><a class="text-link" href="#projects">前往作品 ↗</a></div></article>
         </div>
-        <div class="story-bottom"><a class="scroll-cue" href="#work"><span class="scroll-arrow" aria-hidden="true">↓</span><span>SCROLL TO EXPLORE<br><small>捲動，看看創作如何發生。</small></span></a><div class="scene-controls"><button id="scene-style" aria-pressed="false" aria-label="切換鏡頭拆解模式">拆解鏡頭 ＋</button><button id="scene-motion" aria-pressed="false" aria-label="暫停自動動畫">暫停 Ⅱ</button><span id="scene-status" aria-live="polite">拖曳鏡頭，換個角度。</span></div></div>
-        <nav class="chapter-nav" aria-label="互動序章章節"><button data-jump="0" aria-label="開始：創作工作台" aria-current="step"><span>00</span></button><button data-jump="1" aria-label="第一章：先看見可能"><span>01</span></button><button data-jump="2" aria-label="第二章：讓想法動起來"><span>02</span></button><button data-jump="3" aria-label="第三章：走進新世界"><span>03</span></button><i class="chapter-progress" aria-hidden="true"></i></nav>
+        <div class="story-bottom"><a class="scroll-cue" href="#work"><span class="scroll-arrow" aria-hidden="true">↓</span><span>瀏覽展品</span></a><div class="scene-controls"><button id="scene-style" aria-pressed="false" aria-label="切換鏡頭拆解模式">拆解鏡頭 ＋</button><button id="scene-motion" aria-pressed="false" aria-label="暫停自動動畫">暫停 Ⅱ</button><span id="scene-status" aria-live="polite">拖曳鏡頭，換個角度。</span></div></div>
+        <nav class="chapter-nav" aria-label="互動序章章節"><button data-jump="0" aria-label="創作工作台" aria-current="step"><span>00</span></button><button data-jump="1" aria-label="構件"><span>01</span></button><button data-jump="2" aria-label="拆解"><span>02</span></button><button data-jump="3" aria-label="展品"><span>03</span></button><i class="chapter-progress" aria-hidden="true"></i></nav>
       </div>
     </section>
     <section id="work" class="work-section section-shell">
-      <header class="brand-section-heading"><div><p class="eyebrow" lang="en">CREATIVE PRODUCTION</p><h2>商業影像與設計</h2></div><a href="<!-- portfolio:portfolio -->" target="_blank" rel="noopener">完整作品集 PDF ↗</a></header>
+      <header class="brand-section-heading"><h2>展品</h2><a href="<!-- portfolio:worksPath -->">作品索引 ↗</a></header>
       <div id="creative-grid" class="creative-cases"><!-- portfolio:reel --></div>
-      <p class="source-note">圖像擷取自本人提供的作品集，點選可查看署名、角色與原始作品。</p>
+      <div id="lab" class="exhibit-lab">
+        <details id="lab-details" class="lab-details">
+          <summary>展品星圖 <span aria-hidden="true">＋</span></summary>
+          <div class="lab-showcase"><div class="lab-tabs" role="group" aria-label="展品預覽"><!-- portfolio:exhibitTabs --></div><div id="featured-project"><!-- portfolio:defaultFeature --></div></div>
+        </details>
+      </div>
     </section>
-    <section id="lab" class="projects-section section-shell">
-      <header class="brand-section-heading"><div><p class="eyebrow" lang="en">EXPERIMENT LAB</p><h2>開發實驗室</h2></div><a href="#projects">查看所有開發項目 ↗</a></header>
-      <details id="lab-details" class="lab-details">
-        <summary>展開作品星圖及設計筆記 <span aria-hidden="true">＋</span></summary>
-        <div class="lab-showcase"><div class="lab-tabs" role="group" aria-label="開發筆記"><button type="button" data-feature="mochi-stage" aria-pressed="true">Mochi Stage</button><button type="button" data-feature="victoria-harbour-walk" aria-pressed="false">維港漫步 V5</button><button type="button" data-feature="sakura-walk" aria-pressed="false">Sakura Walk</button><button type="button" data-feature="picopals-8bit" aria-pressed="false">PicoPals</button></div><div id="featured-project"><!-- portfolio:defaultFeature --></div></div>
+    <section id="sources" class="sources-section section-shell">
+      <details><summary>資料來源與授權</summary>
+        <p>工作經歷及 UNION 頻道數據來自 Sion_Ng_Premium_Executive_CV.pdf。商業作品及肖像來自原始 Visual Portfolio。各案例的參考資料、版本和授權收錄於 <a href="<!-- portfolio:manifestPath -->">來源清單</a>。</p>
+        <p>《維港漫步》使用香港地政總署三維地圖。夜景照片由 Abdul Baqi 拍攝，採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>。<a href="https://github.com/sion-rgb/victoria-harbour-walk#%E5%9C%96%E7%89%87%E6%9D%90%E8%B3%AA%E5%8F%8A%E6%8E%88%E6%AC%8A" target="_blank" rel="noopener">維港素材來源 ↗</a></p>
+        <p>工作台的鏡頭、菲林、設計卡和程式符號為本站原創視覺。互動排版參考 <a href="https://oryzo.ai/" target="_blank" rel="noopener">Oryzo by Lusion</a>。</p>
       </details>
     </section>
-    <section id="contact" class="contact-section section-shell"><p class="eyebrow">聯絡 / CONTACT</p><h2>LET’S<br>CREATE<span aria-hidden="true">↗</span></h2><div class="contact-bottom"><p>合作與招聘查詢：品牌內容、數碼增長、製片與 AI 工作流程。<br><span lang="en">For project and hiring enquiries, email Sion.</span></p><a class="contact-email" href="mailto:sion@live.hk">sion@live.hk ↗</a></div><div class="contact-links"><a href="https://wa.me/85265006072" target="_blank" rel="noopener">WHATSAPP ↗</a><a href="https://www.linkedin.com/in/sionbarzahd/" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="https://www.youtube.com/user/loverhappy" target="_blank" rel="noopener">YOUTUBE ↗</a><a href="https://github.com/sion-rgb" target="_blank" rel="noopener">GITHUB ↗</a></div></section>
-  </main>
-  <footer class="site-footer section-shell"><a class="wordmark" href="#landing">SION ✳</a><p>© 2027 Sion Ng. Creative Workbench.</p><div><a href="#sources">資料來源</a><a href="#landing">回到頂部 ↑</a></div></footer>
-  <section id="sources" class="sources-section section-shell">
-    <details><summary>資料來源與授權</summary>
-      <p>工作經歷及 UNION 頻道數據來自 Sion_Ng_Premium_Executive_CV.pdf。商業作品及肖像來自原始 Visual Portfolio。各案例的參考資料、版本和授權收錄於 <a href="./sources.json">來源清單</a>。</p>
-      <p>《維港漫步》使用香港地政總署三維地圖。夜景照片由 Abdul Baqi 拍攝，採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>。<a href="https://github.com/sion-rgb/victoria-harbour-walk#%E5%9C%96%E7%89%87%E6%9D%90%E8%B3%AA%E5%8F%8A%E6%8E%88%E6%AC%8A" target="_blank" rel="noopener">維港素材來源 ↗</a></p>
-      <p>工作台的鏡頭、菲林、設計卡和程式符號為本站原創視覺。互動排版參考 <a href="https://oryzo.ai/" target="_blank" rel="noopener">Oryzo by Lusion</a>。</p>
-    </details>
-  </section>
+    </main>
+  <footer id="contact" class="site-footer section-shell" aria-label="聯絡 Sion Ng">
+    <a class="wordmark" href="#landing" aria-label="Sion Ng 首頁">SION ✳</a>
+    <div class="onepage-contact"><h2>聯絡 Sion Ng</h2><p><a href="mailto:sion@live.hk">sion@live.hk</a> · <a href="https://www.linkedin.com/in/sionbarzahd/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://wa.me/85265006072" target="_blank" rel="noopener">WhatsApp ↗</a> · <a href="https://github.com/sion-rgb" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://www.youtube.com/user/loverhappy" target="_blank" rel="noopener">YouTube ↗</a></p><small>© 2027 Sion Ng. Creative Workbench.</small></div>
+    <div><a href="<!-- portfolio:sourcesPath -->">資料來源</a><a href="#landing">回到頂部 ↑</a></div>
+  </footer>
   <dialog id="work-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="關閉作品詳情">×</button><div id="dialog-content"></div></dialog>
-  <noscript><p class="noscript-note">可直接閱讀作品、履歷與聯絡資料。開啟 JavaScript 可使用主題切換、3D 展品及導賞。</p></noscript>
+  <noscript><p class="noscript-note"><a href="<!-- portfolio:worksPath -->">閱讀作品索引</a>。開啟 JavaScript 可使用主題切換、3D 展品及導賞。</p></noscript>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

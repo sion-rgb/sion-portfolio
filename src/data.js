@@ -1,14 +1,14 @@
-import { mochi, profile, unionMetrics } from './portfolio-profile.js';
+import { mochi, profile, union } from './portfolio-profile.js';
 
 export const creativeWorks = [
-  { id: 'union', category: 'CONTENT STRATEGY / VIDEO', title: '把空間故事，變成品牌內容。', client: 'Union Design HK', image: 'union-video.jpg', alt: 'Union Design HK 訪問影片的作品集截圖', description: '在多媒體部門主管任內，負責 YouTube 內容、影片剪輯、網站內容與 SEO 文章，並參與推廣頁面內容及視覺製作。', role: '頻道維護 · 影像製作 · SEO 內容 · WordPress', link: 'https://youtu.be/V0gkfnuA3HE', linkLabel: '查看原始影片', source: 'Visual Portfolio，第 2 頁' },
-  { id: 'figma', category: 'UI / UX / DIGITAL MARKETING', title: '從使用流程，到內容轉化。', client: 'Money Plaza (Hong Kong) Limited', image: 'figma-design.jpg', alt: 'Money Plaza 的 Figma 網頁及手機介面設計作品', description: '結合金融服務的數碼行銷需求，參與 UI／UX 設計、SEO 文章、Landing Page 規劃與推廣內容製作。圖中為作品集收錄的 Figma 介面設計。', role: 'Figma 介面設計 · SEO · Landing Page · 行銷內容', link: 'https://www.youtube.com/watch?v=G3AnItEzVv4', linkLabel: '查看影音作品', source: 'Visual Portfolio，第 4–6 頁' },
-  { id: 'cell', category: 'MOTION / BRAND CONTENT', title: '讓品牌，在動態中被記住。', client: 'Cell Medical Beauty', image: 'cell-motion.jpg', alt: 'Cell Medical Beauty 社交媒體動畫的作品集圖片', description: '製作醫學美容品牌的平面視覺、社交媒體動畫及影音素材，配合不同平台規劃內容與後期製作。', role: 'Motion Graphics · 社交內容 · 影音後期', link: 'https://youtube.com/shorts/mCuYoCHadlU', linkLabel: '查看動畫作品', source: 'Visual Portfolio，第 3–4 頁' },
-  { id: 'studio', category: 'PHOTOGRAPHY / FILM', title: '以鏡頭，留下真實的細節。', client: 'Raymond Wong Studio · 合作紀錄', image: 'studio-film.jpg', alt: 'Raymond Wong Studio 食物攝影教學影片的作品集圖片', description: '於攝影助理及合作製作期間參與拍攝、記錄與影片製作。作品集亦收錄 Pegasus Studio HK、HQ Hair Therapy 與畢業攝影作品。', role: '攝影協作 · 記錄拍攝 · 影片製作', link: 'https://www.youtube.com/watch?v=1qILJE3MsP0', linkLabel: '查看教學影片', source: 'Visual Portfolio，第 7–12 頁' }
+  { id:union.id, domain:'growth', title:union.title, summary:union.summary, casePage:'union', image:'union-video.jpg', alt:'Union Design HK 訪問影片的作品集截圖', imageSource:'Visual Portfolio，第 2 頁' },
+  { id:'figma', domain:'growth', title:'Money Plaza｜金融服務介面', image:'figma-design.jpg', alt:'Money Plaza 的 Figma 網頁及手機介面設計作品', description:'用 Figma 規劃金融服務網頁、手機介面及推廣頁面的閱讀流程。', link:'https://www.youtube.com/watch?v=G3AnItEzVv4', linkLabel:'查看影音作品', imageSource:'Visual Portfolio，第 4–6 頁' },
+  { id:'cell', domain:'creative', title:'Cell Medical Beauty｜品牌動態', image:'cell-motion.jpg', alt:'Cell Medical Beauty 社交媒體動畫的作品集圖片', description:'按不同社交平台製作醫學美容品牌視覺、動畫與短片。', link:'https://youtube.com/shorts/mCuYoCHadlU', linkLabel:'查看動畫作品', imageSource:'Visual Portfolio，第 3–4 頁' },
+  { id:'studio', domain:'creative', title:'Raymond Wong Studio｜攝影協作', image:'studio-film.jpg', alt:'Raymond Wong Studio 食物攝影教學影片的作品集圖片', description:'參與食物攝影教學的拍攝、記錄與影片製作。PDF 亦收錄 Pegasus Studio HK、HQ Hair Therapy 與畢業攝影作品。', link:'https://www.youtube.com/watch?v=1qILJE3MsP0', linkLabel:'查看教學影片', imageSource:'Visual Portfolio，第 7–12 頁' }
 ];
 
 export const projects = [
-  { id:mochi.id, title:mochi.title, subtitle:mochi.english, category:'tools', image:mochi.image, imageSource:mochi.imageSource, alt:mochi.alt, description:mochi.summary, tags:['音訊分析','虛擬製片','本機工作流'], caseUrl:'#mochi', storeStatus:mochi.status, version:mochi.version },
+  { id:mochi.id, title:mochi.title, category:'tools', image:mochi.image, imageSource:mochi.imageSource, alt:mochi.alt, summary:mochi.summary, casePage:'mochi', storeStatus:mochi.status, version:mochi.version },
   { id:'sakura-walk', title:'Sakura Walk', subtitle:'在櫻花下，慢一點。', category:'games', image:'sakura-hanami-night.webp', imageSource:'Sion Ng 提供 · 花見篇月夜畫面', alt:'Sakura Walk 月夜開場，Haruka 和 Walker 站在櫻花大道與朱橋旁', description:'Three.js 櫻花陪伴散步體驗。花見篇加入河畔朱橋、涼亭和水面倒影，也更新了兩位角色的面貌與髮型。可自由切換第一／第三人稱、日夜氛圍及畫質。', tags:['Three.js','TypeScript','WebGL'], demo:'https://sion-rgb.github.io/sakura-walk/' },
   { id:'victoria-harbour-walk', title:'維港漫步 V5', subtitle:'沿海旁，由尖東行到天星碼頭。', category:'games', image:'harbour-walk-night.webp', imageSource:'Sion Ng 提供 · 星光大道夜景', alt:'維港漫步的星光大道夜景，海濱步道、街燈與港島天際線', description:'15 站 Three.js 海濱漫步體驗。V5 加入自由探索、粵語與英語導賞、雙語字幕與相機取景。可由尖東沿星光大道、文化中心和鐘樓走到天星碼頭。', tags:['Three.js','香港','互動漫步'], demo:'https://sion-rgb.github.io/victoria-harbour-walk/?stop=9&time=night&walk=free', version:'V5', stops:15 },
   { id:'meilin-desktop-pet', title:'莓鈴桌面寵物', subtitle:'在桌面上，陪你打個招呼。', category:'games', image:'meilin-hello.gif', stillImage:'meilin-still.webp', imageSource:'莓鈴桌面寵物 GitHub 原始動畫', alt:'莓鈴桌面寵物揮手動畫', description:'Windows 桌面草莓少女寵物，會揮手、害羞、跳舞、散步和小睡，也會以日語回應觸碰與拖動。語音、音效和動畫均隨 Windows 版本提供。', tags:['Windows','Desktop Pet','Animation'], links:[{label:'下載 Windows 版',url:'https://github.com/sion-rgb/meilin-desktop-pet/releases/tag/v1.2.0'}] },
@@ -29,8 +29,8 @@ export const projects = [
 ];
 
 export const experience = [
-  { date:profile.roleSince+' 起 · 依履歷', company:profile.company, title:profile.roleEn, cn:profile.roleCn, description:'負責 YouTube 頻道、網站及社交媒體內容；結合 SEO 文章、影片製作與 AI 輔助工作流。' },
-  { date:'2023.02 — 2023.08', company:'Cell Medical Beauty', title:'Multimedia Editor', cn:'多媒體編輯', description:'製作品牌平面視覺、社交媒體動畫與短影音，協調拍攝及後期內容。' },
+  { date:profile.roleSince+' 起 · 依履歷', company:profile.company, title:profile.roleEn, cn:profile.roleCn, description:'管理品牌頻道、網站與社交媒體製作。', project:union.id },
+  { date:'2023.02 — 2023.08', company:'Cell Medical Beauty', title:'Multimedia Editor', cn:'多媒體編輯', description:'協調品牌內容的拍攝與後期製作。', project:'cell' },
   { date:'2020.04 — 2023.02', company:'Money Plaza (Hong Kong) Limited', title:'Digital Marketing Manager', cn:'數碼行銷經理', description:'負責 SEO、Google Ads、Landing Page 及金融服務推廣影音。' },
   { date:'2017.07 — 2020.02', company:'HQ Hair Therapy', title:'Marketing Accountant & Specialist', cn:'行銷企劃與素材製作', description:'涵蓋社群經營、SEO 文章、EDM、平面設計、影片拍攝及網頁介面。' },
   { date:'2015.01 — 2017.07', company:'Ming Tat Hong Hardware Supplier Co., Ltd.', title:'Senior Graphic Designer & IT Support', cn:'高級平面設計師兼 IT 支援', description:'企業視覺、B2B 產品型錄及商業產品攝影，兼顧官網與 Alibaba 後台管理。2016.08 起轉兼職。' },
@@ -41,47 +41,34 @@ export const experience = [
 const additionalWorks = [
   { id:'search-ready-portfolio', domain:'growth', title:'Sion Portfolio｜搜尋與資料可讀性',
     subtitle:'SEO / GEO 技術案例', description:'把作品摘要與履歷內容預先輸出成 HTML，配合 Person／CreativeWork 結構化資料、canonical、sitemap 與公開來源。可驗證頁面與資料格式，搜尋曝光及生成式搜尋引用有待觀察。',
-    tags:['SEO','GEO','Schema.org'], sourceUrl:'#sources' },
+    tags:['SEO','GEO','Schema.org'], sourceAnchor:'sources' },
   { id:'hitokuchi-no-jiyuu', domain:'creative', title:'ひとくちの自由', subtitle:'AI 輔助短片 · 日語與繁中字幕',
     description:'以雨天一人用餐為主題，結合 AI 輔助創作、HyperFrames 影像編排與雙語字幕，公開於 Sion 的 YouTube 頻道。',
     tags:['短片','HyperFrames','雙語字幕'], link:'https://youtu.be/GdTUfYc4dDc', linkLabel:'觀看公開短片' }
 ];
 
 export const portfolioEntries = [
-  ...creativeWorks.map(work => ({
-    ...work, domain: ['union','figma'].includes(work.id) ? 'growth' : 'creative',
-    subtitle: work.client, tags: work.role.split(' · '), imageSource: work.source,
-    caseUrl: work.id === 'union' ? '#impact' : null
-  })),
+  ...creativeWorks,
   ...additionalWorks,
   ...projects.map(project => ({ ...project, domain:'interactive' }))
 ];
 
+export const projectById = id => portfolioEntries.find(project => project.id === id);
+
 const harbourProject = projects.find(project => project.id === 'victoria-harbour-walk');
 const pixelProject = projects.find(project => project.id === 'pixel-media-toolbox');
 export const featuredWorks = [
-  { id:'mochi-stage', href:'#mochi', proof:mochi.version+' · 七場螢幕 14 組實測', en:'Virtual Production' },
-  { id:'victoria-harbour-walk', href:'#project-victoria-harbour-walk', proof:harbourProject.stops+' 站 · 粵英導賞', en:'Interactive Experience' },
-  { id:'union', href:'#impact', proof:unionMetrics[0].number+unionMetrics[0].unit+' 頻道歷史觀看', en:'Digital Growth' },
-  { id:'pixel-media-toolbox', href:'#project-pixel-media-toolbox', proof:'Windows '+pixelProject.version+' 公開發佈', en:'Local Media Tools' }
+  { id:mochi.id, proof:mochi.summary, cover:'mochi/demo-small.webp' },
+  { id:harbourProject.id, proof:'公開 '+harbourProject.stops+' 站粵英導賞。' },
+  { id:union.id, proof:union.summary },
+  { id:pixelProject.id, proof:'Windows '+pixelProject.version+' 版已公開。' }
 ];
 
-export const experimentNotes = {
-  'mochi-stage': {
-    title:'用舞台模型說明訊號走向',
-    note:'兩支咪對應兩路輸入，控制台和投影幕分別代表剪接與舞台輸出。側面可以同時看到收音、轉鏡和畫面回放的位置。',
+export const exhibitPreviews = [
+  { id:mochi.id,
     image:'mochi/mochi-stage-side.webp', alt:'BOB 微縮舞台側面，兩支咪高峰與控制台分布於投影幕前'
   },
-  'victoria-harbour-walk': {
-    title:'以地標定位長路線',
-    note:'沿途以星光大道、鐘樓和碼頭作為方向提示。探索時可先選地標，再決定跟隨導賞還是自行走到下一處。'
-  },
-  'sakura-walk': {
-    title:'用兩個視點看同行者',
-    note:'第一身比較容易感受道路尺度，第三身則看得清兩人的距離和剪影。可以停在同一位置切換視點，看看同一畫面怎樣改變。'
-  },
-  'picopals-8bit': {
-    title:'把長期養成拆成短互動',
-    note:'餵食、查看狀態和小遊戲各成一個短回合。這讓玩家每次打開程式，都有一件可以立即做完的小事。'
-  }
-};
+  { id:harbourProject.id },
+  { id:'sakura-walk' },
+  { id:'picopals-8bit' }
+];

@@ -2,15 +2,20 @@ export const profile = {
   name: 'Sion Ng',
   alternateName: 'Ng Kwok Wah',
   title: 'Sion Ng — Digital Marketing, Multimedia & AI Solutions',
-  headline: ['讓創意成為成果，', '讓科技解決問題。'],
+  positioning: '結合數碼行銷、品牌影音與 AI，解決推廣及製作問題。',
   description: 'Sion Ng 香港作品集。結合數碼增長、品牌影音及 AI 解決方案，展示 Mochi Stage、維港漫步 V5、Union Design HK 與本機影音工具。',
-  bio: '我由攝影與視覺傳達入行，先後參與品牌影像、網站推廣及多媒體製作管理。現在也將日常製作遇到的問題，整理成可測試的本機工具。',
+  bio: '我在香港由攝影與視覺傳達入行，後來負責品牌影音、網站推廣與多媒體團隊。現在亦把日常製作遇到的問題，整理成可測試的本機工具。',
   bioEn: 'I started in photography and visual communication, then moved into brand production, website marketing and multimedia management. I also turn production problems into local tools I can test.',
   company: 'Union Design HK',
   roleCn: '多媒體部門主管',
   roleEn: 'Head of Multimedia Department',
   roleSince: '2023.09',
-  roleSource: '最近可核實履歷記錄',
+  strengths: ['內容策略與搜尋優化','攝影、影片及動態視覺','AI 輔助製片與互動開發'],
+  languages: ['廣東話','普通話','英語'],
+  education: [
+    { school:'Birmingham City University', award:'BA (Hons), Visual Communication (Photography)', years:'2016–2017' },
+    { school:'Hong Kong Design Institute', award:'Higher Diploma, Visual Communication (Photography)', years:'2012–2014' }
+  ],
   cv: 'documents/Sion_Ng_CV.pdf',
   portfolio: 'documents/Sion_Ng_Visual_Portfolio.pdf',
   personUrl: 'https://sion-rgb.github.io/sion-portfolio/',
@@ -18,10 +23,14 @@ export const profile = {
   sameAs: ['https://github.com/sion-rgb', 'https://www.linkedin.com/in/sionbarzahd/', 'https://www.youtube.com/user/loverhappy']
 };
 
+const mochiTitle = 'Mochi Stage';
+const mochiDescriptor = 'AI 音訊驅動虛擬舞台與雙主持製片工作室';
+
 export const mochi = {
   id: 'mochi-stage',
-  title: 'Mochi Stage',
-  fullTitle: 'Mochi Stage｜AI 音訊驅動虛擬舞台與雙主持製片工作室',
+  title: mochiTitle,
+  descriptor: mochiDescriptor,
+  fullTitle: mochiTitle + '｜' + mochiDescriptor,
   english: 'Audio-driven virtual production studio',
   version: '3.0.4',
   status: '開發中／公開展示，尚未公開軟件下載',
@@ -32,27 +41,26 @@ export const mochi = {
   posterAlt: 'Mochi Stage 的雙主持虛擬舞台實測畫面',
   imageSource: 'Sion Ng · 3.0.4 七場螢幕示範輸出畫面',
   alt: 'Mochi Stage 3.0.4 廣播台成片，兩位虛擬主持坐在投影幕前',
-  summary: '將錄音變成雙主持虛擬節目：自動對嘴、按講者切鏡、調整時間軸，再輸出影片。',
+  summary: '把錄音變成雙主持虛擬節目。',
   sections: [
-    { id:'challenge', title:'挑戰', en:'Challenge', body:'雙主持訪談要逐句調校嘴型、整理兩路聲音，再手工切鏡與對字幕。修改一段台詞，往往要回頭重做多個步驟。' },
-    { id:'solution', title:'方案', en:'Approach', body:'我自主構思並與 AI 協作開發本機製片工具，把錄音分析、角色、鏡頭、投影和輸出放進同一個可保存的工程。操作者可以覆核講者、修改嘴型與分鏡。' },
-    { id:'implementation', title:'實作', en:'Implementation', body:'A／B 聲軌獨立分析並驅動兩組 Viseme（視覺嘴型）。跟隨講者、可編輯的自動導播、自由鏡頭與角色特寫共用八軌時間軸。12 位角色可在 7 個場地演出，每場地可獨立開關螢幕，處理簡報、圖片與有聲影片投影。' },
-    { id:'results', title:'成果', en:'Validation', body:'3.0.4 驗收覆蓋七個場地的 14 組螢幕開關狀態，另有兩份本機工程重開的記錄。七場示範以 1080p、30 fps 匯出 H.264／AAC MP4 並通過全片解碼。早期 3.0 另驗證透明 VP9 WebM、SRT／VTT、桌面 CLI 與 MCP；3.0.4 再核對 MCP 的螢幕控制。' },
-    { id:'limits', title:'限制與下一步', en:'Limits & next steps', body:'混音中相近聲線、背景噪音及持續疊聲仍需人工覆核。早期 3.0 的長片續做測試以 30 分鐘 720p 素材進行。下一輪將用真實訪談驗證更多聲線、實體收音與分享設備，以及 30 分鐘 4K 輸出。' }
+    { id:'challenge', title:'挑戰', en:'Challenge', body:'雙主持訪談要逐句對嘴、切鏡和對字幕。修改台詞後，這些步驟往往要重做。' },
+    { id:'solution', title:'方案', en:'Approach', body:'我自主構思並與 AI 協作開發本機製片工具，讓雙主持製作在同一份可續編的工程完成。' },
+    { id:'results', title:'實測成果', en:'Validation', body:'3.0.4 通過七個場地的 14 組螢幕開關、兩份工程重開及 MCP 螢幕控制驗收。七場示範均以 1080p、30 fps H.264／AAC MP4 輸出並通過全片解碼。' },
+    { id:'limits', title:'限制與下一步', en:'Limits & next steps', body:'相近聲線、噪音和疊聲仍需人工覆核。早期長片測試使用 30 分鐘 720p 素材，下一輪驗證實體收音及 30 分鐘 4K 輸出。' }
   ],
   history: [
-    ['2.1', '保留獨立舊版作基準。原版檔案另存，驗收資料記錄 58 份基準檔案校驗一致。'],
-    ['3.0.0', '獨立雙軌嘴型、八軌時間軸、封裝工程、字幕和分段 MP4／透明 WebM。'],
-    ['3.0.1–3.0.2', '增加黑禮服搭檔至 12 位角色，調整身形、站姿與全身／近鏡構圖。'],
-    ['3.0.3', '擴充至 7 場地，加入有聲投影、自由鏡頭及跟隨講者，驗收桌面 MP4。'],
-    ['3.0.4', '各場地獨立儲存螢幕狀態，檢查 14 組開關與工程重開。']
+    ['2.1', '保留獨立舊版作基準，58 份原檔校驗一致。'],
+    ['3.0.0', '改採獨立分軌分析。驗證透明 VP9 WebM、SRT／VTT、桌面 CLI 與 MCP。'],
+    ['3.0.1–3.0.2', '增加黑禮服搭檔，修訂身形、站姿與近鏡構圖。'],
+    ['3.0.3', '擴充場地和有聲投影，新增自由鏡頭。'],
+    ['3.0.4', '新增各場地個別儲存螢幕狀態。']
   ],
   flow: [
-    ['audio','兩路音訊','A／B 兩條錄音可獨立分析。'],
-    ['analyse','辨識與分析','辨識講者及重疊段，再保留分人覆核。'],
-    ['viseme','嘴型與角色','Viseme 曲線各自驅動角色嘴部。'],
-    ['stage','舞台與鏡頭','時間軸協調鏡頭、字幕及影音投影。'],
-    ['export','輸出影片','在本機保存工程，按需要輸出 MP4 或透明 WebM。']
+    ['audio','輸入','A／B 聲軌可分開匯入，方便校對每位主持的錄音。'],
+    ['analyse','分析','可覆核講者、疊聲和時間定位。'],
+    ['viseme','嘴型','兩組 Viseme 可分別修訂，並可選用 12 位角色。'],
+    ['stage','舞台','八軌時間軸共用自動導播、自由鏡頭和特寫。場地螢幕支援簡報、圖片和有聲影片。'],
+    ['export','輸出','可保存工程，日後續編。']
   ],
   gallery: [
     { image:'timeline.webp', title:'真實製作室｜雙軌波形與八軌時間軸', width:1280, height:778 },
@@ -67,6 +75,13 @@ export const unionMetrics = [
   { number:40.4, unit:'K', prefix:'+', label:'訂閱增長', accessible:'增加 4.04 萬訂閱人數' }
 ];
 export const unionMetricSource = '來源為最新可核實履歷所載的 Union Design HK 頻道維護期間 YouTube 後台歷史紀錄。履歷未載統計起訖日。';
+export const union = {
+  id: 'union',
+  title: profile.company,
+  summary: '把室內設計訪談延伸成影片與搜尋內容。',
+  caseIntro: '剪接室內設計訪談、維護 YouTube 頻道，並將訪談內容延伸為 SEO 文章與 WordPress 網站內容。',
+  video: 'https://youtu.be/V0gkfnuA3HE'
+};
 
 export const domains = {
   growth: { name:'數碼增長', en:'Digital Growth' },

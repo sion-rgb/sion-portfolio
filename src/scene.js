@@ -21,7 +21,7 @@ function brushedTexture(){
 function dialTexture(){
   const canvas=document.createElement('canvas');canvas.width=canvas.height=1024;
   const ctx=canvas.getContext('2d');ctx.translate(512,512);ctx.fillStyle='#f4ead8';
-  const text='SION NG  •  CREATIVE OPTICS  •  13+ YEARS  •  FRAME / MAKE / PLAY  •  ';
+  const text='SION NG  •  CREATIVE OPTICS  •  FRAME / MAKE / PLAY  •  ';
   ctx.font='bold 21px Arial';ctx.textAlign='center';
   for(let i=0;i<text.length;i++){ctx.save();ctx.rotate(i/text.length*Math.PI*2-.1);ctx.fillText(text[i],0,-438);ctx.restore();}
   ctx.font='bold 15px Arial';ctx.fillText('01   /   HONG KONG   /   2026',0,345);
@@ -148,7 +148,8 @@ export function initScene(host,onReady){
     garden.root.visible=wabi;lens.root.visible=studio.root.visible=!wabi&&!industrial;
     scene.environment=(wabi?wabiEnvironment??environment:environment).texture;
     scene.background=wabi?wabiBackground:null;
-    camera.position.set(wabi&&state.mobile?2.6:0,wabi&&state.mobile?-.25:0,12.5);
+    const compactGarden=wabi && (state.mobile||innerWidth<=960||innerWidth/innerHeight<1.05);
+    camera.position.set(compactGarden?2.6:0,compactGarden?-.25:0,12.5);
     if(wabi||industrial){
       if(wabi){loadWabiEnvironment();garden.update(state.time);}
       else bauhaus.update(state,camera.aspect);
