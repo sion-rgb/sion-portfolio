@@ -1,6 +1,6 @@
 {
   "checked_at": "2027-01-01",
-  "portfolio_release": "2027.1.0",
+  "portfolio_release": "2027.1.1",
   "case_studies": {
     "mochi_stage": {
       "version": "3.0.4",
@@ -34,6 +34,11 @@
       "asset": "mochi/demo.webp",
       "source": "Sion Ng's 3.0.4 seven-venue demonstration",
       "label": "Video frame at 3.3 seconds. demo-small.webp is the responsive export."
+    },
+    {
+      "asset": "mochi/demo-stage.webp",
+      "source": "Sion Ng's 3.0.4 seven-venue demonstration",
+      "label": "Case study poster from the demonstration at 9.15 seconds."
     },
     {
       "asset": "mochi/timeline.webp",

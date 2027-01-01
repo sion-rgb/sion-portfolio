@@ -27,6 +27,8 @@ featureButtons.forEach(button => button.addEventListener('click', () => showFeat
 const filters = document.querySelectorAll('[data-filter]');
 const rows = [...document.querySelectorAll('.project-row')];
 const projectCount = document.querySelector('#project-count');
+const labDetails = document.querySelector('#lab-details');
+const openLab = () => { labDetails.open = true; };
 
 function filterProjects(category) {
   filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
@@ -38,16 +40,18 @@ function filterProjects(category) {
   projectCount.textContent = count + ' 件作品';
 }
 filters.forEach(button => button.addEventListener('click', () => filterProjects(button.dataset.filter)));
+document.querySelectorAll('a[href="#lab"]').forEach(link => link.addEventListener('click',openLab));
 
-function openProjectAtHash() {
+function openPortfolioAnchor() {
+  if (location.hash === '#lab') openLab();
   const row = rows.find(item => '#' + item.id === location.hash);
   if (!row) return;
   if (row.hidden) filterProjects('all');
-  row.open = true;
+  if (row.matches('details')) row.open = true;
   requestAnimationFrame(() => row.scrollIntoView({ behavior:'instant' }));
 }
-window.addEventListener('hashchange', openProjectAtHash);
-openProjectAtHash();
+window.addEventListener('hashchange', openPortfolioAnchor);
+openPortfolioAnchor();
 
 const menuButton = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('#mobile-nav');

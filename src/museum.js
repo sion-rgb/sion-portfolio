@@ -78,9 +78,7 @@ export function initMuseum() {
   find('skip').addEventListener('click', () => {
     if (theatre.open) leave();
     else stop();
-    const selected = document.querySelector('#select-title');
-    selected.tabIndex = -1;
-    selected.focus({preventScroll:true});
+    requestAnimationFrame(() => document.getElementById('select-title').focus({preventScroll:true}));
   });
   expand.addEventListener('click', () => (theatre.open ? leave() : enlarge()));
   theatre.addEventListener('cancel', (event) => {
@@ -164,7 +162,7 @@ export function initMuseum() {
     const stop = museumStops[i];
     find('page').textContent = number(i) + ' / ' + number(museumStops.length - 1);
     find('title').textContent = stop.title;
-    find('en').textContent = stop.english;
+    find('en').textContent = stop.subtitle ?? stop.english;
     find('caption').textContent = stop.caption;
     find('credit').textContent = stop.credit;
     find('full').textContent = stop.words;

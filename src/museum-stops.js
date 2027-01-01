@@ -100,6 +100,7 @@ export const museumStops = [
   {
     title: mochi.title,
     english: 'Mochi Stage 3.0.4',
+    subtitle: mochi.english,
     short: 'Mochi',
     image: mochi.image,
     caption: 'Mochi Stage 3.0.4・雙主持實機畫面',

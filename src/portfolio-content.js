@@ -1,4 +1,4 @@
-import { creativeWorks, experience, featuredWorks, portfolioEntries, projects } from './data.js';
+import { creativeWorks, experience, experimentNotes, featuredWorks, portfolioEntries, projects } from './data.js';
 import { domains, mochi, profile, unionMetrics, unionMetricSource } from './portfolio-profile.js';
 
 export const esc = value => String(value).replace(/[&<>"']/g, c => ({
@@ -13,7 +13,8 @@ export function portfolioMarkup(base) {
   const external = (href, name) => link(href, name + ' ↗', 'target="_blank" rel="noopener"');
   const marks = (id, className = '') => '<svg class="' + className + '" viewBox="0 0 24 24" aria-hidden="true"><use href="' + asset('mochi/icons.svg#' + id) + '"></use></svg>';
   const img = (file, alt, width, height, extra = '') => '<img src="' + asset(file) + '" alt="' + esc(alt) + '" width="' + width + '" height="' + height + '" ' + extra + '>';
-  const featureFacts = featuredWorks.map(({id,href,proof,en}) => {
+  const flagship = featuredWorks.find(({id}) => id === mochi.id);
+  const featureFacts = featuredWorks.filter(({id}) => id !== flagship.id).map(({id,href,proof,en}) => {
     const item = byId(id);
     const title = id === 'union' ? item.client : item.title;
     return '<li><a href="' + href + '"><span lang="en">' + en + '</span><strong>' + esc(title) +
@@ -37,27 +38,20 @@ export function portfolioMarkup(base) {
     link(path(profile.cv), '下載履歷 / CV', 'download'),
     '<a href="#contact">聯絡我 <span lang="en">Contact</span></a></div>',
     '</div>',
-    '<figure class="brand-image"><a href="#mochi" aria-label="查看 Mochi Stage 旗艦案例"><div class="brand-frame">',
+    '<figure class="brand-image"><a href="' + flagship.href + '"><div class="brand-frame">',
     '<picture><source media="(max-width:700px)" srcset="' + asset('mochi/demo-small.webp') + '">' +
     img(mochi.image, mochi.alt,1280,720,'fetchpriority="high"') + '</picture></div>',
-    '<figcaption><span><b>Mochi Stage</b><small>' + mochi.imageSource + '</small></span><span class="brand-image-link">查看案例 ↗</span></figcaption></a></figure>',
-    '</div><ul class="brand-facts" aria-label="四個代表作品">' + featureFacts + '</ul>'
+    '<figcaption><span><b>' + esc(mochi.title) + '</b><small>' + esc(flagship.proof) + '</small></span><span class="brand-image-link">查看旗艦案例 ↗</span></figcaption></a></figure>',
+    '</div><section id="selected" class="brand-shortlist" aria-labelledby="select-title"><h2 id="select-title" tabindex="-1">更多精選作品</h2>',
+    '<ul class="brand-facts">' + featureFacts + '<li><a href="#projects"><span lang="en">Project Index</span><strong>瀏覽全部作品</strong><small>' +
+    portfolioEntries.length + ' 件 · 可按領域篩選</small><i aria-hidden="true">↗</i></a></li></ul></section>'
   ].join('');
-
-  const selected = featuredWorks.map(({id,href,proof,en}) => {
-    const item = byId(id);
-    const title = id === 'union' ? item.client : item.title;
-    const fallback = '<div class="selected-tool">' + marks('export') + '<span>Pixel<br>Media Toolbox</span></div>';
-    return '<article class="selected-card ' + (id === mochi.id ? 'selected-flagship' : '') + '"><a href="' + href + '">' +
-      (item.image ? img(item.image,item.alt ?? title, id===mochi.id ? 1280 : 800,id===mochi.id ? 720 : 515,'loading="lazy"') : fallback) +
-      '<div><p lang="en">' + en + '</p><h3>' + esc(title) + '</h3><p>' + esc(proof) + '</p><i aria-hidden="true">↗</i></div></a></article>';
-  }).join('');
 
   const caseStudy = [
     '<header class="flagship-heading"><p class="eyebrow" lang="en">AI &amp; INTERACTIVE SOLUTIONS</p><h2 id="mochi-title">' + esc(mochi.fullTitle) + '</h2><p class="flagship-en" lang="en">' + mochi.english + '</p>',
     '<div class="flagship-line"><span class="status-label">' + mochi.status + '</span><p>v' + mochi.version + ' · Sion Ng 自主構思與 AI 協作開發</p></div></header>',
     '<div class="mochi-overview"><div class="mochi-demo"><div class="mochi-player" data-video-container>',
-    img(mochi.image, mochi.alt,1280,720,'loading="lazy"'),
+    img(mochi.poster, mochi.posterAlt,1280,720,'loading="lazy"'),
     '<button class="demo-button" type="button" data-video="' + mochi.video + '">' + marks('play') + ' 播放實測 Demo</button></div>',
     '<p class="mochi-caption"><span>公開示範 · <time datetime="' + mochi.date + '">2027 年 1 月 1 日</time></span>' + external(videoUrl,'在 YouTube 觀看') + '</p></div>',
     '<ol class="mochi-cases">' + mochi.sections.map(section=>'<li><h3>' + section.title + '<small lang="en">' + section.en + '</small></h3><p>' + section.body + '</p></li>').join('') + '</ol></div>',
@@ -78,9 +72,16 @@ export function portfolioMarkup(base) {
   ].join('');
 
   const index = portfolioEntries.map(item => {
+    const row = 'class="project-row" id="project-' + item.id + '" data-id="' + item.id + '" data-category="' + item.domain + '"';
+    const title = '<span class="project-marker" aria-hidden="true"></span><h3>' + esc(item.id === 'union' ? item.client : item.title) +
+      '</h3><span class="project-category">' + domains[item.domain].name + '</span>';
+    if (item.caseUrl) {
+      return '<article ' + row + '><a class="project-case-link" href="' + esc(item.caseUrl) + '">' + title +
+        '<span class="project-plus" aria-hidden="true">↗</span></a></article>';
+    }
     const repository = item.repositoryUrl ?? (item.client || item.storeStatus || !item.category ? null : 'https://github.com/sion-rgb/' + item.id);
     const links = [
-      item.caseUrl && link(item.caseUrl,'案例詳情 ↗'),
+      item.sourceUrl && link(item.sourceUrl,'資料來源 ↗'),
       item.link && external(item.link,item.linkLabel),
       repository && external(repository,item.repositoryLabel ?? 'GitHub'),
       item.demo && external(item.demo,'開啟體驗'),
@@ -89,8 +90,8 @@ export function portfolioMarkup(base) {
     const thumb = item.image && (item.stillImage
       ? '<picture><source media="(prefers-reduced-motion: reduce)" srcset="' + asset(item.stillImage) + '">' + img(item.image,item.alt,800,500,'loading="lazy"') + '</picture>'
       : img(item.image,item.alt ?? item.title,800,500,'loading="lazy"'));
-    return '<details class="project-row" id="project-' + item.id + '" data-id="' + item.id + '" data-category="' + item.domain + '"><summary><span class="project-marker" aria-hidden="true"></span><h3>' +
-      esc(item.id === 'union' ? item.client : item.title) + '</h3><span class="project-category">' + domains[item.domain].name + '</span><span class="project-plus" aria-hidden="true">＋</span></summary><div class="project-detail' + (thumb?'':' no-thumbnail') + '">' +
+    return '<details ' + row + '><summary>' + title +
+      '<span class="project-plus" aria-hidden="true">＋</span></summary><div class="project-detail' + (thumb?'':' no-thumbnail') + '">' +
       (thumb || '') + '<div><p class="project-subtitle">' + esc(item.subtitle) + '</p><p class="project-description">' + esc(item.description) + '</p>' +
       (item.image ? '<p class="project-image-source">' + esc(item.imageSource) + '</p>' : '') + '<div class="project-tags">' +
       item.tags.map(tag=>'<span>' + esc(tag) + '</span>').join('') + '</div>' +
@@ -98,8 +99,8 @@ export function portfolioMarkup(base) {
       '<div class="project-card-links">' + links + '</div></div></div></details>';
   }).join('');
 
-  const reel = creativeWorks.map((item,i) => '<article class="creative-case"><div class="case-copy"><p class="eyebrow">' + esc(item.category) + '</p><h3>' +
-    esc(item.title) + '</h3><p class="case-client">' + esc(item.client) + '</p><p class="case-role">' + esc(item.role) +
+  const reel = creativeWorks.map(item => '<article class="creative-case"><div class="case-copy"><p class="eyebrow">' + esc(item.category) + '</p><h3>' +
+    esc(item.title) + '</h3><p class="case-client">' + esc(item.client) +
     '</p><button class="case-button" data-work="' + item.id + '">作品詳情 ↗</button></div><button class="creative-image-button" data-work="' + item.id + '" aria-label="查看 ' +
     esc(item.client) + ' 作品詳情">' + img(item.image,item.alt,800,516,'loading="lazy"') + '<span class="image-view-label" aria-hidden="true">↗</span></button></article>').join('');
 
@@ -135,7 +136,7 @@ export function portfolioMarkup(base) {
   ].join('\n  ');
 
   return {
-    meta,hero,selected,caseStudy,index,reel,timeline,
+    meta,hero,caseStudy,index,reel,timeline,
     metricTop:stat(unionMetrics[0],0),
     metricNext:unionMetrics.slice(1).map((metric,i)=>'<div>'+stat(metric,i+1)+'</div>').join(''),
     metricSource:esc(unionMetricSource),
@@ -152,11 +153,11 @@ export function renderFeature(id, base) {
     const img = (file, alt) => '<img src="' + base + 'assets/' + file + '" alt="' + esc(alt) + '" width="800" height="485" loading="lazy">';
     const external = (href, text) => '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(text) + ' ↗</a>';
     const item = projects.find(p => p.id === id);
+    const note = experimentNotes[id];
     const repository = item.repositoryUrl ?? (item.storeStatus ? null : 'https://github.com/sion-rgb/' + item.id);
     const action = item.caseUrl ? '<a href="' + item.caseUrl + '">閱讀旗艦案例 ↗</a>' : repository ? external(repository,'GitHub') : '';
-    return '<article class="feature-layout" data-project="' + item.id + '"><div class="feature-image">' + img(item.image,item.alt ?? item.title) +
-      '<span>' + esc(item.imageSource) + '</span></div><div class="feature-copy"><p class="eyebrow">AI &amp; INTERACTIVE SOLUTIONS</p><h3>' + esc(item.title) +
-      '</h3><p>' + esc(item.description) + '</p><div class="feature-links">' + action +
-      (item.demo ? external(item.demo,'開啟體驗') : '') + '</div>' +
-      (item.storeStatus ? '<p class="project-store-status">' + esc(item.storeStatus) + '</p>' : '') + '</div></article>';
+    return '<article class="feature-layout" data-project="' + item.id + '"><div class="feature-image">' +
+      img(note.image ?? item.image,note.alt ?? item.alt ?? item.title) +
+      '</div><div class="feature-copy"><h3>' + esc(note.title) + '</h3><p>' + esc(note.note) + '</p><div class="feature-links">' + action +
+      (item.demo ? external(item.demo,'開啟體驗') : '') + '</div></div></article>';
   }

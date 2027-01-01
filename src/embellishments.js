@@ -42,10 +42,15 @@ export function initEmbellishments({world,schedule}){
     <svg class="atlas-wires" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path d="M150 80Q600 380 1050 80M150 200Q600-30 1050 200M150 320Q600 90 1050 320M150 80L450 200L750 80L1050 200L750 320L450 200L150 320M450 80L750 200L1050 320M150 200L450 320L750 200L1050 80"/></svg>
     <div class="atlas-nodes">${projects.map((p,i)=>`<button data-atlas="${p.id}" aria-controls="project-${p.id}" aria-label="查看專案：${escape(p.title)}"><i aria-hidden="true">${p.category==='games'?'✳':p.category==='tools'?'⌘':'◎'}</i><span><small>${String(i+1).padStart(2,'0')} / ${p.category.toUpperCase()}</small><b>${escape(p.title)}</b></span><em aria-hidden="true">↗</em></button>`).join('')}</div>
     <p class="atlas-note">遊戲、工具與內容，連成持續探索的創作星圖。</p>`;
-  document.querySelector('#lab .brand-section-heading').after(atlas);
+  document.querySelector('#lab-details > summary').after(atlas);
   atlas.querySelectorAll('[data-atlas]').forEach(button=>{
-    const row=document.querySelector(`.project-row[data-id="${button.dataset.atlas}"]`);row.id=`project-${button.dataset.atlas}`;
-    button.addEventListener('click',()=>{if(row.hidden)document.querySelector('[data-filter="all"]').click();row.open=true;row.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});row.querySelector('summary').focus({preventScroll:true});});
+    const row=document.getElementById(`project-${button.dataset.atlas}`);
+    button.addEventListener('click',()=>{
+      if(row.hidden)document.querySelector('[data-filter="all"]').click();
+      if(row.matches('details'))row.open=true;
+      row.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'center'});
+      row.firstElementChild.focus({preventScroll:true});
+    });
   });
   const halo=document.createElement('div');halo.className='pointer-halo';halo.setAttribute('aria-hidden','true');halo.innerHTML='<i></i><span>VIEW</span>';document.body.append(halo);
   let pointer={x:0,y:0,seen:false,target:null},box=null;

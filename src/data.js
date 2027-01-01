@@ -41,7 +41,7 @@ export const experience = [
 const additionalWorks = [
   { id:'search-ready-portfolio', domain:'growth', title:'Sion Portfolio｜搜尋與資料可讀性',
     subtitle:'SEO / GEO 技術案例', description:'把作品摘要與履歷內容預先輸出成 HTML，配合 Person／CreativeWork 結構化資料、canonical、sitemap 與公開來源。可驗證頁面與資料格式，搜尋曝光及生成式搜尋引用有待觀察。',
-    tags:['SEO','GEO','Schema.org'], caseUrl:'#sources' },
+    tags:['SEO','GEO','Schema.org'], sourceUrl:'#sources' },
   { id:'hitokuchi-no-jiyuu', domain:'creative', title:'ひとくちの自由', subtitle:'AI 輔助短片 · 日語與繁中字幕',
     description:'以雨天一人用餐為主題，結合 AI 輔助創作、HyperFrames 影像編排與雙語字幕，公開於 Sion 的 YouTube 頻道。',
     tags:['短片','HyperFrames','雙語字幕'], link:'https://youtu.be/GdTUfYc4dDc', linkLabel:'觀看公開短片' }
@@ -61,7 +61,27 @@ const harbourProject = projects.find(project => project.id === 'victoria-harbour
 const pixelProject = projects.find(project => project.id === 'pixel-media-toolbox');
 export const featuredWorks = [
   { id:'mochi-stage', href:'#mochi', proof:mochi.version+' · 七場螢幕 14 組實測', en:'Virtual Production' },
-  { id:'victoria-harbour-walk', href:'#project-victoria-harbour-walk', proof:harbourProject.version+' · '+harbourProject.stops+' 站及雙語導賞', en:'Interactive Experience' },
+  { id:'victoria-harbour-walk', href:'#project-victoria-harbour-walk', proof:harbourProject.stops+' 站 · 粵英導賞', en:'Interactive Experience' },
   { id:'union', href:'#impact', proof:unionMetrics[0].number+unionMetrics[0].unit+' 頻道歷史觀看', en:'Digital Growth' },
   { id:'pixel-media-toolbox', href:'#project-pixel-media-toolbox', proof:'Windows '+pixelProject.version+' 公開發佈', en:'Local Media Tools' }
 ];
+
+export const experimentNotes = {
+  'mochi-stage': {
+    title:'用舞台模型說明訊號走向',
+    note:'兩支咪對應兩路輸入，控制台和投影幕分別代表剪接與舞台輸出。側面可以同時看到收音、轉鏡和畫面回放的位置。',
+    image:'mochi/mochi-stage-side.webp', alt:'BOB 微縮舞台側面，兩支咪高峰與控制台分布於投影幕前'
+  },
+  'victoria-harbour-walk': {
+    title:'以地標定位長路線',
+    note:'沿途以星光大道、鐘樓和碼頭作為方向提示。探索時可先選地標，再決定跟隨導賞還是自行走到下一處。'
+  },
+  'sakura-walk': {
+    title:'用兩個視點看同行者',
+    note:'第一身比較容易感受道路尺度，第三身則看得清兩人的距離和剪影。可以停在同一位置切換視點，看看同一畫面怎樣改變。'
+  },
+  'picopals-8bit': {
+    title:'把長期養成拆成短互動',
+    note:'餵食、查看狀態和小遊戲各成一個短回合。這讓玩家每次打開程式，都有一件可以立即做完的小事。'
+  }
+};

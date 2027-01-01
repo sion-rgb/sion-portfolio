@@ -21,7 +21,13 @@ assert.ok(existsSync('public/assets/wabi-studio-1k.hdr'));
 const html=readFileSync('index.html','utf8');
 const staticContent=portfolioMarkup('/sion-portfolio/');
 assert.ok(html.includes('zh-Hant-HK'));
-assert.equal((staticContent.index.match(/<details class="project-row"/g)??[]).length,portfolioEntries.length);
+assert.equal((staticContent.index.match(/class="project-row" id="project-/g)??[]).length,portfolioEntries.length);
+assert.equal((staticContent.hero.match(/id="selected"/g)??[]).length,1);
+assert.equal((staticContent.hero.match(/href="#mochi"/g)??[]).length,1);
+assert.ok(staticContent.index.includes('class="project-case-link" href="#mochi"'));
+assert.ok(staticContent.index.includes('class="project-case-link" href="#impact"'));
+assert.ok(!staticContent.index.includes(mochi.summary));
+assert.ok(html.includes('<details id="lab-details"'));
 assert.ok(staticContent.meta.includes(profile.personUrl));
 assert.ok(staticContent.meta.includes('"@type":"CreativeWork"')&&staticContent.meta.includes('"@type":"Person"'));
 assert.ok(staticContent.caseStudy.includes(mochi.status)&&staticContent.caseStudy.includes(mochi.video));
@@ -29,7 +35,7 @@ assert.ok(!staticContent.caseStudy.includes('<iframe'));
 assert.ok(!staticContent.index.includes('github.com/sion-rgb/mochi-stage'));
 assert.deepEqual(unionMetrics.map(metric=>metric.number),[2.7,86.2,40.4]);
 assert.ok(staticContent.metricSource.includes('歷史紀錄'));
-for(const file of ['stage.glb','mochi-stage.webp','mochi-stage-side.webp','icons.svg','signal.svg','architecture.svg','demo.webp','demo-small.webp',...mochi.gallery.map(shot=>shot.image)]) {
+for(const file of ['stage.glb','mochi-stage.webp','mochi-stage-side.webp','icons.svg','signal.svg','architecture.svg','demo.webp','demo-small.webp','demo-stage.webp',...mochi.gallery.map(shot=>shot.image)]) {
   assert.ok(existsSync('public/assets/mochi/'+file),'Missing Mochi asset '+file);
 }
 const auralis=projects.find(p=>p.id==='auralis-player');

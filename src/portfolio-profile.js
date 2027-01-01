@@ -4,8 +4,8 @@ export const profile = {
   title: 'Sion Ng — Digital Marketing, Multimedia & AI Solutions',
   headline: ['讓創意成為成果，', '讓科技解決問題。'],
   description: 'Sion Ng 香港作品集。結合數碼增長、品牌影音及 AI 解決方案，展示 Mochi Stage、維港漫步 V5、Union Design HK 與本機影音工具。',
-  bio: '我將品牌內容、搜尋與網站體驗串連起來，也製作影片、互動場景和本機 AI 工具。由策劃、交付到測試，我專注解決兩件事：讓客戶更容易找到及理解內容，讓團隊更容易完成重複製作。',
-  bioEn: 'I connect search and brand storytelling with practical production tools. My work spans content strategy, multimedia, interactive experiences and local AI workflows.',
+  bio: '我由攝影與視覺傳達入行，先後參與品牌影像、網站推廣及多媒體製作管理。現在也將日常製作遇到的問題，整理成可測試的本機工具。',
+  bioEn: 'I started in photography and visual communication, then moved into brand production, website marketing and multimedia management. I also turn production problems into local tools I can test.',
   company: 'Union Design HK',
   roleCn: '多媒體部門主管',
   roleEn: 'Head of Multimedia Department',
@@ -28,6 +28,8 @@ export const mochi = {
   video: '7AokYQL1gW0',
   date: '2027-01-01',
   image: 'mochi/demo.webp',
+  poster: 'mochi/demo-stage.webp',
+  posterAlt: 'Mochi Stage 的雙主持虛擬舞台實測畫面',
   imageSource: 'Sion Ng · 3.0.4 七場螢幕示範輸出畫面',
   alt: 'Mochi Stage 3.0.4 廣播台成片，兩位虛擬主持坐在投影幕前',
   summary: '將錄音變成雙主持虛擬節目：自動對嘴、按講者切鏡、調整時間軸，再輸出影片。',
@@ -36,7 +38,7 @@ export const mochi = {
     { id:'solution', title:'方案', en:'Approach', body:'我自主構思並與 AI 協作開發本機製片工具，把錄音分析、角色、鏡頭、投影和輸出放進同一個可保存的工程。操作者可以覆核講者、修改嘴型與分鏡。' },
     { id:'implementation', title:'實作', en:'Implementation', body:'A／B 聲軌獨立分析並驅動兩組 Viseme（視覺嘴型）。跟隨講者、可編輯的自動導播、自由鏡頭與角色特寫共用八軌時間軸。12 位角色可在 7 個場地演出，每場地可獨立開關螢幕，處理簡報、圖片與有聲影片投影。' },
     { id:'results', title:'成果', en:'Validation', body:'3.0.4 驗收覆蓋七個場地的 14 組螢幕開關狀態，另有兩份本機工程重開的記錄。七場示範以 1080p、30 fps 匯出 H.264／AAC MP4 並通過全片解碼。早期 3.0 另驗證透明 VP9 WebM、SRT／VTT、桌面 CLI 與 MCP；3.0.4 再核對 MCP 的螢幕控制。' },
-    { id:'limits', title:'限制與下一步', en:'Limits & next steps', body:'混音中相近聲線、背景噪音及持續疊聲仍需人工覆核。透明 WebM 和 30 分鐘 720p 續做屬早期 3.0 驗收範圍。實體收音與分享設備、30 分鐘 4K 尚未完整驗證。下一步以真實訪談和更多聲線建立回歸樣本，並驗證長片高解像度輸出。' }
+    { id:'limits', title:'限制與下一步', en:'Limits & next steps', body:'混音中相近聲線、背景噪音及持續疊聲仍需人工覆核。早期 3.0 的長片續做測試以 30 分鐘 720p 素材進行。下一輪將用真實訪談驗證更多聲線、實體收音與分享設備，以及 30 分鐘 4K 輸出。' }
   ],
   history: [
     ['2.1', '保留獨立舊版作基準。原版檔案另存，驗收資料記錄 58 份基準檔案校驗一致。'],

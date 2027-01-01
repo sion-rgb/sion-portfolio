@@ -22,6 +22,8 @@ Open `/sion-portfolio/` on the Vite port shown in the terminal. Production and l
 
 The index contains 24 works across Digital Growth, Creative Production and AI & Interactive Solutions. `src/data.js` contains the project inventory, career history and featured references. `src/portfolio-profile.js` holds the brand copy, historical metrics and Mochi evidence. Vite uses `src/portfolio-content.js` to prerender the case study, project index, career and metadata. Filtering, playback and WebGL enhance that HTML.
 
+The Mochi Stage and Union index entries go straight to their case studies. Open the Experiment Lab for the project constellation and design notes.
+
 - The homepage links directly to work, the approved CV PDF and contact. The workbench retains the original optics, creative process, work reel and experiment lab. Wabi-Sabi retains the HDR-lit garden and water reflections. Bauhaus retains the industrial assembly and exploded view.
 - Mochi Stage 3.0.4 is in development. The [1 January 2027 public demo](https://youtu.be/7AokYQL1gW0) accompanies evidence from the 3.0.4 changelog, acceptance report and product guide. Each production claim identifies the version tested. Software distribution is pending.
 - Victoria Harbour Walk links to the public V5 experience. Public repository links identify the version and status each project provides.

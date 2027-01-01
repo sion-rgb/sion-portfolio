@@ -41,7 +41,7 @@ html.wabi-theme{--paper:#ebe3d4;--ink:#383b33;--orange:#86694e;--line:rgba(56,59
 .wabi-theme .experience-section{background:#ddd6c5;color:#383b33}
 .wabi-theme .sources-section,.wabi-theme .site-footer{background:#343a32;color:#eee7d8}
 .wabi-theme .creative-case{border-color:#383b3333}
-.wabi-theme .case-copy .case-number,.wabi-theme .project-row summary:hover h3{color:#86694e}
+.wabi-theme .case-copy .case-number,.wabi-theme .project-row :is(summary,.project-case-link):hover h3{color:#86694e}
 .wabi-theme .creative-image-button{background:#d3c9b5;box-shadow:0 18px 35px #413d3018}
 .wabi-theme .case-button{border-color:#727466}
 .wabi-theme .filters button{border-color:#62695980}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027.1.1
+
+- Combined homepage highlights into one presentation and linked the Mochi Stage and Union entries directly to their case studies.
+- Moved the project constellation behind the lab disclosure and added design notes to the interactive previews.
+- Shortened the workbench introduction and career page. The Mochi demo now uses a different frame from the seven-venue demonstration.
+
 ## 2027.1.0
 
 - Repositioned the homepage around digital growth, multimedia production and AI solutions, with four representative projects and direct work, CV and contact links.

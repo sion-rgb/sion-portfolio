@@ -34,7 +34,7 @@
 .museum-theme #home { order:-1 }
 
 #landing,#selected,#mochi,#work,#lab,#projects,#about,#experience,#impact,[id^="project-"] { scroll-margin-top: 92px }
-:where(.brand-landing,.brand-selected,.flagship,.growth-evidence,.project-toolbar,.museum-skip) :focus-visible {
+:where(.brand-landing,.flagship,.growth-evidence,.project-toolbar,.lab-details,.museum-skip) :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 5px;
 }
@@ -142,7 +142,9 @@
 .brand-image figcaption b { display: block; font-family: var(--display); font-size: clamp(1.6rem,3vw,2.5rem); font-weight: 400; line-height: 1.06 }
 .brand-image figcaption small { display: block; font-size: .75rem; color: var(--brand-muted) }
 .brand-image-link { color: var(--brand-accent); font-size: .85rem; white-space: nowrap }
-.brand-facts { margin: clamp(28px,5.2vh,56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; border-top: 1px solid var(--brand-rule); }
+.brand-shortlist { margin-top: clamp(25px,4.6vh,51px) }
+.brand-shortlist h2 { margin: 0 0 8px; color: var(--brand-muted); font-size: .78rem; letter-spacing: .08em }
+.brand-facts { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; border-top: 1px solid var(--brand-rule); }
 .brand-facts li + li { border-left: 1px solid var(--brand-rule) }
 .brand-facts a { display: grid; position: relative; text-decoration: none; gap: 5px; padding: 14px 28px 7px 15px; line-height: 1.3 }
 .brand-facts li:first-child a { padding-left: 0 }
@@ -151,28 +153,20 @@
 .brand-facts i { position: absolute; color: var(--brand-accent); top: 18px; right: 13px; font-style: normal }
 .brand-facts a:hover strong { color: var(--brand-accent) }
 
-.brand-selected { color: var(--work-ink); background: var(--work-paper); padding-top: clamp(40px,7vw,106px); padding-bottom: clamp(45px,7vw,105px) }
 .brand-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid currentColor; margin-bottom: clamp(22px,3.4vw,42px) }
 .brand-section-heading .eyebrow { margin: 0 0 7px; letter-spacing: .1em }
 .brand-section-heading h2 { font-family: var(--display); font-size: clamp(2rem,5.4vw,4.8rem); font-weight: 550; letter-spacing: .03em; margin: 0; line-height: 1.15 }
 .brand-section-heading > :is(a,span) { font-size: .8rem; flex-shrink: 0; padding-bottom: 4px }
-.selected-grid { display: grid; grid-template-columns: 1.32fr repeat(3,1fr); gap: clamp(13px,1.55vw,27px) }
-.selected-card { display: flex; min-width: 0; }
-.selected-card a { position: relative; text-decoration:none; border-bottom: 1px solid #68624a62; width: 100% }
-.selected-card a:is(:hover,:focus-visible) h3 { text-decoration: underline; text-underline-offset: .2em }
-.selected-card :is(img,.selected-tool) { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; background: #333749 }
-.selected-card a > div:last-child { min-height: 114px; position: relative; padding-right: 14px; padding-bottom: 11px }
-.selected-card p { font-size: .76rem; margin: 12px 0 4px }
-.selected-card h3 { font-size: clamp(1.07rem,1.75vw,1.58rem); margin: 2px 0 6px; line-height: 1.15; letter-spacing: -.02em }
-.selected-card h3 + p { margin: 5px 0 }
-.selected-card i { position: absolute; right: 0; top: 20px; font-style: normal }
-.selected-tool { overflow: hidden; position: relative; color: #fbefd8; isolation: isolate; display: grid!important; place-content: center; text-align: center; }
-.selected-tool::before {
-  content: ''; position: absolute; width: 74%; aspect-ratio: 1; left: 13%; top: 11%; z-index: -1; border-radius: 50%;
-  background: repeating-radial-gradient(transparent 0 11%,#d8cda128 12% 12.5%,transparent 13% 20%),radial-gradient(ellipse,#7f6257,#24293b 69%);
+.project-index-links { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .4em 1.15em; padding-bottom: 4px; font-size: .8rem }
+.project-case-link { text-decoration: none }
+.lab-details { border-block: 1px solid var(--line) }
+.lab-details > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 52px; padding: 11px 0; list-style: none; cursor: pointer;
 }
-.selected-tool svg { width: 26px; height: 26px; margin: 0 auto 4px }
-.selected-tool span { font: 400 clamp(1.04rem,2.5vw,2.4rem)/.94 var(--display) }
+.lab-details > summary::-webkit-details-marker { display: none }
+.lab-details > summary span { font-size: 1.25rem }
+.lab-details[open] > summary span { transform: rotate(45deg) }
 
 .flagship { background: var(--case-bg); color: var(--case-ink); padding-top: clamp(55px,8vw,116px); padding-bottom: clamp(55px,8vw,112px); }
 .flagship-heading { max-width: 64rem; margin-bottom: clamp(28px,4.6vw,56px) }
@@ -246,8 +240,6 @@
 .project-detail img { object-fit: contain; height: auto }
 #about .about-layout { margin-top: 0 }
 #about .about-copy .bio-english { margin-top: -.3em; font-size: 1rem; line-height: 1.55 }
-#experience .craft-grid { margin: 0 0 1.8em }
-#experience .craft-grid h3 { font-size: clamp(1.18rem,2.3vw,2.07rem); line-height: 1.25 }
 .timeline-title small { margin-left: .65em }
 .education-summary { margin-top: 2em; padding: 1.2em 0; border-block-start: 1px solid currentColor }
 .education-summary p { line-height: 1.65 }
@@ -266,7 +258,6 @@
 .wabi-theme .brand-landing::before { opacity: .25 }
 
 @media (max-width:1020px) {
-  .selected-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .impact-main p { margin-top: 12px }
 }
 @media (max-width:780px) {
@@ -278,12 +269,12 @@
   .brand-headline { margin-top: 23px }
   .brand-problem { margin-block: 11px 14px }
   .brand-actions a { font-size: .72rem }
-  .brand-facts { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 12px }
+  .brand-shortlist { margin-top: 14px }
+  .brand-facts { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .brand-facts a,.brand-facts li:first-child a { padding: 13px 22px 12px 8px }
   .brand-facts li:nth-child(3) { border-left: 0 }
   .brand-facts li:nth-child(n+3) { border-top: 1px solid var(--brand-rule) }
   .brand-facts i { right: 8px }
-  .selected-card a > div:last-child { min-height: 88px }
   .mochi-gallery > div { grid-template-columns: minmax(0,1fr) }
   .museum-skip:link,.museum-skip:visited { top:77px; bottom:auto; right: 10px }
   .museum-theatre .museum-skip:link,.museum-theatre .museum-skip:visited { top:58px; bottom:auto }
@@ -295,10 +286,10 @@
 @media (max-width:360px) {
   .brand-section-heading { gap: 10px }
   .brand-section-heading > :is(a,span) { font-size: .67rem }
-  .brand-facts :is(span,small),.selected-card p { font-size:.65rem }
+  .brand-facts :is(span,small) { font-size:.65rem }
 }
 @media (prefers-reduced-motion:reduce) {
-  .brand-landing *, .flagship *, .selected-grid * { transition: none!important; scroll-behavior:auto!important }
+  .brand-landing *, .flagship * { transition: none!important; scroll-behavior:auto!important }
 }
 
 
