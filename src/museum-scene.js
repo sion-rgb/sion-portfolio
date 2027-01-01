@@ -1,6 +1,7 @@
 import * as T from 'three';
-import { buildHall, gap, sideOf } from './museum-hall.js';
+import { buildHall, endWall, gap, sideOf } from './museum-hall.js';
 import { loadGuide } from './museum-guide.js';
+import { museumStops } from './museum-stops.js';
 
 const eye = 1.55;
 const vector = (x, y, z) => new T.Vector3(x, y, z);
@@ -15,7 +16,7 @@ function stopPose(i) {
   const side = sideOf(i),
     z = -i * gap;
   return {
-    guide: vector(side * 2.32, 0, z + 1.77),
+    guide: vector(side * 2.32, 0, z + (museumStops[i].model ? 0.73 : 1.77)),
     visitor: vector(-side * 0.58, eye, z + 2.46),
     art: vector(side * 4.21, 1.86, z),
     attention: vector(side * 3.22, 1.22, z + 0.99)
@@ -242,7 +243,7 @@ export async function createMuseumScene(
     );
     camera.position.z = T.MathUtils.clamp(
       camera.position.z + (-fw * Math.cos(angle) - strafe * Math.sin(angle)) * amount,
-      -47.5,
+      endWall + 2.3,
       8.55
     );
     const dx = camera.position.x - guide.position.x,
@@ -300,7 +301,7 @@ export async function createMuseumScene(
       turnToArt: side,
       reduced: reduced.matches
     });
-    animateHall(reduced.matches ? 0 : now * 0.001);
+    animateHall(reduced.matches ? 0 : now * 0.001, camera.position.z);
     renderer.render(scene, camera);
     // These coordinates also make physical travel inspectable without a debug overlay.
     host.dataset.guidePosition = guide.position

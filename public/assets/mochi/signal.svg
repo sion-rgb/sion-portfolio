@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Mochi Stage dual-audio viseme pipeline</title>
+  <desc id="desc">Separate microphone signals produce independent viseme curves for character A and B. The timeline assembles the camera shots, projection and captions for local export.</desc>
+  <defs>
+    <linearGradient id="field" x2="1" y2="1"><stop stop-color="#292639"/><stop offset="1" stop-color="#1c202e"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#d5c3df" stroke-opacity=".09"/></pattern>
+    <marker id="arrowA" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="m0 0 6 3-6 3Z" fill="#ffc48e"/></marker>
+    <marker id="arrowB" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="m0 0 6 3-6 3Z" fill="#9ee3ef"/></marker>
+  </defs>
+  <path d="M0 0h960v420H0Z" fill="url(#field)"/>
+  <path d="M0 0h960v420H0Z" fill="url(#grid)"/>
+  <g fill="none" stroke="#e6d9fa" stroke-opacity=".34">
+    <rect x="34" y="107" width="256" height="107" rx="8"/><rect x="34" y="249" width="256" height="107" rx="8"/>
+    <rect x="330" y="107" width="210" height="107" rx="8"/><rect x="330" y="249" width="210" height="107" rx="8"/>
+    <rect x="580" y="107" width="186" height="107" rx="8"/><rect x="580" y="249" width="186" height="107" rx="8"/>
+    <rect x="808" y="132" width="119" height="197" rx="8"/>
+  </g>
+  <g fill="#f6eafb" font-family="system-ui,sans-serif" font-weight="600">
+    <text x="34" y="48" font-size="25">A/B audio → visemes → film</text>
+    <g fill="#decfe6" font-size="14" letter-spacing="2">
+      <text x="35" y="88">01 INPUT</text><text x="330" y="88">02 ANALYSIS</text><text x="580" y="88">03 CHARACTERS</text><text x="810" y="88">04 FILM</text>
+    </g>
+    <g font-size="17">
+      <text x="53" y="136">Mic A</text><text x="53" y="278">Mic B</text><text x="351" y="138">Viseme A</text><text x="351" y="280">Viseme B</text>
+      <text x="602" y="192">Host A</text><text x="602" y="334">Host B</text><text x="822" y="174">Timeline</text><text x="822" y="306">MP4/WebM</text>
+    </g>
+    <text x="35" y="391" fill="#decfe6" font-weight="450" font-size="15">Independent audio tracks keep each host’s speech motion separate.</text>
+  </g>
+  <g fill="none" stroke="#ffc48e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53 176h18l4-8 4 17 7-27 7 35 7-24 5 7h15l4-11 5 16 4-26 8 36 7-22 5 7h15l4-14 5 20 5-29 6 35 8-20 6 8h14l5-16 5 24 6-15 5 11 9-4h19"/>
+    <path d="M351 183q12 0 26-4c17-13 22-34 36-20 8 7 8 22 19 23 14 0 26-25 39-26 15 0 12 23 33 24h15"/>
+    <path d="M605 149q16-19 29-9 13-10 29 9-28 19-58 0zm0 0q28 7 58 0"/>
+    <path d="M292 162h34M541 162h35M768 159c17 0 15 31 36 33" marker-end="url(#arrowA)"/>
+  </g>
+  <g fill="none" stroke="#9ee3ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M53 319h13l4-6 4 13 6-23 6 30 7-14h11l4-13 6 22 6-31 5 35 7-19 6 6h12l5-8 4 12 6-30 5 41 7-24 5 9h17l5-15 5 21 7-16 4 11 7-1h31"/>
+    <path d="M351 325q22 1 30-8 14-23 27-8 14 18 26 5 12-17 22-6 18 23 35 15 16-9 28-4"/>
+    <path d="M609 285c0-23 53-23 53 0 0 19-53 19-53 0zm15 0c0-9 23-9 23 0 0 8-23 8-23 0z"/>
+    <path d="M292 304h34M541 304h35M768 305c17 0 15-65 36-67" marker-end="url(#arrowB)"/>
+  </g>
+  <g fill="none" stroke="#decfe6" stroke-opacity=".72" stroke-width="2"><path d="M825 211h84m-84 16h84m-84 16h84m-84 16h84"/><path d="M866 198v74"/></g>
+</svg>

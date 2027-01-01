@@ -1,0 +1,91 @@
+# Mochi Stage miniature, made for Sion Ng's portfolio.
+# Z up. The front is -Y. All colours and parts are editable.
+# Assembly is a physical diagram of the workflow, not a model of the application UI.
+units("m")
+ink = "#252941"
+shell = "#373951"
+silver = "#acb0c6"
+opal = "#e8deeb"
+track_a = "#f9c292"
+track_b = "#91cfdb"
+deck_z = 0.47
+preview_angle = 0
+
+riser = box(4.8, 3.14, 0.23, z0=0.05) | bevel(vertical, 0.18, segs=5) | mat(color=ink, metallic=0.35, roughness=0.31)
+feet = cyl(0.19, 0.065, z0=0, at=[(x,y,0) for x in (-2.02,2.02) for y in (-1.26,1.26)], segs=16) | mat("rubber")
+seam = box(4.74, 3.08, 0.043, z0=0.275) | bevel(vertical, 0.175, segs=5) | mat(color="#c5a4c5", metallic=0.58, roughness=0.33)
+deck = box(4.62, 2.98, 0.158, z0=0.312) | bevel(vertical, 0.15, segs=5) | mat(color="#555569", roughness=0.7)
+badge = box(1.02, 0.014, 0.092, at=(0,-1.567,0.173)) | bevel(vertical, 0.004, segs=2) | mat(color=silver, metallic=0.62, roughness=0.31)
+badge_lines = box(0.016, 0.009, 0.04, at=[(i*0.042-0.31,-1.577,0.173) for i in range(16)]) | mat(color=ink, roughness=0.68)
+bolts = cyl(0.044, 0.009, z0=deck_z-0.001, at=[(x,y,0) for x in (-2.1,2.1) for y in (-1.31,1.31)], segs=10) | mat(color=silver, metallic=0.63, roughness=0.38)
+
+stage = box(2.46, 1.43, 0.095, at=(0,0.366,0), z0=deck_z-0.003) | bevel(vertical,0.22,segs=7) | mat(color="#817492", roughness=0.59)
+stage_rim = box(2.25, 0.025, 0.02, at=(0,-0.34,0.515)) | bevel(vertical,0.009,segs=3) | mat(color=opal, metallic=0.2, roughness=0.34)
+def seat_mark(x, tint) = pipe(0.286, 0.275, 0.009, z0=0.56, at=(x,0.30,0), segs=36) | mat(color=tint, metallic=0.16, roughness=0.42)
+track_a_ring = seat_mark(-0.65,track_a)
+track_b_ring = seat_mark(0.65,track_b)
+
+screen_base = box(2.8,0.35,0.075,at=(0,1.19,0),z0=deck_z-0.001) | bevel(vertical,0.063,segs=4) | mat(color=ink,metallic=0.32,roughness=0.37)
+screen_supports = box(0.18,0.21,0.74,at=[(-1,1.2,0.89),(1,1.2,0.89)]) | bevel(vertical,0.04,segs=3) | mat(color=silver,metallic=0.68,roughness=0.4)
+screen_frame = box(2.8,0.18,1.285,at=(0,1.173,1.623)) | bevel(vertical,0.049,segs=4) | mat(color=shell,metallic=0.46,roughness=0.31)
+screen_glass = box(2.65,0.031,1.137,at=(0,1.077,1.623)) | bevel(vertical,0.012,segs=3) | mat(color="#292b46",metallic=0.18,roughness=0.37)
+screen_rule = box(2.33,0.006,0.009,at=[(0,1.058,z) for z in (1.24,1.609,1.99)]) | mat(color="#747893", metallic=0.2, roughness=0.48)
+screen_guide = box(0.007,0.006,0.748,at=[(x,1.058,1.614) for x in (-0.97,-0.48,0,0.48,0.97)]) | mat(color="#666b8d",roughness=0.55)
+def wave(i,line) = 0.033+0.24*abs(sin(i*(0.96+line*0.22)))*((1+sin(i*0.43+line*2))/2)**1.3
+screen_a = join([box(0.034,0.008,wave(i,0),at=(-1.08+i*0.076,1.052,1.80)) for i in range(29)]) | mat(color=track_a,roughness=0.45)
+screen_b = join([box(0.034,0.008,wave(i,1),at=(-1.08+i*0.076,1.052,1.42)) for i in range(29)]) | mat(color=track_b,roughness=0.45)
+screen_status = cyl(0.021,0.012,axis="y",at=(1.26,1.085,2.22),segs=12) | mat(color=track_a,roughness=0.28)
+
+def mic_foot(x) = revolve([(0,0),(0.155,0),(0.181,0.017),(0.178,0.052),(0.136,0.074),(0,0.074)],segs=30) | move(x,0.3,0.563)
+def mic_boom(x) = tube([(x,0.3,0.633),(x,0.3,1.12),(x,0.205,1.28),(x,0.13,1.33)],r=0.03,segs=12)
+def mic_body(x) = cyl(0.071,0.24,axis="y",at=(x,0.09,1.33),segs=22)
+def mic_capsule(x) = sphere(0.073,at=(x,-0.03,1.33),segs=22)
+def mic_guard(x) = torus(0.072,0.006,segs=24) | rot(90,0,0) | move(x,-0.015,1.33)
+mic_stands = join([mic_foot(x) + mic_boom(x) for x in (-0.65,0.65)]) | mat(color=ink,metallic=0.49,roughness=0.39)
+mic_housings = join([mic_body(x) for x in (-0.65,0.65)]) | mat(color=silver,metallic=0.67,roughness=0.47)
+mic_caps = join([mic_capsule(x) for x in (-0.65,0.65)]) | mat(color="#242837",metallic=0.33,roughness=0.67)
+mic_a_ring = mic_guard(-0.65) | mat(color=track_a,metallic=0.2,roughness=0.33)
+mic_b_ring = mic_guard(0.65) | mat(color=track_b,metallic=0.2,roughness=0.33)
+
+light_feet = cyl(0.19,0.061,z0=deck_z-0.003,at=[(-1.89,0.98,0),(1.89,0.98,0)],segs=24) | mat(color=ink,metallic=0.38,roughness=0.34)
+light_poles = cyl(0.052,1.83,z0=0.529,at=[(-1.89,0.98,0),(1.89,0.98,0)],segs=16) | mat(color=silver,metallic=0.63,roughness=0.34)
+light_arms = tube([(-1.89,0.98,2.33),(-1.89,0.71,2.33),(-1.89,0.55,2.26)],r=0.043,segs=12) + tube([(1.89,0.98,2.33),(1.89,0.71,2.33),(1.89,0.55,2.26)],r=0.043,segs=12) | mat(color=silver,metallic=0.63,roughness=0.34)
+def lamp(x) = cone(0.23,0.144,0.27,at=(x,0.54,2.16),rot=(-33,0,0),segs=24)
+def diffuser(x) = cyl(0.211,0.018,at=(x,0.468,2.043),rot=(-33,0,0),segs=24)
+light_housings = join([lamp(x) for x in (-1.89,1.89)]) | mat(color=ink,metallic=0.32,roughness=0.43)
+light_faces = join([diffuser(x) for x in (-1.89,1.89)]) | mat(color="#f4e4d2",roughness=0.36)
+
+desk_legs = box(0.105,0.43,0.24,at=[(0.44,-1.04,0.588),(1.56,-1.04,0.588)]) | bevel(vertical,0.038,segs=4) | mat(color=ink,metallic=0.38,roughness=0.34)
+desk_shell = box(1.49,0.62,0.172) | bevel(vertical,0.066,segs=4) | rot(9,0,0) | move(1,-1.04,0.764) | mat(color=ink,metallic=0.37,roughness=0.37)
+desk_face = box(1.38,0.51,0.038,at=(0,0,0.092)) | bevel(vertical,0.015,segs=4) | rot(9,0,0) | move(1,-1.04,0.764) | mat(color="#8a829d",metallic=0.26,roughness=0.42)
+desk_switches = box(0.062,0.076,0.027,at=[(0.09+i*0.105,-0.107+j*0.111,0.121) for i in range(5) for j in range(3)]) | rot(9,0,0) | move(1,-1.04,0.764) | mat(color=opal,roughness=0.58)
+desk_faders = box(0.019,0.28,0.01,at=[(-0.56+i*0.13,-0.005,0.113) for i in range(4)]) | rot(9,0,0) | move(1,-1.04,0.764) | mat(color="#464359",roughness=0.64)
+desk_a = box(0.08,0.044,0.028,at=[(-0.56,-0.062,0.128),(-0.43,0.051,0.128)]) | rot(9,0,0) | move(1,-1.04,0.764) | mat(color=track_a,roughness=0.35)
+desk_b = box(0.08,0.044,0.028,at=[(-0.30,0.073,0.128),(-0.17,-0.05,0.128)]) | rot(9,0,0) | move(1,-1.04,0.764) | mat(color=track_b,roughness=0.35)
+
+tripod_x = -1.46
+tripod_y = -0.93
+angles = [35,155,275]
+def toe(t) = (tripod_x+0.37*cos(radians(t)),tripod_y+0.37*sin(radians(t)),0.505)
+tripod_shoes = cyl(0.07,0.044,z0=-0.035,at=[toe(t) for t in angles],segs=16) | mat("rubber")
+tripod_legs = join([tube([toe(t),(tripod_x,tripod_y,0.98)],r=[0.024,0.044],segs=12) for t in angles]) | mat(color=silver,metallic=0.52,roughness=0.42)
+tripod_head = cyl(0.093,0.139,at=(tripod_x,tripod_y,1.03),segs=18) | mat(color=shell,metallic=0.32,roughness=0.38)
+def camera_box(w,d,h,x,y,z) = box(w,d,h,at=(x,y,z)) | bevel(vertical,0.028,segs=3) | rot(0,0,18) | move(tripod_x,tripod_y,1.22)
+def camera_lens(r,h,x) = cyl(r,h,axis="x",at=(x,0,0),segs=26) | rot(0,0,18) | move(tripod_x,tripod_y,1.22)
+camera_body = camera_box(0.39,0.35,0.285,0,0,0) | mat(color=ink,metallic=0.34,roughness=0.46)
+camera_handle = camera_box(0.26,0.08,0.066,-0.02,0,0.178) | mat(color=silver,metallic=0.41,roughness=0.43)
+camera_barrel = camera_lens(0.138,0.234,0.279) | mat(color=shell,metallic=0.28,roughness=0.42)
+camera_front = camera_lens(0.143,0.045,0.401) | mat(color=silver,metallic=0.64,roughness=0.3)
+camera_glass = camera_lens(0.108,0.015,0.429) | mat(color="#80a7b5",metallic=0.49,roughness=0.19)
+camera_viewfinder = camera_box(0.12,0.09,0.065,-0.23,0.054,0.105) | mat(color=track_b,roughness=0.4)
+
+assert size_x(riser) > 4.7
+assert grounded(feet)
+assert bbox(stage)[0][2] <= deck_z
+ground(color="#2d263d",roughness=0.74)
+world(top="#c6c7de",horizon="#6d597d",bottom="#33273f",strength=0.39)
+light("area",at=(0.7,-4.4,6.5),look=(0,0,0.9),power=680,color="#fce8da",size=4)
+light("area",at=(-4,1.7,4.3),look=(0,0,0.8),power=490,color="#b9c4fd",size=3.5)
+light("area",at=(3.2,3.8,4.1),look=(0,0,1.35),power=700,color="#e8ace6",size=2.8)
+camera((5.0 if preview_angle == 0 else -5.2,-7.3 if preview_angle == 0 else -7.0,4.7), (0,0,1.03), fov=37)
+render(size=(1080,760),spp=42,tonemap=aces,bloom=0.12)

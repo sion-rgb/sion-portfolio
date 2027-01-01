@@ -6,7 +6,6 @@ import cues from './museum-cues.json';
 
 const assets = import.meta.env.BASE_URL + 'assets/';
 const number = (i) => String(i + 1).padStart(2, '0');
-const chapters = ['序 · 香港', '攝影', '空間', '介面', '遊戲', '維港', '經歷', '下一站'];
 
 export function initMuseum() {
   const exhibit = document.querySelector('.museum-exhibition');
@@ -76,6 +75,13 @@ export function initMuseum() {
     find('read').setAttribute('aria-expanded', String(show));
     if (show) find('dismiss').focus({ preventScroll: true });
   }
+  find('skip').addEventListener('click', () => {
+    if (theatre.open) leave();
+    else stop();
+    const selected = document.querySelector('#select-title');
+    selected.tabIndex = -1;
+    selected.focus({preventScroll:true});
+  });
   expand.addEventListener('click', () => (theatre.open ? leave() : enlarge()));
   theatre.addEventListener('cancel', (event) => {
     event.preventDefault();
@@ -96,7 +102,7 @@ export function initMuseum() {
     select.add(new Option(number(i) + '　' + s.title, i));
     const button = document.createElement('button');
     button.type = 'button';
-    button.innerHTML = '<i>' + number(i) + '</i><span>' + chapters[i] + '</span>';
+    button.innerHTML = '<i>' + number(i) + '</i><span>' + s.short + '</span>';
     button.setAttribute('aria-label', '前往第' + (i + 1) + '站　' + s.title);
     button.title = s.title;
     button.addEventListener('click', () => {

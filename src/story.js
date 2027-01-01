@@ -1,4 +1,5 @@
 import {initEmbellishments} from './embellishments.js';
+import {unionMetrics} from './portfolio-profile.js';
 
 const clamp=(value,min=0,max=1)=>Math.min(max,Math.max(min,value));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -45,26 +46,28 @@ export function initStory({selectFeature}){
   const reveal=[...document.querySelectorAll('.section-heading,.section-intro,.project-intro,.about-copy > *, .craft-grid > *, .contact-bottom,.contact-links,.source-note')];
   reveal.forEach(el=>el.classList.add('journey-reveal'));
   const timeline=document.querySelector('#timeline'),entries=[...timeline.children];
-  const metrics=[
-    {node:document.querySelector('.impact-main > strong'),value:2.7,suffix:'<span>M</span>',prefix:'',label:'270 萬總觀看次數'},
-    {node:document.querySelector('.impact-bottom > div:first-child strong'),value:86.2,suffix:'K',prefix:'',label:'8.62 萬總觀看時數'},
-    {node:document.querySelector('.impact-bottom > div:nth-child(2) strong'),value:40.4,suffix:'K',prefix:'+',label:'增加 4.04 萬訂閱人數'}
-  ];
+  const metrics=[...impact.querySelectorAll('.impact-main > strong,.impact-bottom > div > strong')].map((node,i)=>({
+    node,value:unionMetrics[i].number,suffix:i===0?'<span>'+unionMetrics[i].unit+'</span>':unionMetrics[i].unit,
+    prefix:unionMetrics[i].prefix,label:unionMetrics[i].accessible
+  }));
   metrics.forEach(item=>{item.node.setAttribute('aria-label',item.label);item.node.innerHTML=`<span class="metric-value" aria-hidden="true">${item.prefix}${item.value.toFixed(1)}${item.suffix}</span>`;item.visual=item.node.firstElementChild;});
 
   const effects=initEmbellishments({world,schedule});
-  const regionNodes=[story,document.querySelector('#work'),impact,effects.process,document.querySelector('#projects'),document.querySelector('#about'),document.querySelector('#experience'),document.querySelector('#contact'),ribbon,document.querySelector('#sources')];
+  const regionNodes=[story,document.querySelector('#work'),impact,effects.process,document.querySelector('#lab'),document.querySelector('#about'),document.querySelector('#experience'),document.querySelector('#contact'),ribbon,document.querySelector('#sources')];
+  const contentRegions=[...document.querySelectorAll('#landing,#selected,#mochi,#projects')];
   const names=['01 / EXPLORE','02 / SELECTED WORK','03 / IMPACT','04 / CREATIVE PROCESS','05 / EXPERIMENT LAB','06 / THE HUMAN','07 / THE JOURNEY','08 / LET’S CREATE','09 / KEEP CREATING','09 / KEEP CREATING'];
   const navigation=[...document.querySelectorAll('.desktop-nav a')];
   const portraitNode=document.querySelector('.about-photo'),dockLabel=dock.querySelector('.journey-label');
   const positions=new Map();let dirty=true,stageHeight=innerHeight,workHeight=0,labHeight=0,pageTravel=1,lastRegion=-1;
+  let orderedRegions=[];
   let paused=reduced.matches,disassembled=false,dragging=false,lastX=0,lastY=0,turn=0,tilt=0,pointerX=0,pointerY=0;
   let time=0,lastFrame=0,frame=0,graphics=null,disposed=false,active=-1,workActive=-1,labActive=-1,manualLab=-1,metricStart=null,metricDone=false,loadingGraphics=false;
   let assembly=0,exploded=false;
   const poses=[{rx:.20,ry:-.28,scale:1,explode:0},{rx:.12,ry:-.64,scale:.92,explode:.4},{rx:-.2,ry:.86,scale:.84,explode:1.2},{rx:-.25,ry:-.28,scale:.97,explode:.16}];
   const colors=['#29291f','#191f1b','#b6492b','#263e33'];
   function measure(){
-    const y=scrollY;[...regionNodes,workScroll,labScroll,timeline,portraitNode,...titleLines,...reveal,...entries].forEach(el=>{const r=el.getBoundingClientRect();positions.set(el,{top:r.top+y,height:r.height});});
+    const y=scrollY;[...regionNodes,...contentRegions,workScroll,labScroll,timeline,portraitNode,...titleLines,...reveal,...entries].forEach(el=>{const r=el.getBoundingClientRect();positions.set(el,{top:r.top+y,height:r.height});});
+    orderedRegions=[...regionNodes,...contentRegions].sort((a,b)=>positions.get(a).top-positions.get(b).top);
     stageHeight=stage.offsetHeight;workHeight=workGrid.offsetHeight;labHeight=lab.offsetHeight;pageTravel=Math.max(1,root.scrollHeight-innerHeight);effects.measure(y);dirty=false;
   }
   const travel=node=>Math.max(1,node.offsetHeight-(node===story?stage.offsetHeight:node===workScroll?workGrid.offsetHeight:lab.offsetHeight));
@@ -93,15 +96,23 @@ export function initStory({selectFeature}){
     // Reduced motion exposes all content and removes the long pinned galleries.
     if(reduce){panels.forEach(panel=>{panel.inert=false;panel.setAttribute('aria-hidden','false');});cases.forEach(card=>{card.inert=false;card.setAttribute('aria-hidden','false');});}
     if(shortScreen.matches)cases.forEach(card=>{card.inert=false;card.setAttribute('aria-hidden','false');});
-    let region=0;regionNodes.forEach((node,i)=>{if(positions.get(node).top<=y+h*.3)region=i;});
-    const regionBox=positions.get(regionNodes[region]),regionProgress=clamp((y+h*.7-regionBox.top)/(regionBox.height+h*.4));
-    const phase=regionNodes[region].id||'closing';
+    const regionAt=offset=>orderedRegions.findLast(node=>positions.get(node).top<=y+offset)??orderedRegions[0];
+    const activeNode=regionAt(h*.26);
+    const activeIndex=regionNodes.indexOf(activeNode);
+    const region=Math.max(0,activeIndex);
+    const regionBox=positions.get(activeNode),regionProgress=clamp((y+h*.7-regionBox.top)/(regionBox.height+h*.4));
+    const phase=activeNode.id||'closing';
+    const legacyVisual=activeIndex>=0&&!['impact','about','experience'].includes(phase);
+    const studioVisible=theme!=='museum'&&legacyVisual;
     const studioState=effects.update({y,h,time,paused,reduced:reduce,phase,p,flat});
-    root.dataset.journey=String(region);host.dataset.chapter=region===0?String(chapter):regionNodes[region].id||'closing';
-    if(region!==lastRegion){dockLabel.textContent=names[region];lastRegion=region;}
+    root.dataset.journey=activeIndex<0?'brand':String(region);
+    host.dataset.chapter=phase==='home'?String(chapter):phase;
+    world.style.visibility=studioVisible?'visible':'hidden';
+    if(studioVisible)loadGraphics();
+    if(activeIndex!==lastRegion){dockLabel.textContent=names[activeIndex]??'CREATIVE WORKBENCH';lastRegion=activeIndex;}
     root.style.setProperty('--page-progress',String(y/pageTravel));
     root.style.setProperty('--story-p',String(p/3));story.style.setProperty('--story-color',colors[chapter]);
-    world.style.setProperty('--bench-opacity',String(region===0?1-clamp(p*1.65):0));
+    world.style.setProperty('--bench-opacity',String(phase==='home'?1-clamp(p*1.65):0));
     const segment=Math.min(2,Math.floor(p)),t=p-segment,a=poses[segment],b=poses[segment+1];
     const baseDiameter=mobile?Math.min(w*(h<=700?.66:.77),500):Math.min(w*.42,570);
     const targets=[
@@ -126,15 +137,15 @@ export function initStory({selectFeature}){
     host.style.opacity=String(opacity);
     world.style.setProperty('--lens-x',`${state.centerX*100}%`);world.style.setProperty('--lens-y',`${state.centerY*100}%`);world.style.setProperty('--lens-size',`${state.diameter}px`);
     world.style.setProperty('--scene-tilt',`${state.rx*180/Math.PI}deg`);world.style.setProperty('--scene-turn',`${state.ry*180/Math.PI}deg`);world.style.setProperty('--scene-scale',String(state.scale));world.style.setProperty('--explode',String(state.explode));world.style.setProperty('--scene-y',`${Math.sin(time*.4)*3}px`);
-    if(theme!=='museum'&&(!reduce||flat))graphics?.render(state);
+    if(studioVisible&&(!reduce||flat))graphics?.render(state);
 
     const wb=positions.get(workScroll),wp=clamp((y-wb.top)/Math.max(1,wb.height-workHeight));
-    const wi=Math.min(3,Math.floor(wp*4));setCase(wi,flat);
+    const wi=Math.min(cases.length-1,Math.floor(wp*cases.length));setCase(wi,flat);
     workGrid.style.setProperty('--reel-progress',String(wp));
-    cases.forEach((card,i)=>{const distance=clamp((wp*4-i)-.5,-1,1);card.style.setProperty('--card-drift',String(reduce?0:distance));card.style.setProperty('--ambient',String(moving?Math.sin(time*.5)*1.4:0));});
+    cases.forEach((card,i)=>{const distance=clamp((wp*cases.length-i)-.5,-1,1);card.style.setProperty('--card-drift',String(reduce?0:distance));card.style.setProperty('--ambient',String(moving?Math.sin(time*.5)*1.4:0));});
     const lb=positions.get(labScroll),lp=clamp((y-lb.top)/Math.max(1,lb.height-labHeight));
-    const li=Math.min(2,Math.floor(lp*3));
-    if(li!==labActive){labActive=li;manualLab=-1;if(!reduce&&!flat)selectFeature(labButtons[li].dataset.feature);}
+    const li=Math.min(labButtons.length-1,Math.floor(lp*labButtons.length));
+    if(li!==labActive){labActive=li;manualLab=-1;if(phase==='lab'&&!reduce&&!flat)selectFeature(labButtons[li].dataset.feature);}
     lab.style.setProperty('--lab-progress',String(lp));lab.style.setProperty('--screen-turn',`${moving?Math.sin(time*.45)*1.3+pointerX*1.4:0}deg`);lab.style.setProperty('--screen-lift',`${moving?Math.sin(time*.65)*4:0}px`);
     for(const el of titleLines){const r=positions.get(el);const amount=reduce||paused?0:clamp((r.top-y-h*.4)/h,-1,1);el.style.setProperty('--title-shift',`${amount*(mobile?28:90)}px`);}
     for(const el of reveal){const r=positions.get(el);const visible=reduce||paused||y+h*.92>r.top;el.classList.toggle('is-revealed',visible);el.classList.toggle('is-inview',r.top<y+h&&r.top+r.height>y);}
@@ -150,9 +161,9 @@ export function initStory({selectFeature}){
     ribbon.classList.toggle('is-inview',positions.get(ribbon).top<y+h);
     if(metricStart===null&&positions.get(impact).top<y+h*.8)metricStart=time;
     if(metricStart!==null){const progress=reduce||paused||metricDone||theme==='museum'?1:ease(clamp((time-metricStart)/1.4));if(progress===1)metricDone=true;metrics.forEach(item=>{const value=`${item.prefix}${(item.value*progress).toFixed(1)}${item.suffix}`;if(item.last!==value){item.visual.innerHTML=value;item.last=value;}});}
-    const current=phase==='home'?'home':['work','impact','process'].includes(phase)?'work':phase==='projects'?'projects':['about','experience'].includes(phase)?'about':'contact';
-    document.body.classList.toggle('light-header',flat||['work','about','experience'].includes(phase));navigation.forEach(link=>link.classList.toggle('current',link.hash===`#${current}`));
-    if(!paused&&theme!=='museum'&&(!flat||y<storyBounds.top+storyBounds.height))frame=requestAnimationFrame(render);
+    const current=['home','work','process'].includes(phase)?'home':['lab','projects'].includes(phase)?'projects':['about','experience'].includes(phase)?'about':['landing','selected','mochi','impact'].includes(phase)?'selected':'contact';
+    document.body.classList.toggle('light-header',flat||['selected','work','about','experience'].includes(regionAt(30).id));navigation.forEach(link=>link.classList.toggle('current',link.hash===`#${current}`));
+    if(!paused&&!reduce&&theme!=='museum'&&(studioVisible||phase==='impact'&&!metricDone))frame=requestAnimationFrame(render);
   }
   function schedule(){if(!frame&&!disposed&&!document.hidden)frame=requestAnimationFrame(render);}
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{dirty=true;schedule();},{passive:true});
@@ -166,11 +177,11 @@ export function initStory({selectFeature}){
     assemblyControl.innerHTML=exploded?'組合構件 <span aria-hidden="true">−</span>':'拆解構件 <span aria-hidden="true">＋</span>';
     schedule();
   });
-  reduced.addEventListener('change',()=>{paused=reduced.matches;active=-1;workActive=-1;controls();loadGraphics();});
+  reduced.addEventListener('change',()=>{paused=reduced.matches;active=-1;workActive=-1;controls();});
   shortScreen.addEventListener('change',()=>{workActive=-1;dirty=true;schedule();});
   jumps.forEach(button=>button.addEventListener('click',()=>jumpTo(story,Number(button.dataset.jump),4)));
-  workButtons.forEach(button=>button.addEventListener('click',()=>{if(reduced.matches){cases[Number(button.dataset.case)].scrollIntoView();return;}jumpTo(workScroll,Number(button.dataset.case)+.12,5);}));
-  labButtons.forEach((button,i)=>button.addEventListener('click',()=>{manualLab=i;labActive=Math.min(2,Math.floor(clamp((scrollY-(positions.get(labScroll)?.top??0))/travel(labScroll))*3));lab.dataset.manual=String(manualLab);schedule();}));
+  workButtons.forEach(button=>button.addEventListener('click',()=>{if(reduced.matches){cases[Number(button.dataset.case)].scrollIntoView();return;}jumpTo(workScroll,Number(button.dataset.case)+.12,cases.length+1);}));
+  labButtons.forEach((button,i)=>button.addEventListener('click',()=>{manualLab=i;labActive=Math.min(labButtons.length-1,Math.floor(clamp((scrollY-(positions.get(labScroll)?.top??0))/travel(labScroll))*labButtons.length));lab.dataset.manual=String(manualLab);schedule();}));
   if(location.hash==='#intro')jumpTo(story,1,4);
   const release=()=>{dragging=false;schedule();};
   input.addEventListener('pointerdown',event=>{if(!event.isPrimary||event.button!==0)return;dragging=true;lastX=event.clientX;lastY=event.clientY;if(event.pointerType==='mouse')input.setPointerCapture(event.pointerId);});
@@ -182,7 +193,7 @@ export function initStory({selectFeature}){
   window.addEventListener('portfolio-theme-change',()=>{
     if(root.classList.contains('bauhaus-theme'))art.prepend(world);
     else if(world.parentElement!==document.body)document.body.prepend(world);
-    active=-1;workActive=-1;labActive=-1;dirty=true;loadGraphics();schedule();
+    active=-1;workActive=-1;labActive=-1;dirty=true;schedule();
   });
   window.addEventListener('pagehide',event=>{if(event.persisted)return;disposed=true;cancelAnimationFrame(frame);layoutObserver.disconnect();graphics?.dispose();effects.dispose();},{once:true});
   controls();

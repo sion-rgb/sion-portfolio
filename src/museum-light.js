@@ -3,8 +3,8 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 
 // The stone and the reflected view share a surface, so no transparent duplicate
 // floor has to compete with the glass, the hair or the contact shadow.
-export function polishedFloor(renderer, stone, mobile) {
-  const geometry = new T.PlaneGeometry(9.2, 60);
+export function polishedFloor(renderer, stone, mobile, depth = 60) {
+  const geometry = new T.PlaneGeometry(9.2, depth);
   if (!renderer.extensions.has('EXT_color_buffer_float')) {
     return new T.Mesh(
       geometry,

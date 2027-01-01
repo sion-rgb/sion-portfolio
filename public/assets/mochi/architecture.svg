@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+  <title id="title">Mochi Stage local production architecture</title>
+  <desc id="desc">Local audio, projection and subtitle files feed audio analysis and a reusable saved timeline. Preview and rendering use the same project. The desktop CLI and MCP integrate with the local project and export.</desc>
+  <defs>
+    <linearGradient id="casebg" x2="1" y2="1"><stop stop-color="#31293e"/><stop offset="1" stop-color="#222334"/></linearGradient>
+    <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#efdbf4" opacity=".12"/></pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="m0 0 8 4-8 4Z" fill="#d7c8e9"/></marker>
+  </defs>
+  <path d="M0 0h960v480H0Z" fill="url(#casebg)"/>
+  <path d="M0 0h960v480H0Z" fill="url(#dots)"/>
+  <g fill="#29283a" stroke="#8f81ac" stroke-width="1.3">
+    <rect x="38" y="122" width="207" height="215" rx="8"/><rect x="292" y="122" width="194" height="215" rx="8"/>
+    <rect x="535" y="122" width="191" height="215" rx="8"/><rect x="771" y="122" width="151" height="215" rx="8"/>
+    <rect x="535" y="390" width="387" height="48" rx="7"/>
+  </g>
+  <g fill="none" stroke="#d7c8e9" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M246 205h41M487 206h43M727 207h40M631 340v45"/>
+  </g>
+  <path d="M247 282h92q181 0 189 1" fill="none" stroke="#9ee3ef" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="38" y="53" fill="#f9edfa" font-weight="650" font-size="27">Local production architecture</text>
+    <text x="38" y="85" fill="#d7c8e9" font-size="16">Inputs, saved project, live stage and export</text>
+    <g fill="#ffc48e" font-size="18" font-weight="650">
+      <text x="57" y="154">Media input</text><text x="311" y="154">Sound analysis</text>
+      <text x="554" y="154">Production</text><text x="790" y="154">Delivery</text>
+    </g>
+    <g fill="#f6eaf9" font-size="16">
+      <text x="57" y="198">A/B audio tracks</text><text x="57" y="252">Screen media</text><text x="57" y="307">SRT / VTT</text>
+      <text x="311" y="198">Speaker turns</text><text x="311" y="249">Viseme signals</text><text x="311" y="307">Human review</text>
+      <text x="554" y="198">Eight-track timeline</text><text x="554" y="252">Stage + screen</text><text x="554" y="307">Cameras + subtitles</text>
+      <text x="790" y="198">MP4</text><text x="790" y="252">Alpha WebM</text><text x="790" y="307">.mochi project</text>
+      <text x="552" y="420">Windows desktop · CLI / MCP integration</text>
+    </g>
+  </g>
+</svg>

@@ -5,6 +5,10 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { museumStops } from './museum-stops.js';
 
 export const gap = 6.4;
+export const endWall = -(museumStops.length - 1) * gap - 5;
+const startWall = 9.6;
+const depth = startWall - endWall;
+const centre = (startWall + endWall) / 2;
 export const sideOf = (i) => (i % 2 ? -1 : 1);
 const assets = import.meta.env.BASE_URL + 'assets/';
 function lettering(line, sub, ink) {
@@ -56,7 +60,7 @@ export function buildHall(scene, renderer, refresh) {
     new T.CylinderGeometry(49, 49, 38, 120, 1, true),
     new T.MeshBasicMaterial({ map: panorama, side: T.BackSide, fog: false, toneMapped: false })
   );
-  harbour.position.set(0, 6.35, -20);
+  harbour.position.set(0, 6.35, centre);
   scene.add(harbour);
   const blockMap = finish('stone', 2, 2),
     plaster = finish('plaster');
@@ -81,9 +85,9 @@ export function buildHall(scene, renderer, refresh) {
     sprite.scale.setScalar(size);
     parent.add(sprite);
   }
-  const floor = polishedFloor(renderer, finish('terrazzo'), mobile);
+  const floor = polishedFloor(renderer, finish('terrazzo'), mobile, depth + 0.5);
   floor.rotation.x = -Math.PI / 2;
-  floor.position.z = -20;
+  floor.position.z = centre;
   scene.add(floor);
   const shell = new T.Group(),
     cube = new T.BoxGeometry(),
@@ -106,17 +110,17 @@ export function buildHall(scene, renderer, refresh) {
     parent.add(m);
   }
   for (const side of [-1, 1]) {
-    box(shell, patina, side * 3.36, 0.004, -20, 0.034, 0.006, 59);
-    box(shell, lightStrip, side * 3.36, 0.009, -20, 0.009, 0.002, 59);
-    box(shell, brass, side * 3.18, 0.005, -20, 0.012, 0.006, 59);
-    box(shell, wood, side * 3.98, 5.14, -20, 1.04, 1.4, 60);
-    box(shell, glow, side * 3.53, 4.43, -20, 0.055, 0.036, 60);
+    box(shell, patina, side * 3.36, 0.004, centre, 0.034, 0.006, depth);
+    box(shell, lightStrip, side * 3.36, 0.009, centre, 0.009, 0.002, depth);
+    box(shell, brass, side * 3.18, 0.005, centre, 0.012, 0.006, depth);
+    box(shell, wood, side * 3.98, 5.14, centre, 1.04, 1.4, depth);
+    box(shell, glow, side * 3.53, 4.43, centre, 0.055, 0.036, depth);
   }
-  box(shell, dark, 0, 6.1, -20, 9.4, 0.2, 60);
-  for (let z = 9; z >= -50; z -= 0.34) box(shell, wood, 0, 5.92, z, 8.9, 0.12, 0.14);
+  box(shell, dark, 0, 6.1, centre, 9.4, 0.2, depth);
+  for (let z = 9; z >= endWall; z -= 0.34) box(shell, wood, 0, 5.92, z, 8.9, 0.12, 0.14);
   const orbit = new T.TorusGeometry(1, 0.013, 8, 80);
   const glass = new T.SphereGeometry(1, 20, 14);
-  for (let z = 6.2; z >= -48; z -= 6.4) {
+  for (let z = 6.2; z >= endWall + 1; z -= 6.4) {
     box(shell, patina, 0, 5.17, z, 0.025, 1.48, 0.025);
     for (let k = 0; k < 2; k++) {
       const radius = 1.27 - k * 0.39;
@@ -148,7 +152,7 @@ export function buildHall(scene, renderer, refresh) {
   band.absellipse(0, 0, 3.6, 3.1, Math.PI, 0, true);
   band.closePath();
   const bandGeo = new T.ExtrudeGeometry(band, { depth: 0.06, bevelEnabled: false, curveSegments: 38 });
-  for (const z of [3.25, -9.55, -22.35, -35.15, -47.95]) {
+  for (let z = 3.25; z >= endWall; z -= gap * 2) {
     solid(shell, archGeo, cream, 0, 2.28, z, 1, 1, 1);
     const strip = new T.Mesh(bandGeo, lightStrip);
     strip.position.set(0, 2.28, z + 0.45);
@@ -172,6 +176,7 @@ export function buildHall(scene, renderer, refresh) {
     '#96645c',
     '#50687a',
     '#aa8a6f',
+    '#574b68',
     '#716e59'
   ].map((color) => {
     const m = stone(color);
@@ -199,6 +204,7 @@ export function buildHall(scene, renderer, refresh) {
   }
   const study = makeStudies({ solid, box, brass, dark, lightStrip, glass, orbit, cylinder });
   const works = [];
+  const models = [];
   for (let i = 0; i < museumStops.length; i++) {
     const stop = museumStops[i],
       sign = sideOf(i),
@@ -244,8 +250,8 @@ export function buildHall(scene, renderer, refresh) {
     box(bay, linen, -1.9, 0.66, 0.877, 0.46, 0.19, 0.028);
     label(
       bay,
-      i === 5 ? 'Harbour Ferry' : 'Plate ' + String(i + 1).padStart(2, '0'),
-      i === 5 ? '維 港   /   渡 輪 模 型' : 'SION NG   /   HONG KONG',
+      stop.model ? 'BOB Stage' : i === 5 ? 'Harbour Ferry' : 'Plate ' + String(i + 1).padStart(2, '0'),
+      stop.model ? 'MOCHI STAGE   /   3.0.4' : i === 5 ? '維 港   /   渡 輪 模 型' : 'SION NG   /   HONG KONG',
       '#433d30',
       -1.9,
       0.66,
@@ -254,10 +260,20 @@ export function buildHall(scene, renderer, refresh) {
     );
     // An object study on a plinth beside each framed original.
     const px = -1.9;
-    box(bay, dark, px, 0.44, 0.54, 0.62, 0.88, 0.64);
-    box(bay, lightStrip, px, 0.85, 0.54, 0.63, 0.012, 0.65);
-    box(bay, brass, px, 0.905, 0.54, 0.65, 0.05, 0.67);
-    study(bay, i);
+    const plinthWidth = stop.model ? 1.42 : 0.62;
+    const plinthDepth = stop.model ? 0.97 : 0.64;
+    const plinthZ = stop.model ? 0.61 : 0.54;
+    box(bay, dark, px, 0.44, plinthZ, plinthWidth, 0.88, plinthDepth);
+    box(bay, lightStrip, px, 0.85, plinthZ, plinthWidth + 0.01, 0.012, plinthDepth + 0.01);
+    box(bay, brass, px, 0.905, plinthZ, plinthWidth + 0.03, 0.05, plinthDepth + 0.03);
+    if (stop.model) {
+      const mount = new T.Group();
+      mount.position.set(px, 0.93, 0.61);
+      bay.add(mount);
+      models.push({mount,path:stop.model,z});
+    } else {
+      study(bay, i >= 8 ? i - 1 : i);
+    }
     const windows = new T.Group();
     windows.position.set(-sign * 4.5, 0, z);
     windows.rotation.y = (sign * Math.PI) / 2;
@@ -287,9 +303,9 @@ export function buildHall(scene, renderer, refresh) {
       );
       box(side, glow, 0, 0.08, 0.16, gap, 0.019, 0.02);
     }
-    box(shell, wood, sign * 4.5, 3, -48.9, 0.26, 6, 1.87);
+    box(shell, wood, sign * 4.5, 3, endWall + 0.9, 0.26, 6, 2.15);
   }
-  for (const z of [9.6, -49.8]) {
+  for (const z of [startWall, endWall]) {
     box(shell, dark, 0, 3, z, 9, 6, 0.3);
     for (const s of [-1, 1]) box(shell, glow, s * 2.1, 2.35, z - Math.sign(z) * 0.17, 0.019, 4.65, 0.025);
   }
@@ -300,7 +316,7 @@ export function buildHall(scene, renderer, refresh) {
     '#e9c584',
     0,
     2.16,
-    -49.6,
+    endWall + 0.2,
     3.6
   );
 
@@ -344,7 +360,7 @@ export function buildHall(scene, renderer, refresh) {
   for (let k = 0; k < 240; k++) {
     dustPositions[k * 3] = Math.sin(k * 3.73) * 3.86;
     dustPositions[k * 3 + 1] = 2 + Math.cos(k * 1.329) * 1.66;
-    dustPositions[k * 3 + 2] = 9 - ((k * 2.357) % 58);
+    dustPositions[k * 3 + 2] = 9 - ((k * 2.357) % (depth - 2));
   }
   const particles = new T.BufferGeometry();
   particles.setAttribute('position', new T.BufferAttribute(dustPositions, 3));
@@ -361,8 +377,34 @@ export function buildHall(scene, renderer, refresh) {
     })
   );
   scene.add(dust);
-  return (time) => {
+  return (time, visitorZ) => {
     dust.position.y = Math.sin(time * 0.38) * 0.16;
     dust.position.x = Math.sin(time * 0.21) * 0.1;
+    for (const model of models) {
+      const distance = Math.abs(visitorZ - model.z);
+      model.mount.visible = distance < 12;
+      if (distance > 18 || model.loading) continue;
+      model.loading = import('three/addons/loaders/GLTFLoader.js')
+        .then(({ GLTFLoader }) => new GLTFLoader().loadAsync(assets + model.path))
+        .then(({scene: object}) => {
+          const stage = new T.Group();
+          object.updateMatrixWorld(true);
+          object.traverse(mesh => {
+            if (!mesh.isMesh) return;
+            const part = new T.Mesh(mesh.geometry,mesh.material);
+            part.applyMatrix4(mesh.matrixWorld);
+            stage.add(part);
+          });
+          const bounds = new T.Box3().setFromObject(stage);
+          stage.position.copy(bounds.getCenter(new T.Vector3())).multiplyScalar(-0.27);
+          stage.position.y = -bounds.min.y * 0.27;
+          stage.scale.setScalar(0.27);
+          model.mount.add(stage);
+          renderer.domElement.dataset.mochiExhibit = 'ready';
+          refresh();
+        }).catch(() => {
+          renderer.domElement.dataset.mochiExhibit = 'unavailable';
+        });
+    }
   };
 }
