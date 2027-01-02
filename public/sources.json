@@ -289,7 +289,7 @@
     "emotion": "Happy",
     "model": "speech-2.8-hd",
     "generated_at": "2026-12-17",
-    "files": "assets/museum/{walk,stop}-{0–6,8}.mp3",
+    "files": "assets/museum/{walk,stop}-{0–8}.mp3",
     "updates": [
       {
         "exhibit": "維港漫步",
@@ -302,21 +302,23 @@
       {
         "exhibit": "Mochi Stage",
         "station": 8,
-        "generated_at": "2027-01-01",
-        "provider": "Microsoft Windows Speech",
-        "voice": "Microsoft Tracy",
-        "language": "Cantonese (zh-HK)",
+        "generated_at": "2027-01-02",
+        "provider": "MiniMax Audio",
+        "model": "speech-2.8-hd",
+        "voice": "Crisp News Anchor",
+        "language": "Cantonese",
+        "emotion": "Happy",
         "files": [
           "assets/museum/walk-7.mp3",
           "assets/museum/stop-7.mp3"
         ],
-        "video": "Portfolio Three.js scene with original BOB stage. Landscape and portrait route and room clips."
+        "video": "Landscape and portrait route and room clips re-rendered from the original Three.js scene with mouth cues from the new audio."
       }
     ],
     "room_edit": {
       "release": "2027.1.2",
       "source": "Existing Cantonese room recordings, edited into exhibit excerpts",
-      "files": "assets/museum/stop-{0–8}.mp3",
+      "files": "assets/museum/stop-{0–6,8}.mp3",
       "fallback": "Portrait and landscape room films trimmed to match."
     },
     "url": "https://www.minimax.io/audio/text-to-speech"

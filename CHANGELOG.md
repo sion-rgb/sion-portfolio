@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027.1.2 — Mochi guide audio (local)
+
+- Recorded the eighth stop's Cantonese walking prompt and narration with MiniMax Crisp News Anchor (Happy). Synced three captions, mouth motion and both orientations of its fallback films.
+
 ## 2027.1.2 — visual regression fix (local)
 
 - Rebuilt optical interaction as a compact independent SVG stage for every theme; no empty WebGL-dependent sections. Each step changes the actual diagram, with drag and keyboard rotation.
