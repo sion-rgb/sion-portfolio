@@ -1,3 +1,4 @@
+import { loadStudy } from './collection.js';
 import { makeStudies } from './museum-objects.js';
 import * as T from 'three';
 import { polishedFloor, galleryWash, softGlow } from './museum-light.js';
@@ -38,11 +39,11 @@ export function buildHall(scene, renderer, refresh) {
   scene.background = new T.Color('#172a49');
   scene.fog = new T.FogExp2('#111a27', 0.021);
   const mobile = matchMedia('(max-width: 780px)').matches;
-  const key = new T.DirectionalLight(0xffdfbf, 1.24);
+  const key = new T.DirectionalLight(0xffe4d1, 1.36);
   key.position.set(-3, 5, 4);
   const sky = new T.DirectionalLight(0x9ccaff, 1.06);
   sky.position.set(4, 2, -3);
-  scene.add(new T.HemisphereLight(0xfff2e5, 0x9587a0, 0.68), key, sky);
+  scene.add(new T.HemisphereLight(0xfff2e5, 0xb7afbb, 0.81), key, sky);
 
   const loader = new T.TextureLoader();
   function finish(name, u = 1, v = 1) {
@@ -161,6 +162,7 @@ export function buildHall(scene, renderer, refresh) {
     for (const face of [-0.05, 0.44]) solid(shell, bandGeo, patina, 0, 2.28, z + face, 1, 1, 1);
     for (const s of [-1, 1]) {
       box(shell, lightStrip, s * 3.66, 1.21, z + 0.502, 0.016, 2.1, 0.02);
+      for (const h of [.27,2.14,2.38]) box(shell, brass, s * 3.91, h, z + .21, .69, .019, .745);
       box(shell, trim, s * 3.91, 0.13, z + 0.21, 0.67, 0.26, 0.73);
       box(shell, trim, s * 3.91, 2.26, z + 0.21, 0.67, 0.18, 0.73);
       for (let k = 0; k < 5; k++)
@@ -204,6 +206,18 @@ export function buildHall(scene, renderer, refresh) {
   }
   const study = makeStudies({ solid, box, brass, dark, lightStrip, glass, orbit, cylinder });
   const works = [];
+  const cabinets = [];
+  const contact = document.createElement('canvas');
+  contact.width = contact.height = 128;
+  const ink = contact.getContext('2d');
+  const falloff = ink.createRadialGradient(64,64,0,64,64,64);
+  falloff.addColorStop(0,'#130f0df5');
+  falloff.addColorStop(.6,'#130f0d96');
+  falloff.addColorStop(1,'#130f0d00');
+  ink.fillStyle = falloff;
+  ink.fillRect(0,0,128,128);
+  const shadow = new T.MeshBasicMaterial({map:new T.CanvasTexture(contact),transparent:true,depthWrite:false});
+  const titles = ['Meridian','Optics','Cinema','Layers','Hanami','Harbour','Rhythm','BOB Stage','PicoPals'];
   const models = [];
   for (let i = 0; i < museumStops.length; i++) {
     const stop = museumStops[i],
@@ -226,6 +240,8 @@ export function buildHall(scene, renderer, refresh) {
       bloom(bay, u, 4.174, 0.64, 0.51);
     }
     box(bay, walls[i], 0, 2.18, 0.035, 4.98, 3.95, 0.09);
+    box(bay, dark, 0, .035, .115, gap, .068, .19);
+    for (const h of [.115,.291]) box(bay, patina, 0, h, .189, gap, .014, .014);
     box(bay, wood, 0, 0.175, 0.095, gap, 0.33, 0.18);
     box(bay, brass, 0, 0.35, 0.18, gap, 0.027, 0.035);
     box(bay, brass, 0, 4.14, 0.1, 5, 0.027, 0.035);
@@ -244,28 +260,24 @@ export function buildHall(scene, renderer, refresh) {
     const picture = new T.Mesh(unitPlane, new T.MeshBasicMaterial({ color: '#e8dfcf', toneMapped: false }));
     picture.position.set(0, 1.91, 0.262);
     bay.add(picture);
-    works.push({ picture, mat, mount });
+    const back = box(bay, dark, 0, 1.89, .093, 2.18, 1.59, .025);
+    const edge = box(bay, patina, 0, 1.91, .231, 2.02, 1.48, .012);
+    works.push({ picture, mat, mount, back, edge });
     box(bay, brass, 0, 2.88, 0.26, 1.06, 0.06, 0.35);
     box(bay, glow, 0, 2.846, 0.34, 0.99, 0.016, 0.14);
-    box(bay, linen, -1.9, 0.66, 0.877, 0.46, 0.19, 0.028);
-    label(
-      bay,
-      stop.model ? 'BOB Stage' : i === 5 ? 'Harbour Ferry' : 'Plate ' + String(i + 1).padStart(2, '0'),
-      stop.model ? 'MOCHI STAGE   /   3.0.4' : i === 5 ? '維 港   /   渡 輪 模 型' : 'SION NG   /   HONG KONG',
-      '#433d30',
-      -1.9,
-      0.66,
-      0.894,
-      0.415
-    );
-    // An object study on a plinth beside each framed original.
-    const px = -1.9;
-    const plinthWidth = stop.model ? 1.42 : 0.62;
-    const plinthDepth = stop.model ? 0.97 : 0.64;
-    const plinthZ = stop.model ? 0.61 : 0.54;
-    box(bay, dark, px, 0.44, plinthZ, plinthWidth, 0.88, plinthDepth);
-    box(bay, lightStrip, px, 0.85, plinthZ, plinthWidth + 0.01, 0.012, plinthDepth + 0.01);
-    box(bay, brass, px, 0.905, plinthZ, plinthWidth + 0.03, 0.05, plinthDepth + 0.03);
+    const px = -1.9, width = stop.model ? 1.42 : .68, depth = stop.model ? .97 : .68;
+    const plinthZ = stop.model ? .61 : .54;
+    const stand = new T.Group();
+    stand.position.set(px,0,plinthZ);
+    bay.add(stand);
+    const proxy = box(stand, dark, 0, .465, 0, width, .93, depth);
+    cabinets.push({ stand, proxy, z, wide: Boolean(stop.model) });
+    const floorShade = solid(bay, unitPlane, shadow, px,.012,plinthZ,width*1.78,depth*1.72,1);
+    floorShade.rotation.x = -Math.PI/2;
+    const objectShade = solid(bay, unitPlane, shadow, px,.931,plinthZ,width*.97,depth*.94,1);
+    objectShade.rotation.x = -Math.PI/2;
+    label(bay, titles[i], String(i+1).padStart(2,'0')+'   /   '+stop.short,
+      '#ffe0a7', px, .629, plinthZ+depth/2+.009, .37);
     if (stop.model) {
       const mount = new T.Group();
       mount.position.set(px, 0.93, 0.61);
@@ -324,7 +336,7 @@ export function buildHall(scene, renderer, refresh) {
   shell.updateMatrixWorld(true);
   const groups = new Map();
   shell.traverse((m) => {
-    if (!m.isMesh || m.geometry === unitPlane || works.some((w) => w.mat === m || w.mount === m)) return;
+    if (!m.isMesh || cabinets.some(c => c.proxy === m) || m.geometry === unitPlane || works.some((w) => w.mat === m || w.mount === m || w.back === m || w.edge === m)) return;
     const key = m.geometry.uuid + m.material.uuid;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(m);
@@ -340,7 +352,20 @@ export function buildHall(scene, renderer, refresh) {
     scene.add(inst);
   }
   scene.add(shell);
-  works.forEach(({ picture, mat, mount }, i) => {
+  for (const wide of [false,true]) {
+    const key = wide ? 'museum-wide' : 'museum';
+    loadStudy(key).then(object => {
+      object.getObjectByName('reveal').material.emissive.set('#ffc579');
+      for (const item of cabinets.filter(c => c.wide === wide)) {
+        item.proxy.visible = false;
+        item.detail = object.clone();
+        item.stand.add(item.detail);
+      }
+      renderer.domElement.dataset[wide ? 'wideCabinet' : 'cabinet'] = 'ready';
+      refresh();
+    }).catch(() => { renderer.domElement.dataset.cabinet = 'proxy'; });
+  }
+  works.forEach(({ picture, mat, mount, back, edge }, i) => {
     loader.load(assets + museumStops[i].image, (tex) => {
       tex.colorSpace = T.SRGBColorSpace;
       const r = tex.image.width / tex.image.height,
@@ -352,6 +377,8 @@ export function buildHall(scene, renderer, refresh) {
       picture.material.map = tex;
       picture.material.needsUpdate = true;
       mat.scale.set(w + 0.13, h + 0.13, 0.03);
+      edge.scale.set(w+.17,h+.17,.012);
+      back.scale.set(w+.28,h+.28,.025);
       mount.scale.set(w + 0.22, h + 0.22, 0.13);
       refresh();
     });
@@ -380,6 +407,11 @@ export function buildHall(scene, renderer, refresh) {
   return (time, visitorZ) => {
     dust.position.y = Math.sin(time * 0.38) * 0.16;
     dust.position.x = Math.sin(time * 0.21) * 0.1;
+    for (const {z, detail, proxy} of cabinets) {
+      if (!detail) continue;
+      detail.visible = Math.abs(visitorZ-z) < 7;
+      proxy.visible = !detail.visible;
+    }
     for (const model of models) {
       const distance = Math.abs(visitorZ - model.z);
       model.mount.visible = distance < 12;

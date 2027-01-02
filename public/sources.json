@@ -1,6 +1,6 @@
 {
   "checked_at": "2027-01-01",
-  "portfolio_release": "2027.1.2",
+  "portfolio_release": "2027.1.3",
   "case_studies": {
     "mochi_stage": {
       "version": "3.0.4",
@@ -163,13 +163,58 @@
     },
     {
       "asset": "wabi-garden-wide.webp",
-      "source": "Original Sion Portfolio Wabi Garden, Three.js scene rendered locally",
+      "source": "Sion Portfolio 2027 collection, direct WebGL canvas capture with the BOB lantern, jetty and HDR illumination",
       "label": "Original portfolio artwork; WebGL fallback preview."
     },
     {
       "asset": "wabi-garden-compact.webp",
-      "source": "Original Sion Portfolio Wabi Garden, Three.js scene rendered locally",
+      "source": "Sion Portfolio 2027 collection, direct WebGL canvas capture with the BOB lantern, jetty and HDR illumination",
       "label": "Original portfolio artwork; WebGL fallback preview."
+    },
+    {
+      "asset": "collection/workbench.glb",
+      "source": "Original BOB 1.3.3 model, design/collection/workbench.pipe",
+      "label": "Optical collar, light box and media controller"
+    },
+    {
+      "asset": "collection/wabi.glb",
+      "source": "Original BOB 1.3.3 model, design/collection/wabi.pipe",
+      "label": "Yukimi stone lantern and cedar jetty"
+    },
+    {
+      "asset": "collection/bauhaus.glb",
+      "source": "Original BOB 1.3.3 model, design/collection/bauhaus.pipe",
+      "label": "Four-part focusing assembly with sliding optical cell"
+    },
+    {
+      "asset": "collection/museum.glb",
+      "source": "Original BOB 1.3.3 model, design/collection/museum.pipe",
+      "label": "Fluted exhibition cabinet"
+    },
+    {
+      "asset": "collection/museum-wide.glb",
+      "source": "Original BOB 1.3.3 model, design/collection/museum.pipe (wide=1)",
+      "label": "Double-width variant for the Mochi miniature"
+    },
+    {
+      "asset": "collection/atlas.svg",
+      "source": "Original editable portfolio vector artwork",
+      "label": "Four portrait frames and garden waypoint"
+    },
+    {
+      "asset": "collection/assembly.svg",
+      "source": "Original editable portfolio vector artwork",
+      "label": "Optical module assembled and exploded views"
+    },
+    {
+      "asset": "collection/pixel.svg",
+      "source": "Original editable portfolio vector artwork",
+      "label": "Video, sound and caption artwork for Pixel Media Toolbox"
+    },
+    {
+      "asset": "collection/moss.webp",
+      "source": "WebP derivative of wabi-stone-moss.png",
+      "label": "Stone texture and surface detail"
     }
   ],
   "github_repositories": [
@@ -322,5 +367,10 @@
       "fallback": "Portrait and landscape room films trimmed to match."
     },
     "url": "https://www.minimax.io/audio/text-to-speech"
+  },
+  "collection": {
+    "based_on": "951b796",
+    "museum": "The foyer and all nine stops were re-rendered as silent 24 fps films in both orientations. Audio and timing data remain identical to the baseline.",
+    "artwork": "Three.js and original BOB and SVG exhibits by Sion Portfolio, 2027."
   }
 }

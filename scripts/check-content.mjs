@@ -99,4 +99,22 @@ for(const name of ['wabi-garden-wide.webp','wabi-garden-compact.webp']) {assert.
 assert.ok(html.includes('class="garden-fallback"'));
 const optics=readFileSync('src/embellishments.js','utf8');
 for(const type of ['frame','design','move','play']) assert.ok(optics.includes('class="optic-'+type+'"'));
+assert.equal(portfolioEntries.length,24);
+assert.ok(staticContent.hero.includes('href="'+base+profile.cv+'" download'));
+assert.ok(html.includes('id="project-search"'));
+assert.deepEqual(cues[7],[[0,0],[30,3140],[49,7280]]);
+for (const entry of sources.assets.filter(item=>item.asset.startsWith('collection/'))) {
+  const file = 'public/assets/'+entry.asset;
+  assert.ok(existsSync(file), 'Missing '+file);
+  if (!file.endsWith('.glb')) continue;
+  const data = readFileSync(file);
+  assert.equal(data.toString('ascii',0,4),'glTF');
+  const gltf = JSON.parse(data.toString('utf8',20,20+data.readUInt32LE(12)));
+  assert.ok(gltf.materials.length>1 && gltf.meshes.length>=10);
+  for(const m of gltf.meshes)for(const part of m.primitives) assert.ok(Number.isInteger(part.attributes.NORMAL));
+  const theme=entry.asset.split('/')[1].split(/[.-]/)[0];
+  assert.ok(existsSync('design/collection/'+theme+'.pipe'));
+  if(theme==='bauhaus')for(const group of ['blue','red','yellow','cell','base'])
+    assert.ok(gltf.nodes.some(node=>node.name.startsWith(group+'_')));
+}
 console.log(`PASS: ${portfolioEntries.length} works, ${experience.length} experience entries, ${museumStops.length} museum stops, media, index and attribution.`);

@@ -37,6 +37,25 @@ The first-person RAI Museum has nine stops. Stop eight displays Mochi Stage's re
 
 The first 3D assets load when visitors enter the workbench or start a model viewer. The YouTube iframe initializes on click inside the Mochi case. The Mochi model has keyboard rotation and a static preview. The museum loads the stage as the visitor approaches and culls it at a distance.
 
+## Four-theme collection
+
+The single page shares the same four featured entries and all 24 project records. Search matches the title, description, version, ID and tags alongside the category filter. Opening a hidden project by anchor clears an incompatible filter. The portrait engravings and Pixel illustration are editable SVG artwork.
+
+| Exhibition | Model source | Interaction |
+| --- | --- | --- |
+| Creative Workbench | [Optical collar, print light box and fader bank](design/collection/workbench.pipe) | Drag, arrow keys and lens separation |
+| Wabi-Sabi | [Stone lantern and cedar jetty](design/collection/wabi.pipe) | Pause the reflecting pool or follow the two walking projects |
+| Bauhaus | [Focusing assembly](design/collection/bauhaus.pipe) | Separate the lens cell, wheel, lock and yoke, even when paused |
+| RAI | [Display cabinet](design/collection/museum.pipe) | Nine narrated stops and a wider cabinet for the original Mochi model |
+
+Use BOB 1.3.3 to rebuild all five GLBs with named parts and PBR materials. Pass a local directory to save both camera views and the inspection report.
+
+```sh
+node scripts/build-collection.mjs ../collection-review
+```
+
+[Production assets and SVG sources](public/assets/collection/) · [Three.js garden](src/garden.js) · [Asset credits](public/sources.json). The garden samples a WebP derivative of the original stone texture. Both posters come from the running scene. The museum uses the existing MP3s and caption and mouth data alongside 38 new silent clips and 20 posters, including the foyer. Detailed cabinets switch to simple proxies beyond seven metres along the gallery.
+
 ## Editable exhibit assets
 
 - [BOB stage source](design/mochi/stage.pipe) and [optimized GLB](public/assets/mochi/stage.glb). BOB 1.3.3 merges the 46 named solid parts into one mesh and one material.

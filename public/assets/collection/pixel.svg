@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <title>Pixel Media Toolbox · 影格、音軌與字幕示意</title>
+  <defs>
+    <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#202635"/><stop offset="1" stop-color="#315962"/></linearGradient>
+    <pattern id="perf" width="28" height="12" patternUnits="userSpaceOnUse"><rect x="3" y="1" width="15" height="9" rx="2" fill="#d5e8ca"/></pattern>
+    <g id="signal" stroke="#f9bc8a" stroke-width="6" stroke-linecap="round"><path d="M0-4v8m14-32v56m14-40v24m14-56v88m14-68v48m14-32v16m14-24v32m14-54v76m14-50v24m14-30v36m14-23v10"/></g>
+  </defs>
+  <path fill="url(#ink)" d="M0 0h640v360H0z"/>
+  <g transform="translate(320 180) rotate(-9)">
+    <rect x="-234" y="-115" width="468" height="230" rx="16" stroke="#d5e8ca" stroke-width="3"/>
+    <path fill="url(#perf)" d="M-220-97h440v12h-440zM-220 84h440v12h-440z"/>
+    <path stroke="#d5e8ca" stroke-width="2" d="M-234-66h468M-234 66h468M-110-66V66M104-66V66"/>
+    <path fill="#d5e8ca" d="M-191-35v70l57-35Z"/>
+    <use href="#signal" x="-74"/>
+    <path stroke="#d5e8ca" stroke-width="9" d="M129-14h76m-76 28h45m9 0h22"/>
+    <path d="M35-142V138m-18-280h36l-18 24Z" stroke="#fff2d7" fill="#fff2d7" stroke-width="3"/>
+  </g>
+</svg>

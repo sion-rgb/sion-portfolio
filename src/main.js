@@ -8,6 +8,7 @@ import './bauhaus.css';
 import './museum.css';
 import './portfolio-2027.css';
 import './reading.css';
+import './collection.css';
 import { initMuseum } from './museum.js';
 import { projectById } from './data.js';
 import { esc, renderFeature } from './portfolio-content.js';
@@ -78,6 +79,12 @@ const themeToggle = document.querySelector('#theme-toggle');
 const themes = { workbench:'創作工作台', wabi:'侘寂石庭', bauhaus:'包浩斯工業', museum:'RAI 創作博物館' };
 const themeHome = document.querySelector('#home');
 
+let inGallery=false;
+new IntersectionObserver(([entry])=>{
+  inGallery=entry.isIntersecting;
+  if(document.documentElement.dataset.portfolioTheme==='museum' && inGallery)activateMuseum(true);
+},{rootMargin:'180px 0px'}).observe(themeHome);
+
 function setTheme(value) {
   const theme = Object.hasOwn(themes, value) ? value : 'workbench';
   const root = document.documentElement;
@@ -85,9 +92,11 @@ function setTheme(value) {
   root.classList.toggle('wabi-theme', theme === 'wabi');
   root.classList.toggle('bauhaus-theme', theme === 'bauhaus');
   root.classList.toggle('museum-theme', theme === 'museum');
-  activateMuseum(theme === 'museum');
+  activateMuseum(theme === 'museum' && inGallery);
   themeHome.setAttribute('aria-label', themes[theme]);
-  document.title = themes[theme] + '｜' + profile.name;
+  document.title = theme==='workbench' ? profile.title : themes[theme] + '｜' + profile.title;
+  document.querySelector('.header-note').firstChild.textContent =
+    ({workbench:'CREATIVE WORKBENCH',wabi:'WABI-SABI',bauhaus:'BAUHAUS',museum:'RAI MUSEUM'})[theme];
   themeToggle.value = theme;
   document.body.classList.toggle('light-header', theme !== 'workbench');
   window.dispatchEvent(new Event('portfolio-theme-change'));
@@ -101,6 +110,11 @@ themeToggle.addEventListener('change', () => {
   url.hash = 'home';
   history.replaceState(history.state,'',url);
   themeHome.scrollIntoView({behavior:'instant'});
+  // A new typeface can reflow the résumé above the exhibit.
+  requestAnimationFrame(()=>document.fonts.ready.then(()=>{
+    if (location.hash==='#home' && Math.abs(themeHome.getBoundingClientRect().top)<180)
+      themeHome.scrollIntoView({behavior:'instant'});
+  }));
 });
 
 const linkedTheme = new URLSearchParams(location.search).get('theme');
@@ -111,12 +125,33 @@ setTheme(Object.hasOwn(themes,linkedTheme) ? linkedTheme : 'workbench');
 const filters = [...document.querySelectorAll('[data-filter]')];
 const rows = [...document.querySelectorAll('.project-row')];
 const count = document.querySelector('#project-count');
+const search = document.querySelector('#project-search');
+const empty = document.querySelector('#empty-result');
+const normalise = text=>text.normalize('NFKC').toLowerCase().replace(/[.·／/-]/g,' ');
+const keywords = rows.map(row=>{
+  const item=projectById(row.dataset.id);
+  return normalise([item.title,item.subtitle,item.id,item.description,item.summary,item.version,
+    ...(item.tags??[]),row.querySelector('.project-category').textContent].filter(Boolean).join(' '));
+});
+let activeFilter='all';
 function filterProjects(category) {
+  activeFilter=category;
+  const query=normalise(search.value).trim().split(/\s+/);
   filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===category)));
   let visible=0;
-  rows.forEach(row=>{row.hidden=category!=='all' && row.dataset.category!==category;if(!row.hidden)visible++;});
+  rows.forEach((row,i)=>{
+    row.hidden=(category!=='all' && row.dataset.category!==category) || !query.every(word=>keywords[i].includes(word));
+    if(!row.hidden)visible++;
+  });
   count.textContent=visible+' 件作品';
+  empty.hidden=visible!==0;
 }
+function clearSearch(){
+  search.value='';
+  filterProjects('all');
+}
+search.addEventListener('input',()=>filterProjects(activeFilter));
+empty.querySelector('button').addEventListener('click',()=>{clearSearch();search.focus();});
 filters.forEach(button=>button.addEventListener('click',()=>filterProjects(button.dataset.filter)));
 document.querySelector('.project-toolbar').hidden=false;
 function openAnchor() {
@@ -124,7 +159,7 @@ function openAnchor() {
   if(id==='sources') document.querySelector('#sources details').open=true;
   if(id==='lab') labDetails.open=true;
   const row=rows.find(item=>item.id===id);
-  if(row){if(row.hidden)filterProjects('all');if(row.matches('details'))row.open=true;}
+  if(row){if(row.hidden)clearSearch();if(row.matches('details'))row.open=true;}
   const target=document.getElementById(id);
   if(target && (row || id==='sources' || id==='lab')) requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant'}));
 }

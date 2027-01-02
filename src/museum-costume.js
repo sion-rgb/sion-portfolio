@@ -80,15 +80,15 @@ export function dressGuide(vrm) {
     else if (mat.name.includes('_SKIN')) {
       mat.color.set('#ffdfcb');
       mat.shadeColorFactor.set('#e4a5a0');
-      mat.shadingToonyFactor = 0.36;
-      mat.giEqualizationFactor = 0.57;
+      mat.shadingToonyFactor = 0.28;
+      mat.giEqualizationFactor = 0.75;
       mat.parametricRimColorFactor.set('#71422e');
       mat.parametricRimFresnelPowerFactor = 3.8;
     } else if (mat.name.includes('_HAIR')) {
-      mat.parametricRimColorFactor.set('#967253');
+      mat.parametricRimColorFactor.set('#715944');
       mat.rimLightingMixFactor = 0.38;
       mat.parametricRimFresnelPowerFactor = 3.6;
-      mat.matcapFactor.set('#938675');
+      mat.matcapFactor.set('#726656');
       // Lift just the centre of the fringe above the eye line.
       const original = mat.onBeforeCompile;
       mat.onBeforeCompile = function (shader, renderer) {

@@ -32,9 +32,6 @@ html.bauhaus-theme{
 .bauhaus-plate span:last-child{background:var(--bh-yellow);padding:10px 14px}
 .bauhaus-poster{position:absolute;inset:0;width:100%;height:100%}
 .bauhaus-art:has(.scene-ready) .bauhaus-poster{visibility:hidden}
-.bauhaus-poster :is(.poster-wheel,.poster-cap){transition:transform .38s ease}
-.bauhaus-art[data-exploded=true] .poster-wheel{transform:translateY(-58px)}
-.bauhaus-art[data-exploded=true] .poster-cap{transform:translate(80px,-28px)}
 .bauhaus-theme .bauhaus-art .world-stage{display:block;position:absolute;height:auto}
 .bauhaus-art .scene-host{opacity:1!important}
 .bauhaus-art .world-stage :is(.workbench,.signal-field,.scene-fallback){display:none}
@@ -109,7 +106,4 @@ html.bauhaus-theme{
 }
 @media(min-width:600px) and (max-width:780px){
   .bauhaus-art{aspect-ratio:1.55}
-}
-@media(prefers-reduced-motion:reduce){
-  .bauhaus-poster :is(.poster-wheel,.poster-cap){transition:none}
 }

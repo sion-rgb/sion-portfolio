@@ -101,7 +101,8 @@ export function initMuseum() {
     select.add(new Option(number(i) + '　' + s.title, i));
     const button = document.createElement('button');
     button.type = 'button';
-    button.innerHTML = '<i>' + number(i) + '</i><span>' + s.short + '</span>';
+    const mark = '<svg class="waypoint" viewBox="0 0 34 18" aria-hidden="true"><path d="M0 9h10m14 0h10" stroke="currentColor"/><path d="M17 2l7 7-7 7-7-7z" fill="none" stroke="currentColor"/><circle cx="17" cy="9" r="2" fill="currentColor"/></svg>';
+    button.innerHTML = mark + '<i>' + number(i) + '</i><span>' + s.short + '</span>';
     button.setAttribute('aria-label', '前往第' + (i + 1) + '站　' + s.title);
     button.title = s.title;
     button.addEventListener('click', () => {

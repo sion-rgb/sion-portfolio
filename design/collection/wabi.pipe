@@ -1,0 +1,32 @@
+# Sion Ng / 2027 collection. Metres, Z up, front toward -Y.
+units("m")
+preview_angle = 0
+# Yukimi lantern and a cedar viewing deck with exposed end grain and bronze pins.
+slate = "#555850"
+granite = "#999482"
+ash = "#afa998"
+timber = "#794d33"
+def tier(profile) = revolve(profile,segs=8) | rot(0,0,22.5)
+stone_step = tier([(0,0),(.55,0),(.58,.036),(.561,.122),(.48,.156),(0,.156)]) | mat(color=slate,roughness=.95)
+stone_feet = join([tube([(x*.34,y*.34,.134),(x*.289,y*.289,.263),(x*.215,y*.215,.394)], [.097,.087,.078],segs=8) for x in (-1,1) for y in (-1,1)]) | mat(color=granite,roughness=.92)
+stone_table = tier([(0,.362),(.389,.362),(.414,.398),(.592,.471),(.592,.538),(.494,.561),(0,.561)]) | mat(color=ash,roughness=.91)
+stone_base = tier([(0,.561),(.413,.561),(.387,.612),(0,.612)]) | mat(color=slate,roughness=.97)
+paper = box(.46,.46,.49,z0=.612) | bevel(vertical,.033,segs=3) | mat(color="#ffe4af",roughness=.63)
+stone_posts = box(.099,.099,.491,at=[(x,y,.8575) for x in (-.28,.28) for y in (-.28,.28)]) | bevel(vertical,.013,segs=2) | mat(color=granite,roughness=.89)
+lattice = box(.017,.019,.49,at=[(x,y,.857) for x in (-.103,.103) for y in (-.24,.24)]) + box(.019,.017,.49,at=[(x,y,.857) for y in (-.103,.103) for x in (-.24,.24)]) | mat(color="#533d28",roughness=.69)
+stone_roof = tier([(0,1.103),(.423,1.103),(.61,1.158),(.838,1.148),(.848,1.192),(.734,1.219),(.482,1.307),(.28,1.422),(.201,1.511),(0,1.511)]) | mat(color=slate,roughness=.89)
+stone_bead = revolve([(0,1.511),(.186,1.511),(.136,1.555),(.172,1.646),(.121,1.736),(.055,1.773),(0,1.852)],segs=16) | mat(color=granite,roughness=.9)
+# A second anchor lets the gallery move the deck to the waterline.
+posts = cyl(.063,.53,at=[(x,y,.265) for x in (1.21,3.07) for y in (-.34,.34)],segs=12) | mat(color="#4d3727",roughness=.8)
+sleepers = box(2.23,.095,.131,at=[(2.14,y,.5955) for y in (-.34,.34)]) | mat(color=timber,roughness=.78)
+planks = box(.19,1.01,.073,at=[(1.12+i*.204,0,.6975) for i in range(11)]) | bevel(vertical,.008,segs=2) | mat(color="#ae7650",roughness=.72)
+pins = cyl(.018,.005,at=[(1.12+i*.204,y,.7365) for i in range(1,10) for y in (-.34,.34)],segs=8) | mat(color="#413329",metallic=.34,roughness=.42)
+caps = cyl(.082,.18,at=[(x,y,.824) for x in (1.12,3.16) for y in (-.416,.416)],segs=14) | mat(color=timber,roughness=.8)
+end_grain = cyl(.074,.011,at=[(x,y,.9195) for x in (1.12,3.16) for y in (-.416,.416)],segs=14) | mat(color="#c09565",roughness=.84)
+assert grounded(stone_step)
+assert grounded(posts)
+world(top="#f8efde",horizon="#ced4de",bottom="#504739",strength=0.47)
+light("area",at=(-2,-3,4),look=(1.18,0,.79),power=320,size=2.8)
+light("area",at=(3,2,3),look=(1.18,0,.79),power=415,size=2.2,color="#ffe4c1")
+camera((3.45,-7,3.69) if preview_angle == 0 else (-4.68,-4.64,3.4), (1.18,0,.79),fov=35)
+render(size=(840,680),spp=24,tonemap=aces)

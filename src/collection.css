@@ -1,0 +1,173 @@
+/* The same portrait sits within a different plate in each collection. */
+#landing { overflow:clip }
+.folio-identity p {
+  margin:14px 0 0;
+  font-size:clamp(.72rem,1vw,.94rem);
+  line-height:1.4;
+  font-weight:560;
+  letter-spacing:.044em;
+  color:var(--brand-accent)
+}
+.folio-photo .engraving {
+  display:none; position:absolute; width:173%; height:134%; left:-36.5%; top:-17%;
+  pointer-events:none; color:var(--brand-accent); opacity:.64; z-index:-1
+}
+html[data-portfolio-theme="workbench"] .engraving-workbench,
+.wabi-theme .engraving-wabi, .bauhaus-theme .engraving-bauhaus,
+.museum-theme .engraving-museum { display:block }
+.bauhaus-theme .engraving-bauhaus { opacity:1 }
+.bauhaus-theme .folio-identity h1 {font:900 clamp(4.1rem,7.1vw,6.5rem)/.96 Arial,sans-serif;letter-spacing:-.075em}
+.bauhaus-theme .folio-identity em {font-style:normal}
+.wabi-theme .folio-photo, .wabi-theme .folio-photo img {border-radius:50%}
+.museum-theme .folio-photo, .museum-theme .folio-photo img {border-radius:50% 50% 0 0 / 46% 46% 0 0}
+:is(.museum-theme,.wabi-theme) .folio-photo::before,
+:is(.museum-theme,.wabi-theme) .folio-photo::after {display:none}
+.museum-theme #landing {background:radial-gradient(ellipse at 80% 45%,#344449,transparent 48%),var(--brand-deep)}
+.wabi-theme #landing::before {background-image:repeating-radial-gradient(ellipse at 78% 104%,transparent 0 12px,#74635050 13px,transparent 14px)}
+.bauhaus-theme #landing {border-bottom:4px solid #151b28}
+.folio-role a:hover{text-decoration:underline;text-underline-offset:4px}
+.folio-actions a {min-height:44px}
+.folio-section-head h2::after {
+  content:'SELECTED WORK';font:600 .66rem/1.4 Arial,sans-serif;letter-spacing:.14em;
+  margin-left:1.3em;vertical-align:middle
+}
+.folio-card a {position:relative}
+.folio-card img {transition:transform .4s}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .folio-card a:hover img {transform:scale(1.045)}
+}
+#projects .project-toolbar {flex-wrap:wrap;gap:12px 18px;align-items:center}
+#projects .filters {flex:1 0 auto}
+.find-project {
+  display:flex;gap:9px;align-items:center;border-bottom:1px solid currentColor;
+  min-width:0;max-width:100%;padding-inline:3px
+}
+.find-project input {
+  padding:9px 0;min-height:44px;min-width:0;width:15em;max-width:100%;
+  background:none;border:0;color:inherit;font:inherit;font-size:.95rem
+}
+.find-project input::placeholder {color:inherit;opacity:.78}
+#empty-result {padding:1.75em 0;border-top:1px solid var(--line)}
+#empty-result button {text-decoration:underline;min-height:44px}
+#project-grid [hidden], #projects [hidden] {display:none!important}
+#projects .project-card-links {flex-wrap:wrap;gap:8px 18px}
+#about .bio-en {font:italic 1.16rem/1.45 Georgia,serif;max-width:54ch;opacity:.87}
+#scene-host canvas {display:block}
+html[data-portfolio-theme="workbench"] .story .hero-heading h1 {font-size:clamp(84px,10.6vw,176px)}
+html[data-portfolio-theme="workbench"] .story .hero-heading {top:14%}
+html[data-portfolio-theme="workbench"] .story .story-bottom {bottom:clamp(86px,11vh,134px)}
+html[data-portfolio-theme="workbench"] #scene-style {
+  padding:11px 16px;border:1px solid #f6edda77;background:#192a24ed;color:#f6edda;
+  min-height:44px;font-size:.81rem
+}
+.garden-label,.garden-navigation,.wabi-theme .bench-label {display:none}
+.wabi-theme .garden-label {display:inline}
+.wabi-theme .story-bottom .scroll-cue {display:none}
+.wabi-theme .garden-navigation {
+  display:flex;align-items:center;gap:16px;padding:0 16px;min-height:44px;
+  color:#323b30;background:#ebe4d5ed;border:1px solid #4b513a50;
+  font:600 .84rem/1.4 "Microsoft JhengHei",serif
+}
+.garden-navigation svg {width:56px;color:#946338}
+.garden-navigation :is(a,button) {display:flex;align-items:center;min-height:44px;white-space:nowrap}
+.garden-navigation button {border-left:1px solid #4b513a50;padding-left:14px;font:inherit;color:inherit}
+.garden-navigation :is(a,button):hover {text-decoration:underline}
+.wabi-theme .hero-copy-wabi {text-shadow:0 1px 12px #fff1db}
+.wabi-theme .hero-copy-wabi span {color:#633c20}
+.bauhaus-art:has(.scene-ready:not([data-bauhaus="ready"])) .bauhaus-poster {visibility:visible}
+.bauhaus-poster .separated,.bauhaus-art[data-exploded="true"] .assembled {display:none}
+.bauhaus-art[data-exploded="true"] .separated {display:inline}
+.part-key {
+  display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);
+  border-top:0;padding:4px 0 7px;text-align:center;font-size:.76rem;font-weight:750
+}
+.part-key svg {grid-column:1/-1;width:100%;height:31px;max-width:340px;justify-self:center}
+.part-key {padding-inline:max(0px,calc((100% - 320px)/2))}
+@media(max-width:900px){
+  #projects .filters {flex:1 0 100%}
+  .find-project {flex:1}
+  .folio-identity p {font-size:.7rem;letter-spacing:.025em}
+}
+@media(max-width:780px){
+  .folio-identity p {margin:8px 0 0;max-width:22em}
+  .folio-section-head h2::after {display:none}
+  .folio-photo .engraving {width:142%;height:117%;left:-21%;top:-8%}
+  .bauhaus-theme .folio-identity h1 {font-size:clamp(2.8rem,12vw,4.5rem)}
+  #landing .folio-actions {gap:7px}
+  #landing .folio-actions a {font-size:.8rem;padding-inline:10px}
+  #selected .folio-card p {font-size:.75rem;line-height:1.5}
+  #projects .filters {display:grid;grid-template-columns:1fr 1fr;min-width:0}
+  #projects .filters button {padding:7px 4px;font-size:.8rem}
+  #projects .filters small {font-size:.61rem}
+  .find-project input {font-size:1rem}
+  .find-project {max-width:calc(100% - 75px)}
+  html[data-portfolio-theme="workbench"] .story .hero-heading h1 {font-size:clamp(74px,21vw,108px)}
+  html[data-portfolio-theme="workbench"] .scene-controls {max-width:none}
+  html[data-portfolio-theme="workbench"] #scene-status {display:none}
+  .wabi-theme .garden-navigation {gap:12px;padding-inline:10px;font-size:.76rem}
+  .garden-navigation svg {width:35px}
+}
+@media(max-width:370px){
+  .garden-navigation svg {display:none}
+  #landing .folio-actions a {font-size:.76rem;padding-inline:7px}
+}
+@media(max-width:960px),(max-aspect-ratio:1/1) {
+  .wabi-theme .garden-navigation {margin:auto}
+  html.wabi-theme body[data-page="home"] .story-bottom {bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html.wabi-theme body[data-page="home"] #scene-host .garden-fallback {display:block}
+}
+
+@media(max-width:780px) {
+  html[data-portfolio-theme="workbench"] .motion-dock .journey-label,
+  html[data-portfolio-theme="workbench"] .motion-dock .journey-meter {display:none}
+  html[data-portfolio-theme="workbench"]:not(.motion-reduced) .story .story-sticky {min-height:0;height:100svh}
+  html[data-portfolio-theme="workbench"]:not(.motion-reduced) .story .hero-heading {top:4%}
+  html[data-portfolio-theme="workbench"] .story .scroll-cue {min-height:44px}
+  html[data-portfolio-theme="workbench"] .motion-dock {left:50%;padding:3px}
+}
+.museum-route {grid-template-columns:repeat(9,minmax(0,1fr))}
+.museum-route .waypoint {position:absolute;top:-10px;left:0;width:34px;height:18px;color:#f6d291}
+.museum-route button::before {display:none}
+.museum-route button:is(:hover,:focus-visible,[aria-current]) .waypoint {color:#fff}
+@media(max-width:780px){.museum-route .waypoint {width:20px;left:calc(50% - 10px)}}
+
+.static-optics {display:none}
+html.motion-reduced[data-portfolio-theme="workbench"] .static-optics {
+  display:block;width:min(66vw,300px);margin:0 auto
+}
+html.motion-reduced[data-portfolio-theme="workbench"] .story .story-sticky {padding-block:16px}
+html.motion-reduced[data-portfolio-theme="workbench"] .story-panel {padding-block:10px}
+html.motion-reduced[data-portfolio-theme="workbench"] .hero-copy {margin:0}
+html.motion-reduced[data-portfolio-theme="workbench"] .hero-copy br {display:none}
+html.motion-reduced .motion-dock {display:none}
+html.motion-reduced[data-portfolio-theme="workbench"] .story .story-bottom {bottom:auto}
+@media(max-width:780px) {
+  html[data-portfolio-theme="workbench"]:not(.motion-reduced) .story .hero-copy {bottom:calc(148px + 10svh)!important}
+  html[data-portfolio-theme="workbench"]:not(.motion-reduced) .story .hero-copy br {display:none}
+  html[data-portfolio-theme="workbench"]:not(.motion-reduced) .story .hero-copy p {white-space:nowrap;font-size:17px}
+  html[data-portfolio-theme="workbench"]:not(.motion-reduced) .story .story-bottom {bottom:calc(92px + 8svh)}
+  html[data-portfolio-theme="workbench"] .motion-dock {bottom:8px}
+  html[data-portfolio-theme="workbench"] .story .hero-heading h1 {margin-top:8px}
+  #landing .folio-summary {grid-column:1/-1}
+}
+@media(max-width:370px){
+  html[data-portfolio-theme="workbench"] .story .hero-heading h1 {font-size:60px}
+  html[data-portfolio-theme="workbench"] .story .hero-heading .eyebrow {font-size:8px}
+}
+
+.wabi-theme .story:has(#scene-host:not(.scene-ready)) #garden-motion {display:none}
+@media (max-width:360px) {
+  .museum-exhibition[data-mode="exhibit"] .museum-desk {
+    grid-template-columns:minmax(0,1fr);gap:4px;bottom:8px
+  }
+  .museum-exhibition[data-mode="exhibit"] .museum-speech {grid-area:1/1;min-height:0}
+  .museum-exhibition[data-mode="exhibit"] .museum-controls {justify-content:center;gap:14px}
+  .museum-exhibition[data-mode="exhibit"] .museum-info {
+    flex-direction:row;align-items:center;justify-content:space-between;gap:6px
+  }
+  .museum-exhibition[data-mode="exhibit"] .museum-info :is(a,button) {min-height:34px}
+  .museum-theatre .museum-skip:link,.museum-theatre .museum-skip:visited {top:72px}
+  .museum-exhibition[data-mode="exhibit"] .museum-navigation {bottom:192px}
+}

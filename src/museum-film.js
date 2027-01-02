@@ -19,8 +19,8 @@ export function createFilm(video, onArrival, onError) {
       scene === 'foyer' || (scene === 'route' && !station)
         ? 'foyer'
         : 'still-' + (scene === 'route' ? station - 1 : station);
-    video.poster = root + prefix + poster + '.webp';
-    video.src = root + prefix + clip + '.mp4' + (scene === 'foyer' ? '' : '?v=' + museumMediaRevision);
+    video.poster = root + prefix + poster + '.webp?v=' + museumMediaRevision;
+    video.src = root + prefix + clip + '.mp4?v=' + museumMediaRevision;
     if (time > 0) video.currentTime = time;
     sync();
   }

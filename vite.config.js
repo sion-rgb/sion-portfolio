@@ -20,7 +20,9 @@ export default defineConfig({
         }
         return html.replace(/<!-- portfolio:(\w+) -->/g, (_, key) => {
           if (typeof values[key] !== 'string') throw new Error('Unknown portfolio content: ' + key);
-          return values[key];
+          // Vite prefixes public image and SVG URLs during its HTML pass.
+          // Keep ordinary anchors (including CV downloads) on the configured base.
+          return values[key].replaceAll(base + 'assets/', '/assets/');
         });
       }
     }

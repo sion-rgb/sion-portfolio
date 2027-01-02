@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="currentColor">
+  <defs>
+    <g id="reticle" stroke-width="1.5"><path d="M200 0v29m0 262v29M30 160h35m270 0h35"/><path d="M200 18v11m0 262v11M58 160h11m262 0h11" transform="rotate(45 200 160)"/></g>
+    <path id="tide" d="M12 229q44-21 88 0t88 0t88 0t88 0"/>
+  </defs>
+  <symbol id="workbench" viewBox="0 0 400 320" fill="none" stroke="currentColor">
+    <circle cx="200" cy="160" r="151" stroke-dasharray="1 7" stroke-width="6"/>
+    <circle cx="200" cy="160" r="142"/><circle cx="200" cy="160" r="131"/>
+    <use href="#reticle"/><use href="#reticle" transform="rotate(30 200 160)"/><use href="#reticle" transform="rotate(-30 200 160)"/>
+    <path d="M23 66V36h30m292 0h30v30M23 254v30h30m292 0h30v-30" stroke-width="2"/>
+  </symbol>
+  <symbol id="wabi" viewBox="0 0 400 320" stroke="currentColor" fill="none">
+    <circle cx="235" cy="142" r="128"/><circle cx="235" cy="142" r="120"/>
+    <path d="M5 193q94-94 133-74t90 0q38-22 57-7l106 74M20 211q65-42 136-40t111-26l103 49"/>
+    <use href="#tide"/><use href="#tide" y="10"/><use href="#tide" y="20"/><use href="#tide" y="30"/>
+  </symbol>
+  <symbol id="bauhaus" viewBox="0 0 400 320" fill="none" stroke="currentColor" stroke-width="2">
+    <path fill="#1434b6" stroke="none" d="M48 60h102v218H48z"/>
+    <path fill="#f1b608" stroke="none" d="M200 280 378 66v214Z"/>
+    <circle cx="265" cy="107" r="93" fill="#bd291c" stroke="none"/>
+    <path d="M18 105h380M48 12v288m305-288v288M18 278h380"/>
+  </symbol>
+  <symbol id="museum" viewBox="0 0 400 320" fill="none" stroke="currentColor">
+    <path d="M30 302V151a170 135 0 0 1 340 0v151M42 302V151a158 123 0 0 1 316 0v151M54 302V151a146 111 0 0 1 292 0v151M7 302h386M7 310h386"/>
+    <path d="M20 150h360M30 158h340M200 16v119M75 60l118 84M325 60l-118 84M45 95l148 49M355 95l-148 49"/>
+  </symbol>
+  <symbol id="ripples" viewBox="0 0 94 28" fill="none" stroke="currentColor" stroke-width="1.2">
+    <path d="M2 15Q18-2 35 15T68 15Q82 0 92 10M2 21Q18 4 35 21T68 21Q82 6 92 16"/>
+    <circle cx="51" cy="9" r="7" fill="currentColor" stroke="none"/>
+  </symbol>
+</svg>

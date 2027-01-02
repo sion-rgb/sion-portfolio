@@ -1,14 +1,14 @@
 import { mochi, profile, union } from './portfolio-profile.js';
 
 export const creativeWorks = [
-  { id:union.id, domain:'growth', title:union.title, summary:union.summary, casePage:'union', image:'union-video.jpg', alt:'Union Design HK 訪問影片的作品集截圖', imageSource:'Visual Portfolio，第 2 頁' },
+  { id:union.id, domain:'growth', title:union.title, tags:['YouTube','SEO','WordPress','品牌影音'], summary:union.summary, casePage:'union', image:'union-video.jpg', alt:'Union Design HK 訪問影片的作品集截圖', imageSource:'Visual Portfolio，第 2 頁' },
   { id:'figma', domain:'growth', title:'Money Plaza｜金融服務介面', image:'figma-design.jpg', alt:'Money Plaza 的 Figma 網頁及手機介面設計作品', description:'用 Figma 規劃金融服務網頁、手機介面及推廣頁面的閱讀流程。', link:'https://www.youtube.com/watch?v=G3AnItEzVv4', linkLabel:'查看影音作品', imageSource:'Visual Portfolio，第 4–6 頁' },
   { id:'cell', domain:'creative', title:'Cell Medical Beauty｜品牌動態', image:'cell-motion.jpg', alt:'Cell Medical Beauty 社交媒體動畫的作品集圖片', description:'按不同社交平台製作醫學美容品牌視覺、動畫與短片。', link:'https://youtube.com/shorts/mCuYoCHadlU', linkLabel:'查看動畫作品', imageSource:'Visual Portfolio，第 3–4 頁' },
   { id:'studio', domain:'creative', title:'Raymond Wong Studio｜攝影協作', image:'studio-film.jpg', alt:'Raymond Wong Studio 食物攝影教學影片的作品集圖片', description:'參與食物攝影教學的拍攝、記錄與影片製作。PDF 亦收錄 Pegasus Studio HK、HQ Hair Therapy 與畢業攝影作品。', link:'https://www.youtube.com/watch?v=1qILJE3MsP0', linkLabel:'查看教學影片', imageSource:'Visual Portfolio，第 7–12 頁' }
 ];
 
 export const projects = [
-  { id:mochi.id, title:mochi.title, category:'tools', image:mochi.image, imageSource:mochi.imageSource, alt:mochi.alt, summary:mochi.summary, casePage:'mochi', storeStatus:mochi.status, version:mochi.version },
+  { id:mochi.id, title:mochi.title, tags:['AI','雙主持','Viseme','MCP','字幕','MP4'], category:'tools', image:mochi.image, imageSource:mochi.imageSource, alt:mochi.alt, summary:mochi.summary, casePage:'mochi', storeStatus:mochi.status, version:mochi.version },
   { id:'sakura-walk', title:'Sakura Walk', subtitle:'在櫻花下，慢一點。', category:'games', image:'sakura-hanami-night.webp', imageSource:'Sion Ng 提供 · 花見篇月夜畫面', alt:'Sakura Walk 月夜開場，Haruka 和 Walker 站在櫻花大道與朱橋旁', description:'Three.js 櫻花陪伴散步體驗。花見篇加入河畔朱橋、涼亭和水面倒影，也更新了兩位角色的面貌與髮型。可自由切換第一／第三人稱、日夜氛圍及畫質。', tags:['Three.js','TypeScript','WebGL'], demo:'https://sion-rgb.github.io/sakura-walk/' },
   { id:'victoria-harbour-walk', title:'維港漫步 V5', subtitle:'沿海旁，由尖東行到天星碼頭。', category:'games', image:'harbour-walk-night.webp', imageSource:'Sion Ng 提供 · 星光大道夜景', alt:'維港漫步的星光大道夜景，海濱步道、街燈與港島天際線', description:'15 站 Three.js 海濱漫步體驗。V5 加入自由探索、粵語與英語導賞、雙語字幕與相機取景。可由尖東沿星光大道、文化中心和鐘樓走到天星碼頭。', tags:['Three.js','香港','互動漫步'], demo:'https://sion-rgb.github.io/victoria-harbour-walk/?stop=9&time=night&walk=free', version:'V5', stops:15 },
   { id:'meilin-desktop-pet', title:'莓鈴桌面寵物', subtitle:'在桌面上，陪你打個招呼。', category:'games', image:'meilin-hello.gif', stillImage:'meilin-still.webp', imageSource:'莓鈴桌面寵物 GitHub 原始動畫', alt:'莓鈴桌面寵物揮手動畫', description:'Windows 桌面草莓少女寵物，會揮手、害羞、跳舞、散步和小睡，也會以日語回應觸碰與拖動。語音、音效和動畫均隨 Windows 版本提供。', tags:['Windows','Desktop Pet','Animation'], links:[{label:'下載 Windows 版',url:'https://github.com/sion-rgb/meilin-desktop-pet/releases/tag/v1.2.0'}] },
@@ -31,7 +31,7 @@ export const projects = [
 export const experience = [
   { date:profile.roleSince+' 起 · 依履歷', company:profile.company, title:profile.roleEn, cn:profile.roleCn, description:'管理品牌頻道、網站與社交媒體製作。', project:union.id },
   { date:'2023.02 — 2023.08', company:'Cell Medical Beauty', title:'Multimedia Editor', cn:'多媒體編輯', description:'協調品牌內容的拍攝與後期製作。', project:'cell' },
-  { date:'2020.04 — 2023.02', company:'Money Plaza (Hong Kong) Limited', title:'Digital Marketing Manager', cn:'數碼行銷經理', description:'負責 SEO、Google Ads、Landing Page 及金融服務推廣影音。' },
+  { date:'2020.04 — 2023.02', company:'Money Plaza (Hong Kong) Limited', title:'Digital Marketing Manager', cn:'數碼行銷經理', description:'負責 SEO、Google Ads、推廣頁面及金融服務影音。', project:'figma' },
   { date:'2017.07 — 2020.02', company:'HQ Hair Therapy', title:'Marketing Accountant & Specialist', cn:'行銷企劃與素材製作', description:'涵蓋社群經營、SEO 文章、EDM、平面設計、影片拍攝及網頁介面。' },
   { date:'2015.01 — 2017.07', company:'Ming Tat Hong Hardware Supplier Co., Ltd.', title:'Senior Graphic Designer & IT Support', cn:'高級平面設計師兼 IT 支援', description:'企業視覺、B2B 產品型錄及商業產品攝影，兼顧官網與 Alibaba 後台管理。2016.08 起轉兼職。' },
   { date:'2013 — 2016 · 兼職', company:'Raymond Wong Studio', title:'Photographic Assistant', cn:'攝影助理', description:'攝影協作、拍攝記錄與製作支援。資料來源：Visual Portfolio。' }
@@ -59,9 +59,9 @@ const harbourProject = projects.find(project => project.id === 'victoria-harbour
 const pixelProject = projects.find(project => project.id === 'pixel-media-toolbox');
 export const featuredWorks = [
   { id:mochi.id, proof:mochi.summary, cover:'mochi/demo-small.webp' },
-  { id:harbourProject.id, proof:'公開 '+harbourProject.stops+' 站粵英導賞。' },
+  { id:harbourProject.id, proof:'沿海旁探索 '+harbourProject.stops+' 站，提供粵英語音導賞。' },
   { id:union.id, proof:union.summary },
-  { id:pixelProject.id, proof:'Windows '+pixelProject.version+' 版已公開。' }
+  { id:pixelProject.id, cover:'collection/pixel.svg', proof:'轉檔、字幕與 OCR，Windows '+pixelProject.version+' 已發布。' }
 ];
 
 export const exhibitPreviews = [

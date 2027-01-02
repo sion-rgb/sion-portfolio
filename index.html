@@ -45,7 +45,8 @@
 
     <section id="projects" class="projects-section section-shell">
       <header class="brand-section-heading"><h2>作品索引</h2><div class="project-index-links"><a href="#lab">展品星圖 ↗</a></div></header>
-      <div class="project-toolbar" hidden><div class="filters" role="group" aria-label="篩選作品"><button type="button" data-filter="all" aria-pressed="true">全部 <small lang="en">All</small></button><!-- portfolio:filters --></div><span id="project-count" aria-live="polite"><!-- portfolio:count --> 件作品</span></div>
+      <div class="project-toolbar" hidden><div class="filters" role="group" aria-label="篩選作品"><button type="button" data-filter="all" aria-pressed="true">全部 <small lang="en">All</small></button><!-- portfolio:filters --></div><label class="find-project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" id="project-search" aria-label="搜尋作品" placeholder="搜尋名稱、技術或用途" aria-controls="project-grid"></label><span id="project-count" aria-live="polite"><!-- portfolio:count --> 件作品</span></div>
+      <p id="empty-result" hidden>找不到符合的作品。<button type="button">清除搜尋及分類</button></p>
       <div id="project-grid" class="project-index"><!-- portfolio:index --></div>
       <a class="text-link project-sources" href="<!-- portfolio:sourcesPath -->">資料來源 ↗</a>
     </section>
@@ -128,22 +129,25 @@
       <div class="bauhaus-hero section-shell">
         <div class="bauhaus-copy">
           <h1 role="heading" aria-level="2" aria-label="包浩斯工業">BAU<br> HAUS<span>.</span></h1>
-          <p class="bauhaus-intro">拆開構件，觀察各部件如何扣合。</p>
+          <p class="bauhaus-intro">沿光軸拆開鏡組，查看鎖環與支架如何扣合。</p>
           <div class="bauhaus-actions"><a href="#projects">瀏覽作品 <span aria-hidden="true">↓</span></a></div>
         </div>
         <figure class="bauhaus-figure">
           <div class="bauhaus-art">
-            <div class="bauhaus-plate" aria-hidden="true"><span>圖 01</span><span>FORM / FUNCTION</span></div>
-            <svg class="bauhaus-poster" viewBox="0 0 600 460" aria-hidden="true">
-              <ellipse cx="306" cy="364" rx="208" ry="39" fill="#131521" opacity=".12"/>
-              <path d="M93 331 449 331 511 364 152 364Z" fill="#22252d"/><path d="M152 364h359v18H152z" fill="#121417"/>
-              <path d="M127 333V175l108-60v218Z" fill="#1638b9"/><path d="M127 175l108-60 19 10-109 61Z" fill="#4569ee"/>
-              <path d="M400 335V166l79 169Z" fill="#f4bf23"/><path d="M400 335V166l-18 9v160Z" fill="#b37a00"/>
-              <g class="poster-wheel"><circle cx="300" cy="227" r="99" fill="#981a15"/><circle cx="286" cy="216" r="99" fill="#d92820"/><circle cx="286" cy="216" r="29" fill="#c9ccd1"/><circle cx="286" cy="216" r="13" fill="#22252d"/></g>
-              <g class="poster-cap"><circle cx="343" cy="242" r="47" fill="#141619"/><circle cx="333" cy="237" r="47" fill="#a2a6ad"/><circle cx="333" cy="237" r="16" fill="#353942"/></g>
+            <div class="bauhaus-plate" aria-hidden="true"><span>圖 01</span><span>OPTICS / 04</span></div>
+            <svg class="bauhaus-poster" viewBox="0 0 600 420" aria-hidden="true">
+              <use class="assembled" href="/assets/collection/assembly.svg#closed"/>
+              <use class="separated" href="/assets/collection/assembly.svg#open"/>
             </svg>
           </div>
-          <figcaption><span><strong>構件研究</strong> · 形態與功能</span><button id="bauhaus-assembly" type="button" aria-pressed="false">拆解構件 <span aria-hidden="true">＋</span></button><button id="bauhaus-motion" type="button" aria-pressed="false">暫停動態</button></figcaption>
+          <div class="part-key" aria-label="由鏡頭前端至底座">
+            <svg viewBox="0 0 320 34" role="img" aria-label="鏡組、調焦輪、鎖環、支架，光軸由左至右">
+              <path d="M9 17H311m-6-5 6 5-6 5" stroke="currentColor" fill="none" stroke-dasharray="2 3"/>
+              <g stroke-width="4" fill="var(--paper)"><ellipse cx="40" cy="17" rx="6" ry="9" stroke="#252932"/><ellipse cx="120" cy="17" rx="8" ry="12" stroke="#c82620"/><ellipse cx="200" cy="17" rx="8" ry="11" stroke="#e7a300"/><path d="M270 29V6h20v23" stroke="#1939af"/></g>
+            </svg>
+            <span>鏡組</span><span>調焦輪</span><span>鎖環</span><span>支架</span>
+          </div>
+          <figcaption><span><strong>光學模組</strong> · 4 組構件</span><button id="bauhaus-assembly" type="button" aria-pressed="false">拆解構件 <span aria-hidden="true">＋</span></button><button id="bauhaus-motion" type="button" aria-pressed="false">暫停動態</button></figcaption>
         </figure>
       </div>
       <div class="story-sticky">
@@ -157,14 +161,15 @@
         </div>
         <div class="story-panels">
           <article class="story-panel active" data-chapter="0">
-            <div class="hero-heading"><p class="eyebrow">THE CREATIVE WORKBENCH</p><h1 role="heading" aria-level="2" aria-label="Sion 創作工作台">SION<span class="hero-asterisk" aria-hidden="true">✳</span></h1></div>
-            <div class="hero-copy"><p class="hero-copy-original">拆開鏡頭，<br>查看<span>光圈</span>。</p><p class="hero-copy-wabi">沿住水面，<br>看石庭<span>倒影</span>。</p></div>
+            <div class="hero-heading"><p class="eyebrow"><span class="bench-label">CREATIVE WORKBENCH</span><span class="garden-label">水庭 · WABI-SABI</span></p><h1 role="heading" aria-level="2" aria-label="Sion 創作工作台">SION<span class="hero-asterisk" aria-hidden="true">✳</span></h1></div>
+            <svg class="static-optics" viewBox="0 0 500 500" role="img" aria-label="九葉光圈正面圖"><use href="#optic-lens"/></svg>
+            <div class="hero-copy"><p class="hero-copy-original">拆開鏡頭，<br>查看<span>光圈</span>。</p><p class="hero-copy-wabi">沿水岸，<br>看石燈<span>倒影</span>。</p></div>
           </article>
           <article id="intro" class="story-panel" data-chapter="1"><div class="chapter-heading"><h2>構件</h2></div><div class="chapter-copy"><p>拖曳鏡頭，從側面觀察鏡筒。</p></div></article>
           <article class="story-panel" data-chapter="2"><div class="chapter-heading"><h2>拆解</h2></div><div class="chapter-copy"><p>沿鏡軸拆開葉片與鏡組。</p></div></article>
           <article class="story-panel" data-chapter="3"><div class="chapter-heading"><h2>展品</h2></div><div class="chapter-copy"><a class="text-link" href="#projects">前往作品 ↗</a></div></article>
         </div>
-        <div class="story-bottom"><a class="scroll-cue" href="#work"><span class="scroll-arrow" aria-hidden="true">↓</span><span>瀏覽展品</span></a><div class="scene-controls"><button id="scene-style" aria-pressed="false" aria-label="切換鏡頭拆解模式">拆解鏡頭 ＋</button><button id="scene-motion" aria-pressed="false" aria-label="暫停自動動畫">暫停 Ⅱ</button><span id="scene-status" aria-live="polite">拖曳鏡頭，換個角度。</span></div></div>
+        <div class="story-bottom"><div class="garden-navigation"><svg aria-hidden="true" viewBox="0 0 94 28"><use href="/assets/collection/atlas.svg#ripples"/></svg><a href="#project-sakura-walk">櫻花小路</a><a href="#project-victoria-harbour-walk">維港漫步</a><button id="garden-motion" type="button">暫停水面</button></div><a class="scroll-cue" href="#work"><span class="scroll-arrow" aria-hidden="true">↓</span><span>瀏覽展品</span></a><div class="scene-controls"><button id="scene-style" aria-pressed="false" aria-label="切換鏡頭拆解模式">拆解鏡頭 ＋</button><button id="scene-motion" aria-pressed="false" aria-label="暫停自動動畫">暫停 Ⅱ</button><span id="scene-status" aria-live="polite">拖曳鏡頭，換個角度。</span></div></div>
         <nav class="chapter-nav" aria-label="互動序章章節"><button data-jump="0" aria-label="創作工作台" aria-current="step"><span>00</span></button><button data-jump="1" aria-label="構件"><span>01</span></button><button data-jump="2" aria-label="拆解"><span>02</span></button><button data-jump="3" aria-label="展品"><span>03</span></button><i class="chapter-progress" aria-hidden="true"></i></nav>
       </div>
     </section>
@@ -182,13 +187,13 @@
       <details><summary>資料來源與授權</summary>
         <p>工作經歷及 UNION 頻道數據來自 Sion_Ng_Premium_Executive_CV.pdf。商業作品及肖像來自原始 Visual Portfolio。各案例的參考資料、版本和授權收錄於 <a href="<!-- portfolio:manifestPath -->">來源清單</a>。</p>
         <p>《維港漫步》使用香港地政總署三維地圖。夜景照片由 Abdul Baqi 拍攝，採用 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>。<a href="https://github.com/sion-rgb/victoria-harbour-walk#%E5%9C%96%E7%89%87%E6%9D%90%E8%B3%AA%E5%8F%8A%E6%8E%88%E6%AC%8A" target="_blank" rel="noopener">維港素材來源 ↗</a></p>
-        <p>工作台的鏡頭、菲林、設計卡和程式符號為本站原創視覺。互動排版參考 <a href="https://oryzo.ai/" target="_blank" rel="noopener">Oryzo by Lusion</a>。</p>
+        <p>四款展覽的鏡組、石燈與木棧道、調焦模組及展櫃均為原創 BOB 模型。互動排版參考 <a href="https://oryzo.ai/" target="_blank" rel="noopener">Oryzo by Lusion</a>。</p>
       </details>
     </section>
     </main>
   <footer id="contact" class="site-footer section-shell" aria-label="聯絡 Sion Ng">
     <a class="wordmark" href="#landing" aria-label="Sion Ng 首頁">SION ✳</a>
-    <div class="onepage-contact"><h2>聯絡 Sion Ng</h2><p><a href="mailto:sion@live.hk">sion@live.hk</a> · <a href="https://www.linkedin.com/in/sionbarzahd/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://wa.me/85265006072" target="_blank" rel="noopener">WhatsApp ↗</a> · <a href="https://github.com/sion-rgb" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://www.youtube.com/user/loverhappy" target="_blank" rel="noopener">YouTube ↗</a></p><small>© 2027 Sion Ng. Creative Workbench.</small></div>
+    <div class="onepage-contact"><h2>聯絡 Sion Ng <small lang="en">Contact</small></h2><p><a href="mailto:sion@live.hk">sion@live.hk</a> · <a href="https://www.linkedin.com/in/sionbarzahd/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://wa.me/85265006072" target="_blank" rel="noopener">WhatsApp ↗</a> · <a href="https://github.com/sion-rgb" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://www.youtube.com/user/loverhappy" target="_blank" rel="noopener">YouTube ↗</a></p><small>© 2027 Sion Ng. Creative Workbench.</small></div>
     <div><a href="<!-- portfolio:sourcesPath -->">資料來源</a><a href="#landing">回到頂部 ↑</a></div>
   </footer>
   <dialog id="work-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="關閉作品詳情">×</button><div id="dialog-content"></div></dialog>

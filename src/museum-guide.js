@@ -29,12 +29,17 @@ export async function loadGuide(parent, onProgress) {
   parent.updateWorldMatrix(true, true);
   for (const joint of vrm.springBoneManager?.joints ?? []) {
     joint.center = parent;
-    if (!joint.bone.name.includes('Hair')) {
+    if (joint.bone.name.includes('Hair')) {
+      joint.settings.dragForce = .56;
+      joint.settings.stiffness = Math.max(1.25,joint.settings.stiffness);
+    } else {
       joint.settings.dragForce = 0.72;
       joint.settings.stiffness = Math.max(joint.settings.stiffness, 1.6);
     }
   }
   vrm.springBoneManager?.reset();
+  const previous = parent.position.clone();
+  let heading = parent.rotation.y;
   const hips = bones.hips.position.clone();
   const upper = bones.leftLowerLeg.position.length();
   const lower = bones.leftFoot.position.length();
@@ -86,12 +91,12 @@ export async function loadGuide(parent, onProgress) {
         side + 'UpperArm',
         0.35 * step - 0.24 * present - 0.24 * greet,
         dir * 0.06,
-        -dir * (1.33 - 0.94 * present - 0.59 * greet)
+        -dir * (1.32 - 0.83 * present - 0.59 * greet)
       );
       rotate(
         side + 'LowerArm',
         -0.06 - 0.25 * present,
-        dir * (-0.22 - 0.32 * present - 0.18 * greet),
+        dir * (-0.29 - 0.35 * present - 0.18 * greet),
         dir * (0.07 + 0.35 * present + (1.89 + 0.11 * Math.sin(5.4 * clock)) * greet)
       );
       rotate(
@@ -127,6 +132,15 @@ export async function loadGuide(parent, onProgress) {
     vrm.expressionManager.setValue('blink', reduced ? 0 : Math.max(0, 1 - Math.abs(blink - 0.15) / 0.11));
     vrm.expressionManager.setValue('happy', welcome ? 0.16 : 0.085);
     parent.updateWorldMatrix(true, false);
+    // A direct station jump must not inject a full corridor's velocity
+    // into the hair or the dress. Rebase springs after the pose change.
+    if (previous.distanceToSquared(parent.position) > .25 || Math.abs(heading-parent.rotation.y) > .78) {
+      vrm.humanoid.update();
+      vrm.scene.updateMatrixWorld(true);
+      vrm.springBoneManager?.reset();
+    }
+    previous.copy(parent.position);
+    heading = parent.rotation.y;
     vrm.update(Math.min(dt, 0.05));
   };
 }

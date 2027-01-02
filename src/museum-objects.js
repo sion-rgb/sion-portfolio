@@ -13,7 +13,7 @@ export function makeStudies({ solid, box, brass, dark, lightStrip, glass, orbit,
   const bronze = new T.TorusGeometry(1, 0.09, 12, 48);
   return function study(bay, index) {
     const obj = new T.Group();
-    obj.position.set(-1.9, 0.94, 0.54);
+    obj.position.set(-1.9, 0.931, 0.54);
     bay.add(obj);
     const ring = (geo, mat, x, y, z, r) => solid(obj, geo, mat, x, y, z, r, r, r);
     const disc = (mat, x, y, z, r, d) => {
@@ -30,6 +30,11 @@ export function makeStudies({ solid, box, brass, dark, lightStrip, glass, orbit,
         break;
       }
       case 1: {
+        for (const x of [-.19,.17]) solid(obj,cylinder,brass,x,.34,0,.034,.04,.034);
+        for (let k=0;k<16;k++) {
+          const a=k*Math.PI/8;
+          box(obj,brass,Math.cos(a)*.118,.16+Math.sin(a)*.118,.187,.009,.009,.04);
+        }
         box(obj, dark, 0, 0.16, 0, 0.51, 0.32, 0.21);
         box(obj, brass, 0, 0.282, 0, 0.515, 0.066, 0.22);
         box(obj, dark, 0, 0.339, 0, 0.174, 0.076, 0.161);
@@ -60,12 +65,13 @@ export function makeStudies({ solid, box, brass, dark, lightStrip, glass, orbit,
         break;
       }
       case 3: {
+        for (let k=0;k<3;k++) box(obj,dark,-.085+.083*k,.406,.1,.066,.012,.028).rotation.y=1.12;
         for (let k = 0; k < 5; k++) {
           const layer = box(
             obj,
             [brass, enamel, dark, brass, enamel][k],
             0,
-            0.04 + k * 0.084,
+            0.04 + k * 0.08,
             0,
             0.43,
             0.08,
@@ -169,6 +175,7 @@ export function makeStudies({ solid, box, brass, dark, lightStrip, glass, orbit,
         );
       }
     }
-    obj.rotation.y = 0.31;
+    if (index === 0) solid(obj,cylinder,brass,0,.012,0,.093,.024,.093);
+    obj.rotation.y = index === 5 ? .15 : .24;
   };
 }

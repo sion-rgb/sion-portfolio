@@ -1,0 +1,28 @@
+# Sion Ng / 2027 collection. Metres, Z up, front toward -Y.
+units("m")
+preview_angle = 0
+# Fluted rosewood cabinet with recessed reveal, stepped shoe and brass display lip.
+wide = 0
+w = 1.42 if wide else 0.68
+d = 0.97 if wide else 0.68
+n = 34 if wide else 15
+def slab(width,depth,h,z,r) = box(width,depth,h,z0=z) | bevel(vertical,r,segs=4)
+shoe = slab(w-.06,d-.06,.065,0,.034) | mat(color="#232123",roughness=.46)
+skirt = slab(w-.025,d-.025,.026,.065,.035) | mat(color="#b88952",metallic=.59,roughness=.32)
+cabinet = slab(w-.06,d-.06,.738,.091,.025) | mat(color="#382b29",roughness=.64)
+flutes = box(.015,.014,.738,at=[((i-(n-1)/2)*(w-.16)/(n-1),s*(d/2-.023),.46) for i in range(n) for s in (-1,1)]) | bevel(vertical,.004,segs=2) | mat(color="#926044",roughness=.48)
+pilasters = box(.018,.018,.738,at=[(s*(w/2-.021),t*(d/2-.09),.46) for s in (-1,1) for t in (-1,1)]) | mat(color="#bf9258",metallic=.64,roughness=.34)
+lid = slab(w-.024,d-.024,.037,.829,.024) | mat(color="#29272b",roughness=.43)
+reveal = slab(w-.04,d-.04,.012,.866,.02) | mat(color="#ffce84",roughness=.32)
+lip = slab(w,d,.032,.878,.025) | mat(color="#bc8f57",metallic=.65,roughness=.29)
+velvet = slab(w-.023,d-.023,.02,.91,.02) | mat(color="#203639",roughness=.91)
+plate = box(.458,.018,.166,at=(0,-d/2+.008,.629)) | bevel(vertical,.006,segs=2) | mat(color="#ca9c62",metallic=.42,roughness=.34)
+enamel = box(.436,.005,.146,at=(0,-d/2-.0035,.629)) | mat(color="#13282d",roughness=.4)
+rivets = cyl(.006,.004,axis="y",at=[(x,-d/2-.008,.629) for x in (-.202,.202)],segs=10) | mat(color="#e4b97b",metallic=.5)
+assert grounded(shoe)
+assert bbox(velvet)[1][2] == .93
+world(top="#f8efde",horizon="#ced4de",bottom="#504739",strength=0.47)
+light("area",at=(-2,-3,4),look=(0,0,.46),power=320,size=2.8)
+light("area",at=(3,2,3),look=(0,0,.46),power=415,size=2.2,color="#ffe4c1")
+camera(((1.27,-2.9,1.58) if wide else (.87,-1.96,1.23)) if preview_angle == 0 else ((-2.85,-1.54,1.65) if wide else (-1.97,-.94,1.26)), (0,0,.46),fov=35)
+render(size=(840,680),spp=24,tonemap=aces)

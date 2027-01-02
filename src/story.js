@@ -10,6 +10,7 @@ export function initStory({selectFeature}){
   const panels=[...document.querySelectorAll('[data-chapter]')],jumps=[...document.querySelectorAll('[data-jump]')];
   const motion=document.querySelector('#scene-motion'),style=document.querySelector('#scene-style'),status=document.querySelector('#scene-status');
   const art=document.querySelector('.bauhaus-art'),assemblyControl=document.querySelector('#bauhaus-assembly'),industrialMotion=document.querySelector('#bauhaus-motion');
+  const gardenMotion=document.querySelector('#garden-motion');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const shortScreen=matchMedia('(max-height:480px)');
   root.classList.add('enhanced','journey');host.dataset.renderer='css-depth';
@@ -58,6 +59,9 @@ export function initStory({selectFeature}){
   function controls(){
     root.classList.toggle('motion-paused',paused);root.classList.toggle('motion-reduced',reduced.matches);
     motion.disabled=reduced.matches;motion.setAttribute('aria-pressed',String(paused));motion.textContent=reduced.matches?'減少動態 ✓':paused?'播放動態 ▷':'暫停動態 Ⅱ';motion.setAttribute('aria-label',reduced.matches?'已依系統設定減少動態':paused?'播放全頁自動動態':'暫停全頁自動動態');
+    gardenMotion.disabled=reduced.matches;
+    gardenMotion.setAttribute('aria-pressed',String(paused));
+    gardenMotion.textContent=reduced.matches?'靜態石庭':paused?'播放水面':'暫停水面';
     industrialMotion.disabled=reduced.matches;industrialMotion.setAttribute('aria-pressed',String(paused));industrialMotion.textContent=reduced.matches?'減少動態':paused?'播放動態':'暫停動態';
     style.setAttribute('aria-pressed',String(disassembled));style.textContent=disassembled?'組合鏡頭 −':'拆解鏡頭 ＋';
     status.textContent=reduced.matches?'減少動態 · 作品全部展開':'拖曳鏡頭，換個角度。';
@@ -101,7 +105,7 @@ export function initStory({selectFeature}){
     const segment=Math.min(2,Math.floor(p)),t=p-segment,a=poses[segment],b=poses[segment+1];
     const baseDiameter=mobile?Math.min(w*(h<=700?.66:.77),500):Math.min(w*.42,570);
     const targets=[
-      {x:mobile?.51:.49,y:mobile?.48:.55,d:baseDiameter,opacity:1,rx:mix(a.rx,b.rx,t),ry:mix(a.ry,b.ry,t),scale:mix(a.scale,b.scale,t),explode:mix(a.explode,b.explode,t)},
+      {x:mobile?.51:.49,y:mobile?(h<=700?.51:.48):.55,d:baseDiameter,opacity:1,rx:mix(a.rx,b.rx,t),ry:mix(a.ry,b.ry,t),scale:mix(a.scale,b.scale,t),explode:mix(a.explode,b.explode,t)},
       {x:mobile?.52:.68,y:.43,d:mobile?Math.min(w*.47,220):Math.min(w*.28,410),opacity:1,rx:.1,ry:-.28+studioState.studioMode*.26,scale:1,explode:studioState.studioMode===2?.7:.08},
       {x:.86,y:.28,d:mobile?150:260,opacity:.28,rx:.4,ry:-.4,scale:1,explode:.3},
       {x:.89,y:.22,d:mobile?130:240,opacity:.35,rx:.2,ry:1.1,scale:1,explode:.85}
@@ -116,7 +120,7 @@ export function initStory({selectFeature}){
     host.style.opacity=String(opacity);
     world.style.setProperty('--lens-x',`${state.centerX*100}%`);world.style.setProperty('--lens-y',`${state.centerY*100}%`);world.style.setProperty('--lens-size',`${state.diameter}px`);
     world.style.setProperty('--scene-tilt',`${state.rx*180/Math.PI}deg`);world.style.setProperty('--scene-turn',`${state.ry*180/Math.PI}deg`);world.style.setProperty('--scene-scale',String(state.scale));world.style.setProperty('--explode',String(state.explode));world.style.setProperty('--scene-y',`${Math.sin(time*.4)*3}px`);
-    if(studioVisible&&(!reduce||flat))graphics?.render(state);
+    if(studioVisible&&(!reduce||theme==='bauhaus'))graphics?.render(state);
 
     const wb=positions.get(workScroll),wp=clamp((y-wb.top)/Math.max(1,wb.height-workHeight));
     const wi=Math.min(cases.length-1,Math.floor(wp*cases.length));setCase(wi,flat);
@@ -139,6 +143,7 @@ export function initStory({selectFeature}){
   labDetails.addEventListener('toggle',()=>{dirty=true;labActive=-1;schedule();});
   document.addEventListener('visibilitychange',()=>{lastFrame=0;if(document.hidden){cancelAnimationFrame(frame);frame=0;}else schedule();});
   motion.addEventListener('click',()=>{paused=!paused;controls();});style.addEventListener('click',()=>{disassembled=!disassembled;controls();});
+  gardenMotion.addEventListener('click',()=>{paused=!paused;controls();});
   industrialMotion.addEventListener('click',()=>{paused=!paused;controls();});
   assemblyControl.addEventListener('click',()=>{
     exploded=!exploded;art.dataset.exploded=String(exploded);
@@ -162,7 +167,7 @@ export function initStory({selectFeature}){
   ['pointerup','pointercancel','lostpointercapture'].forEach(name=>input.addEventListener(name,release));window.addEventListener('blur',release);
   input.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key))return;event.preventDefault();if(event.key==='ArrowLeft')turn-=.18;if(event.key==='ArrowRight')turn+=.18;if(event.key==='ArrowUp')tilt=clamp(tilt-.12,-.65,.65);if(event.key==='ArrowDown')tilt=clamp(tilt+.12,-.65,.65);schedule();});
   window.addEventListener('pointermove',event=>{pointerX=event.clientX/innerWidth-.5;pointerY=event.clientY/innerHeight-.5;effects.pointerMove(event);schedule();},{passive:true});
-  function loadGraphics(){if(graphics||graphicsUnavailable||loadingGraphics||root.classList.contains('museum-theme')||reduced.matches&&!root.matches('.wabi-theme,.bauhaus-theme')||disposed)return;loadingGraphics=true;import('./scene.js').then(({initScene})=>{if(!disposed){graphics=initScene(host,schedule);if(!graphics)graphicsUnavailable=true;schedule();}}).catch(error=>{graphicsUnavailable=true;host.classList.remove('scene-ready');host.dataset.renderer='css-depth';host.dataset.rendererError=String(error?.message??error);}).finally(()=>{loadingGraphics=false;});}
+  function loadGraphics(){if(graphics||graphicsUnavailable||loadingGraphics||root.classList.contains('museum-theme')||reduced.matches&&!root.matches('.bauhaus-theme')||disposed)return;loadingGraphics=true;import('./scene.js').then(({initScene})=>{if(!disposed){graphics=initScene(host,schedule);if(!graphics)graphicsUnavailable=true;schedule();}}).catch(error=>{graphicsUnavailable=true;host.classList.remove('scene-ready');host.dataset.renderer='css-depth';host.dataset.rendererError=String(error?.message??error);}).finally(()=>{loadingGraphics=false;});}
   window.addEventListener('portfolio-theme-change',()=>{
     if(root.classList.contains('bauhaus-theme'))art.prepend(world);
     else if(root.classList.contains('wabi-theme'))story.prepend(world);

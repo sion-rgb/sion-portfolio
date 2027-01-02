@@ -1,0 +1,46 @@
+# Sion Ng / 2027 collection. Metres, Z up, front toward -Y.
+units("m")
+preview_angle = 0
+# Colour enlarger, optical axis at z=1.77. From rear to front:
+# blue yoke, yellow locking carriage, red focusing wheel, silver cell.
+black = "#202631"
+steel = "#b8bdc3"
+red = "#cf291e"
+blue = "#1539ac"
+gold = "#efb217"
+def roundbox(w,d,h,x,y,z,r) = box(w,d,h,at=(x,y,z)) | bevel(vertical,r,segs=4)
+def annulus(a,b,d,y) = pipe(a,b,d,segs=64) | rot(90,0,0) | move(0,y,1.77)
+def points(r,n,y) = [(r*cos(i*6.283185/n),y,1.77+r*sin(i*6.283185/n)) for i in range(n)]
+base_feet = cyl(.22,.115,at=[(x,y,.0575) for x in (-1.78,1.78) for y in (-.77,.77)],segs=18) | mat("rubber")
+base_cast = roundbox(4.32,2.22,.23,0,0,.23,.12) | mat(color=black,metallic=.35,roughness=.33)
+base_edge = roundbox(4.23,2.13,.038,0,0,.364,.109) | mat(color=steel,metallic=.77,roughness=.3)
+base_bed = roundbox(4.15,2.06,.055,0,0,.4105,.097) | mat(color="#373d47",metallic=.28)
+base_rail = box(3.8,.095,.05,at=[(0,y,.463) for y in (.12,.68)]) | mat(color=steel,metallic=.65)
+base_ruler = box(.015,.12,.004,at=[(i*.1,-.78,.44) for i in range(-18,19)]) | mat(color="#ebede0")
+base_rule = box(.025,.1,.004,at=[(i*.5,-.67,.44) for i in range(-3,4)]) | mat(color=gold)
+blue_sole = roundbox(2.68,.83,.143,0,.4,.5595,.045) | mat(color=blue,roughness=.31,metallic=.18)
+blue_frame = annulus(1.18,.73,.42,.41) | mat(color=blue,metallic=.15,roughness=.28)
+blue_legs = box(.31,.42,.78,at=[(x,.41,1.018) for x in (-.87,.87)]) | bevel(vertical,.041,segs=3) | mat(color=blue,metallic=.15)
+blue_liner = annulus(.73,.64,.42,.41) | mat(color=steel,metallic=.7)
+blue_studs = cyl(.054,.055,axis="y",at=points(1.097,12,.174),segs=6) | mat(color=steel,metallic=.6)
+yellow_lock = annulus(1.002,.64,.22,.09) | mat(color=gold,roughness=.36)
+yellow_tab = roundbox(.75,.22,.29,1.37,.09,1.77,.05) | mat(color=gold)
+yellow_knob = cyl(.18,.21,axis="y",at=(1.57,-.125,1.77),segs=32) | mat(color=black,metallic=.42)
+yellow_knurl = join([box(.022,.17,.021,at=(1.57+.18*cos(i*.314159),-.125,1.77+.18*sin(i*.314159))) for i in range(20)]) | mat(color=steel,metallic=.68)
+yellow_cap = cyl(.124,.022,axis="y",at=(1.57,-.241,1.77),segs=28) | mat(color=gold)
+red_barrel = annulus(.89,.64,.326,-.183) | mat(color=red,roughness=.33,metallic=.13)
+red_flange = annulus(1.061,.64,.154,-.423) | mat(color=red,roughness=.29,metallic=.2)
+red_line = annulus(1.01,.988,.011,-.5055) | mat(color="#f6e7d4",metallic=.32)
+red_bolts = cyl(.058,.051,axis="y",at=points(.837,8,-.5255),segs=6) | mat(color=steel,metallic=.65,roughness=.29)
+red_recess = cyl(.026,.005,axis="y",at=points(.837,8,-.5535),segs=6) | mat(color=black)
+cell_sleeve = annulus(.632,.508,.81,-.185) | mat(color=black,metallic=.51)
+cell_chrome = annulus(.675,.497,.13,-.655) | mat(color=steel,metallic=.73,roughness=.24)
+cell_hood = annulus(.61,.481,.18,-.81) | mat(color=black,metallic=.42)
+cell_trim = annulus(.525,.477,.024,-.912) | mat(color=gold,metallic=.35)
+cell_glass = sphere(.48,segs=36) | scale(1,.235,1) | move(0,-.831,1.77) | mat(color="#204351",metallic=.73,roughness=.09)
+assert grounded(base_feet)
+world(top="#f8efde",horizon="#ced4de",bottom="#504739",strength=0.47)
+light("area",at=(-2,-3,4),look=(0,0,1.49),power=320,size=2.8)
+light("area",at=(3,2,3),look=(0,0,1.49),power=415,size=2.2,color="#ffe4c1")
+camera((4,-8,4.7) if preview_angle == 0 else (-8,-4,4.2), (0,0,1.49),fov=35)
+render(size=(840,680),spp=24,tonemap=aces)

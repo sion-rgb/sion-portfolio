@@ -4,7 +4,7 @@ import { projectById } from './data.js';
 const harbour = projectById('victoria-harbour-walk');
 
 // The guide's Cantonese script also serves as the visible transcript.
-export const museumMediaRevision = 'portfolio-2027.1.2-mochi-minimax';
+export const museumMediaRevision = 'portfolio-2027-collection-1';
 export const museumStops = [
   {
     title: '相遇，在香港',

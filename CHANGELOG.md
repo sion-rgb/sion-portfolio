@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027.1.3 — Four-theme collection
+
+- Refined the Hong Kong and English portfolio copy, direct CV access, category search and project deep links.
+- Added four original BOB designs, five GLBs, a shared loader, editable SVG artwork and static views.
+- Reworked lens construction, the reflected garden, the four-part focusing mechanism and all nine gallery displays.
+- Preserved the existing RAI model, MiniMax recordings, transcripts, caption offsets and 16 Hz mouth timeline. Re-recorded the silent fallback media in both orientations.
+- Deferred gallery loading until the exhibit approaches the viewport. Fixed repeated base paths in Vite development and kept the single page and legacy redirects.
+
 ## 2027.1.2 — Mochi guide audio (local)
 
 - Recorded the eighth stop's Cantonese walking prompt and narration with MiniMax Crisp News Anchor (Happy). Synced three captions, mouth motion and both orientations of its fallback films.

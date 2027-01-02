@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+  <title>光學模組組裝圖</title>
+  <defs>
+    <pattern id="scale" width="14" height="60" patternUnits="userSpaceOnUse"><path d="M0 0V60" stroke="#ddd" stroke-width="3"/></pattern>
+    <g id="base">
+      <path d="M64 325 356 276 535 329 227 393 64 350Z" fill="#242831"/>
+      <path d="M64 325 356 276 535 329 227 372Z" fill="#545962" stroke="#16171c" stroke-width="3"/>
+      <path d="M110 317 392 270M151 334 440 285" stroke="#d6d6cf" stroke-width="6"/>
+      <path d="M201 350h288v18H201z" transform="rotate(-11 201 350)" fill="url(#scale)"/>
+    </g>
+    <g id="yoke"><path d="M-99 117V18H99v99H72V41H-72v76Z" fill="#1638ba"/><circle r="100" fill="none" stroke="#173cbb" stroke-width="42"/></g>
+    <g id="lock"><circle r="81" fill="none" stroke="#f2bb1b" stroke-width="36"/><path d="M87-14h79v28H87z" fill="#e7ac0f"/><circle cx="152" r="19" fill="#1a2132"/><circle cx="152" r="11" fill="#fcc631"/></g>
+    <g id="wheel"><circle r="84" fill="none" stroke="#bf231b" stroke-width="42"/><circle r="97" fill="none" stroke="#ece7d8" stroke-width="2"/><circle r="84" fill="none" stroke="#dcdacf" stroke-width="10" stroke-linecap="round" stroke-dasharray=".5 65.47"/></g>
+    <g id="cell"><circle r="66" fill="#c6ccd0"/><circle r="57" fill="#1a1f25"/><circle r="46" stroke="#ecb81b" stroke-width="3" fill="#22404b"/><path d="M-35-15Q-20-47 7-37Q-7-11-35-15" fill="#e7ecf5" opacity=".45"/></g>
+  </defs>
+  <symbol id="closed" viewBox="0 0 600 420">
+    <use href="#base"/><use href="#yoke" transform="translate(318 180) scale(.88 1)"/><use href="#lock" transform="translate(292 190) scale(.88 1)"/><use href="#wheel" transform="translate(264 201) scale(.88 1)"/><use href="#cell" transform="translate(222 218) scale(.88 1)"/>
+  </symbol>
+  <symbol id="open" viewBox="0 0 600 420">
+    <use href="#base"/><path d="M33 263 563 109" stroke="#1b2233" stroke-width="2" stroke-dasharray="9 7"/>
+    <use href="#yoke" transform="translate(448 139) scale(.52 .9)"/><use href="#lock" transform="translate(319 178) scale(.52 .9)"/><use href="#wheel" transform="translate(212 207) scale(.52 .9)"/><use href="#cell" transform="translate(95 241) scale(.52 .9)"/>
+  </symbol>
+</svg>

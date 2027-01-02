@@ -30,14 +30,16 @@ export function portfolioMarkup(base, page='home') {
   const stat = ({number,unit,prefix,label,accessible},i) => '<strong aria-label="' + esc(accessible) + '">' + prefix +
     number.toFixed(1) + (i === 0 ? '<span>' + unit + '</span>' : unit) + '</strong><p>' + label + '</p>';
 
+  const engravings = ['workbench','wabi','bauhaus','museum'].map(theme =>
+    '<svg aria-hidden="true" class="engraving engraving-'+theme+'" viewBox="0 0 400 320"><use href="'+asset('collection/atlas.svg#'+theme)+'"/></svg>').join('');
   const hero = [
     '<div class="folio-shell folio-intro-grid">',
-    '<div class="folio-identity"><h1 lang="en">Sion <em>Ng</em></h1></div>',
-    '<figure class="folio-photo">' + img('sion-portrait.jpg','Sion Ng 的個人肖像',301,320,'fetchpriority="high"') + '</figure>',
+    '<div class="folio-identity"><h1 lang="en">Sion <em>Ng</em></h1><p lang="en">' + esc(profile.discipline) + '</p></div>',
+    '<figure class="folio-photo">' + engravings + img('sion-portrait.jpg','Sion Ng 的個人肖像',301,320,'fetchpriority="high"') + '</figure>',
     '<div class="folio-summary"><p class="folio-tagline">' + esc(profile.positioning) + '</p>',
-    '<p class="folio-role">' + esc(profile.roleCn + ' · ' + profile.company) + '<small>' + esc('履歷記錄 · ' + profile.roleSince + ' 起') + '</small></p>',
+    '<p class="folio-role">' + link('#about',profile.roleCn + ' · ' + profile.company + ' ↗') + '<small>' + esc(profile.roleSince + ' 起 · 依履歷') + '</small></p>',
     '<div class="folio-actions"><a class="folio-primary" href="#selected">查看作品 <span aria-hidden="true">↓</span></a>',
-    link(path('#about'), '查看履歷'),
+    link(path(profile.cv), '下載履歷 CV', 'download'),
     '<a href="#contact">聯絡我</a></div></div></div>'
   ].join('');
 
@@ -123,7 +125,7 @@ export function portfolioMarkup(base, page='home') {
         creator:{'@id':url+'#person'},subjectOf:{'@type':'VideoObject',name:'Mochi Stage 雙主持實測',uploadDate:mochi.date,
           description:'Mochi Stage 雙主持自動對嘴、導播轉鏡及七個虛擬場地的公開開發展示。',thumbnailUrl:url+'assets/'+mochi.image,
           embedUrl:'https://www.youtube-nocookie.com/embed/'+mochi.video,url:videoUrl}},
-      { '@type':'CreativeWork',name:'維港漫步 V5',url:projectById('victoria-harbour-walk').demo,creator:{'@id':url+'#person'} }
+      { '@type':'CreativeWork',name:projectById('victoria-harbour-walk').title,url:projectById('victoria-harbour-walk').demo,creator:{'@id':url+'#person'} }
     ]
   };
   const social = url + cover;
@@ -160,7 +162,7 @@ export function portfolioMarkup(base, page='home') {
     unionTitle:esc(union.title),
     unionIntro:esc(union.caseIntro),
     unionVideo:external(union.video,'觀看訪談'),
-    bio:'<p>' + esc(profile.bio) + '</p>',
+    bio:'<p>' + esc(profile.bio) + '</p><p class="bio-en" lang="en">' + esc(profile.bioEn) + '</p>',
     strengths:profile.strengths.map(item=>'<li>' + esc(item) + '</li>').join(''),
     languages:esc(profile.languages.join(' · ')),
     education:profile.education.map(({school,award,years})=>'<p><strong>' + esc(school) + '</strong><br>' + esc(award) + ' · ' + esc(years) + '</p>').join(''),
@@ -180,6 +182,6 @@ export function renderFeature(id, base) {
   return '<article class="feature-layout" data-project="' + item.id + '"><div class="feature-image">' +
     '<img src="' + base + 'assets/' + (exhibit.image ?? item.image) + '" alt="' + esc(exhibit.alt ?? item.alt) + '" width="800" height="485" loading="lazy">' +
     '</div><div class="feature-copy"><h3>' + esc(item.title) + '</h3>' +
-    (item.summary ? '<p>' + esc(item.summary) + '</p>' : '') + '<div class="feature-links"><a href="' + projectPath(item) +
+    '<div class="feature-links"><a href="' + projectPath(item) +
     '">查看作品 ↗</a></div></div></article>';
 }

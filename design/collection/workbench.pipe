@@ -1,0 +1,39 @@
+# Sion Ng / 2027 collection. Metres, Z up, front toward -Y.
+units("m")
+preview_angle = 0
+# The lens points up. The engraving slips over the front filter thread.
+graphite = "#202a29"
+metal = "#c4bba9"
+amber = "#f5773c"
+def plate(w,h,d,x,y,z) = box(w,h,d,at=(x,y,z)) | bevel(vertical,.041,segs=4)
+def bezel(r,inner,z,h) = pipe(r,inner,h,z0=z,segs=96)
+optic_thread = bezel(1.49,1.425,.407,.214) | mat(color=graphite,roughness=.37,metallic=.49)
+optic_inner = bezel(1.486,1.395,.621,.041) | mat(color="#495953",roughness=.21,metallic=.66)
+optic_lip = bezel(1.51,1.43,.662,.017) | mat(color=metal,roughness=.27,metallic=.75)
+optic_reed = join([box(.013,.086,.142) | move(0,1.495,.525) | rot(0,0,i*5) for i in range(72)]) | mat(color="#586360",metallic=.68)
+optic_guide = bezel(1.78,1.717,.268,.044) | mat(color=graphite,metallic=.56)
+optic_lines = join([box(.013,.046,.008) | move(0,1.747,.316) | rot(0,0,i*10) for i in range(36)]) | mat(color=metal,metallic=.32)
+optic_mark = cyl(.049,.015,at=(0,1.747,.326),segs=16) | mat(color=amber)
+# Three banks on a physical media controller: faders, transport, level dial.
+mix_tray = plate(1.86,1.08,.176,-2.785,-1.75,.088) | mat(color=graphite,metallic=.43,roughness=.39)
+mix_panel = plate(1.79,1.01,.035,-2.785,-1.75,.1935) | mat(color="#8b9387",metallic=.47,roughness=.41)
+mix_slots = box(.028,.598,.01,at=[(-3.48+.16*i,-1.69,.216) for i in range(4)]) | mat(color=graphite)
+mix_keys = box(.117,.09,.072,at=[(-3.48+.16*i,-1.69+.203*sin(2*i),.252) for i in range(4)]) | bevel(vertical,.014,segs=2) | mat(color="#f0e9cf",roughness=.35)
+mix_leds = box(.077,.041,.014,at=[(-3.48+.16*i,-2.107,.218) for i in range(4)]) | mat(color=amber)
+mix_encoder = cyl(.243,.113,at=(-2.38,-1.59,.2675),segs=36) | mat(color=graphite,roughness=.29,metallic=.56)
+mix_cap = cyl(.199,.017,at=(-2.38,-1.59,.3325),segs=36) | mat(color=metal,roughness=.35,metallic=.67)
+mix_notch = box(.018,.105,.011,at=(-2.38,-1.45,.3465)) | mat(color=graphite)
+mix_buttons = box(.147,.132,.038,at=[(-2.71+.205*i,-2.045,.23) for i in range(4)]) | bevel(vertical,.017,segs=2) | mat(color="#25332e")
+mix_play = cyl(.035,.013,at=(-2.71,-2.045,.2555),segs=3) | mat(color=amber)
+# Contact printing light box. A transparency is laid over the opal panel at runtime.
+light_tray = plate(1.86,1.27,.174,2.75,1.81,.087) | mat(color=graphite,metallic=.48)
+light_trim = plate(1.81,1.22,.025,2.75,1.81,.1865) | mat(color=metal,metallic=.6)
+light_opal = plate(1.746,1.142,.028,2.75,1.81,.213) | mat(color="#fff2da")
+light_stops = box(.117,.025,.021,at=[(2.05+.175*i,y,.2375) for i in range(9) for y in (1.34,2.28)]) | mat(color=graphite)
+assert grounded(mix_tray)
+assert grounded(light_tray)
+world(top="#f8efde",horizon="#ced4de",bottom="#504739",strength=0.47)
+light("area",at=(-2,-3,4),look=(0,0,.16),power=320,size=2.8)
+light("area",at=(3,2,3),look=(0,0,.16),power=415,size=2.2,color="#ffe4c1")
+camera((1,-5,13) if preview_angle == 0 else (-9,-5,9), (0,0,.16),fov=35)
+render(size=(840,680),spp=24,tonemap=aces)
